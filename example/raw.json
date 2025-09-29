@@ -1,7 +1,7 @@
 [
   {
-    "comments": "@class FFI\n@unreleased\n\n> Note: **This library is technical preview**, not completed yet. Behaviors can be changed in future.\n\nBuilt-in library for foreign function interface.\n\n### Example usage\nlib.c:\n```c\nint add(int a, int b) {\n\treturn a + b;\n}\n```\ninit.luau:\n```lua\nlocal ffi = require(\"@lune/ffi\")\n\n-- Create function signature\nlocal addSignature = ffi.c.fn({ ffi.c.int, ffi.c.int }, ffi.c.int)\n\n-- Load library\nlocal lib = ffi.open(\"./lib.so\")\n\n-- Get symbol from library\nlocal addSymbol = lib:find(\"add\")\n\n-- Create CallableData\nlocal add = addSignature:callable(addSymbol)\n\n-- Create result box and arguments\nlocal result = ffi.box(ffi.c.int.size)\nlocal a = ffi.c.int:box(1)\nlocal b = ffi.c.int:box(2)\n\n-- Call external function\nadd(result, a:ref(), b:ref())\n\n-- Get number from result\nprint(ffi.c.int:readData(result))\n```\n",
-    "linenums": [
+    "comment": "@class FFI\n@unreleased\n\n> Note: **This library is technical preview**, not completed yet. Behaviors can be changed in future.\n\nBuilt-in library for foreign function interface.\n\n### Example usage\nlib.c:\n```c\nint add(int a, int b) {\n\treturn a + b;\n}\n```\ninit.luau:\n```lua\nlocal ffi = require(\"@lune/ffi\")\n\n-- Create function signature\nlocal addSignature = ffi.c.fn({ ffi.c.int, ffi.c.int }, ffi.c.int)\n\n-- Load library\nlocal lib = ffi.open(\"./lib.so\")\n\n-- Get symbol from library\nlocal addSymbol = lib:find(\"add\")\n\n-- Create CallableData\nlocal add = addSignature:callable(addSymbol)\n\n-- Create result box and arguments\nlocal result = ffi.box(ffi.c.int.size)\nlocal a = ffi.c.int:box(1)\nlocal b = ffi.c.int:box(2)\n\n-- Call external function\nadd(result, a:ref(), b:ref())\n\n-- Get number from result\nprint(ffi.c.int:readData(result))\n```\n",
+    "comment_linemap": [
       2,
       3,
       4,
@@ -42,39 +42,67 @@
       39,
       40,
       41,
-      42
+      42,
+      43
+    ],
+    "underline": "local ffi = {}\n\n",
+    "underline_linemap": [
+      44,
+      45,
+      46
     ]
   },
   {
-    "comments": "@class C\n\nNamespace for compile time sized c types.\n",
-    "linenums": [
+    "comment": "@class C\n\nNamespace for compile time sized c types.\n",
+    "comment_linemap": [
       47,
       48,
-      49
+      49,
+      50
+    ],
+    "underline": "local c = {}\n\n",
+    "underline_linemap": [
+      51,
+      52,
+      53
     ]
   },
   {
-    "comments": "@prop C C\n@within FFI\n\nNamespace for compile time sized c types.\n",
-    "linenums": [
+    "comment": "@prop C C\n@within FFI\n\nNamespace for compile time sized c types.\n",
+    "comment_linemap": [
       54,
       55,
       56,
-      57
+      57,
+      58
+    ],
+    "underline": "ffi.c = c\n\n\n",
+    "underline_linemap": [
+      59,
+      60,
+      61,
+      62
     ]
   },
   {
-    "comments": "@class RefData\n\nA user manageable memory reference.\n\nIt can be GCed, But it doesn't free the referenced memory.\n",
-    "linenums": [
+    "comment": "@class RefData\n\nA user manageable memory reference.\n\nIt can be GCed, But it doesn't free the referenced memory.\n",
+    "comment_linemap": [
       63,
       64,
       65,
       66,
-      67
+      67,
+      68
+    ],
+    "underline": "export type RefData = {\n\t",
+    "underline_linemap": [
+      69,
+      70
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method deref\n@tag must_use\n\nCreate a RefData by dereference this reference.\nThe created reference has no boundaries and has no restrictions.\n\nThis method is unsafe.\n\n@return A dereferenced `RefData`\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method deref\n@tag must_use\n\nCreate a RefData by dereference this reference.\nThe created reference has no boundaries and has no restrictions.\n\nThis method is unsafe.\n\n@return A dereferenced `RefData`\n",
+    "comment_linemap": [
       71,
       72,
       73,
@@ -85,12 +113,18 @@
       78,
       79,
       80,
-      81
+      81,
+      82
+    ],
+    "underline": "\tderef: (self: RefData) -> RefData,\n\t",
+    "underline_linemap": [
+      83,
+      84
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method offset\n@tag must_use\n\nCreate a reference with specific offset from this reference.\n\nThe created reference can be GCed and holds same data.\n\n@param offset Create a reference at the given offset\n@return A offseted reference\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method offset\n@tag must_use\n\nCreate a reference with specific offset from this reference.\n\nThe created reference can be GCed and holds same data.\n\n@param offset Create a reference at the given offset\n@return A offseted reference\n",
+    "comment_linemap": [
       85,
       86,
       87,
@@ -101,12 +135,18 @@
       92,
       93,
       94,
-      95
+      95,
+      96
+    ],
+    "underline": "\toffset: (self: RefData, offset: number) -> RefData,\n\t",
+    "underline_linemap": [
+      97,
+      98
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method ref\n@tag must_use\n\nCreate a reference of this reference.\n\nThe created reference keeps the target reference from being garbage collected until created reference itself is collected.\n\n@return A reference of this reference\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method ref\n@tag must_use\n\nCreate a reference of this reference.\n\nThe created reference keeps the target reference from being garbage collected until created reference itself is collected.\n\n@return A reference of this reference\n",
+    "comment_linemap": [
       99,
       100,
       101,
@@ -116,12 +156,18 @@
       105,
       106,
       107,
-      108
+      108,
+      109
+    ],
+    "underline": "\tref: (self: RefData) -> RefData,\n\t",
+    "underline_linemap": [
+      110,
+      111
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method leak\n\nCreate a reference of this reference after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.\n\n@return A reference of this reference\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method leak\n\nCreate a reference of this reference after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.\n\n@return A reference of this reference\n",
+    "comment_linemap": [
       112,
       113,
       114,
@@ -130,12 +176,18 @@
       117,
       118,
       119,
-      120
+      120,
+      121
+    ],
+    "underline": "\tleak: (self: RefData) -> RefData,\n\t",
+    "underline_linemap": [
+      122,
+      123
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method isNull\n@tag must_use\n\nCheck reference is null or not.\n\n@return Whether reference is null or not\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method isNull\n@tag must_use\n\nCheck reference is null or not.\n\n@return Whether reference is null or not\n",
+    "comment_linemap": [
       124,
       125,
       126,
@@ -143,12 +195,18 @@
       128,
       129,
       130,
-      131
+      131,
+      132
+    ],
+    "underline": "\tisNull: (self: RefData) -> boolean,\n\t",
+    "underline_linemap": [
+      133,
+      134
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method copyFrom\n\nCopy content from another data with specific length.\n\n@param src The source data\n@param length The amount of data to copy, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n@return `RefData` itself for convenience\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method copyFrom\n\nCopy content from another data with specific length.\n\n@param src The source data\n@param length The amount of data to copy, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n@return `RefData` itself for convenience\n",
+    "comment_linemap": [
       135,
       136,
       137,
@@ -159,12 +217,24 @@
       142,
       143,
       144,
-      145
+      145,
+      146
+    ],
+    "underline": "\tcopyFrom: (\n\t\tself: RefData,\n\t\tsrc: BoxData | RefData,\n\t\tlength: number,\n\t\tdstOffset: number,\n\t\tsrcOffset: number\n\t) -> RefData,\n\t",
+    "underline_linemap": [
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method readString\n@tag must_use\n\nRead string from data with specific length without null termination.\n\n@param length The amount of data to read, in bytes\n@param offset Offset to read string from\n@return A string\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method readString\n@tag must_use\n\nRead string from data with specific length without null termination.\n\n@param length The amount of data to read, in bytes\n@param offset Offset to read string from\n@return A string\n",
+    "comment_linemap": [
       155,
       156,
       157,
@@ -174,12 +244,18 @@
       161,
       162,
       163,
-      164
+      164,
+      165
+    ],
+    "underline": "\treadString: (self: RefData, length: number, offset: number?) -> string,\n\t",
+    "underline_linemap": [
+      166,
+      167
     ]
   },
   {
-    "comments": "@within RefData\n@tag Method\n@method writeString\n\nWrite string into data without null termination.\n\n@param src The source string\n@param length The amount of data to write, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source string from where the content will be copied\n@return `RefData` itself for convenience\n\t",
-    "linenums": [
+    "comment": "@within RefData\n@tag Method\n@method writeString\n\nWrite string into data without null termination.\n\n@param src The source string\n@param length The amount of data to write, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source string from where the content will be copied\n@return `RefData` itself for convenience\n",
+    "comment_linemap": [
       168,
       169,
       170,
@@ -190,43 +266,76 @@
       175,
       176,
       177,
-      178
+      178,
+      179
+    ],
+    "underline": "\twriteString: (\n\t\tself: RefData,\n\t\tsrc: string,\n\t\tlength: number?,\n\t\tdstOffset: number?,\n\t\tsrcOffset: number?\n\t) -> RefData,\n}\n\n",
+    "underline_linemap": [
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189
     ]
   },
   {
-    "comments": "@class BoxData\n\nA user manageable heap memory.\n",
-    "linenums": [
+    "comment": "@class BoxData\n\nA user manageable heap memory.\n",
+    "comment_linemap": [
       190,
       191,
-      192
+      192,
+      193
+    ],
+    "underline": "export type BoxData = {\n\t",
+    "underline_linemap": [
+      194,
+      195
     ]
   },
   {
-    "comments": "@within BoxData\n@tag Field\n@readonly\n@field size\n\nThe size of the box.\n\t",
-    "linenums": [
+    "comment": "@within BoxData\n@tag Field\n@readonly\n@field size\n\nThe size of the box.\n",
+    "comment_linemap": [
       196,
       197,
       198,
       199,
       200,
-      201
+      201,
+      202
+    ],
+    "underline": "\tsize: number,\n\n\t",
+    "underline_linemap": [
+      203,
+      204,
+      205
     ]
   },
   {
-    "comments": "@within BoxData\n@tag Method\n@method zero\n\nFill the box with zero.\n\n@return `BoxData` itself for convenience\n\t",
-    "linenums": [
+    "comment": "@within BoxData\n@tag Method\n@method zero\n\nFill the box with zero.\n\n@return `BoxData` itself for convenience\n",
+    "comment_linemap": [
       206,
       207,
       208,
       209,
       210,
       211,
-      212
+      212,
+      213
+    ],
+    "underline": "\tzero: (self: BoxData) -> BoxData,\n\t",
+    "underline_linemap": [
+      214,
+      215
     ]
   },
   {
-    "comments": "@within BoxData\n@tag Method\n@method leak\n\nCreate a reference of the box after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.\n\n@param offset Create a reference at the given offset\n@return A reference of the box\n\t",
-    "linenums": [
+    "comment": "@within BoxData\n@tag Method\n@method leak\n\nCreate a reference of the box after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.\n\n@param offset Create a reference at the given offset\n@return A reference of the box\n",
+    "comment_linemap": [
       216,
       217,
       218,
@@ -236,12 +345,18 @@
       222,
       223,
       224,
-      225
+      225,
+      226
+    ],
+    "underline": "\tleak: (self: BoxData, offset: number?) -> RefData,\n\t",
+    "underline_linemap": [
+      227,
+      228
     ]
   },
   {
-    "comments": "@within BoxData\n@tag Method\n@method ref\n@tag must_use\n\nCreate a reference of the box.\n\nThe created reference keeps the box from being garbage collected until the reference itself is collected.\n\n@param offset Create a reference at the given offset\n@return A reference of the box\n\t",
-    "linenums": [
+    "comment": "@within BoxData\n@tag Method\n@method ref\n@tag must_use\n\nCreate a reference of the box.\n\nThe created reference keeps the box from being garbage collected until the reference itself is collected.\n\n@param offset Create a reference at the given offset\n@return A reference of the box\n",
+    "comment_linemap": [
       229,
       230,
       231,
@@ -252,12 +367,18 @@
       236,
       237,
       238,
-      239
+      239,
+      240
+    ],
+    "underline": "\tref: (self: BoxData, offset: number?) -> RefData,\n\t",
+    "underline_linemap": [
+      241,
+      242
     ]
   },
   {
-    "comments": "@within BoxData\n@tag Method\n@method copyFrom\n\nCopy content from another data with specific length.\n\n@param src The source data\n@param length The amount of data to copy, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n@return `BoxData` itself for convenience\n\t",
-    "linenums": [
+    "comment": "@within BoxData\n@tag Method\n@method copyFrom\n\nCopy content from another data with specific length.\n\n@param src The source data\n@param length The amount of data to copy, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n@return `BoxData` itself for convenience\n",
+    "comment_linemap": [
       243,
       244,
       245,
@@ -268,12 +389,24 @@
       250,
       251,
       252,
-      253
+      253,
+      254
+    ],
+    "underline": "\tcopyFrom: (\n\t\tself: BoxData,\n\t\tsrc: BoxData | RefData,\n\t\tlength: number,\n\t\tdstOffset: number,\n\t\tsrcOffset: number\n\t) -> BoxData,\n\t",
+    "underline_linemap": [
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262
     ]
   },
   {
-    "comments": "@within BoxData\n@tag Method\n@method readString\n@tag must_use\n\nRead string from data with specific length without null termination.\n\n@param length The amount of data to read, in bytes\n@param offset Offset to read string from\n@return A string\n\t",
-    "linenums": [
+    "comment": "@within BoxData\n@tag Method\n@method readString\n@tag must_use\n\nRead string from data with specific length without null termination.\n\n@param length The amount of data to read, in bytes\n@param offset Offset to read string from\n@return A string\n",
+    "comment_linemap": [
       263,
       264,
       265,
@@ -283,12 +416,18 @@
       269,
       270,
       271,
-      272
+      272,
+      273
+    ],
+    "underline": "\treadString: (self: BoxData, length: number, offset: number?) -> string,\n\t",
+    "underline_linemap": [
+      274,
+      275
     ]
   },
   {
-    "comments": "@within BoxData\n@tag Method\n@method writeString\n\nWrite string into data without null termination.\n\n@param src The source string\n@param length The amount of data to write, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source string from where the content will be copied\n@return `BoxData` itself for convenience\n\t",
-    "linenums": [
+    "comment": "@within BoxData\n@tag Method\n@method writeString\n\nWrite string into data without null termination.\n\n@param src The source string\n@param length The amount of data to write, in bytes\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source string from where the content will be copied\n@return `BoxData` itself for convenience\n",
+    "comment_linemap": [
       276,
       277,
       278,
@@ -299,20 +438,40 @@
       283,
       284,
       285,
-      286
+      286,
+      287
+    ],
+    "underline": "\twriteString: (\n\t\tself: BoxData,\n\t\tsrc: string,\n\t\tlength: number?,\n\t\tdstOffset: number?,\n\t\tsrcOffset: number?\n\t) -> BoxData,\n}\n\n",
+    "underline_linemap": [
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297
     ]
   },
   {
-    "comments": "@class LibData\n\nA dynamic opened library handle.\n",
-    "linenums": [
+    "comment": "@class LibData\n\nA dynamic opened library handle.\n",
+    "comment_linemap": [
       298,
       299,
-      300
+      300,
+      301
+    ],
+    "underline": "export type LibData = {\n\t",
+    "underline_linemap": [
+      302,
+      303
     ]
   },
   {
-    "comments": "@within LibData\n@tag Method\n@method find\n@tag must_use\n\nFind a symbol from the dynamic library.\n\n@param sym The name of the symbol\n@return A `Ref` of the found symbol\n\t",
-    "linenums": [
+    "comment": "@within LibData\n@tag Method\n@method find\n@tag must_use\n\nFind a symbol from the dynamic library.\n\n@param sym The name of the symbol\n@return A `Ref` of the found symbol\n",
+    "comment_linemap": [
       304,
       305,
       306,
@@ -321,32 +480,59 @@
       309,
       310,
       311,
-      312
+      312,
+      313
+    ],
+    "underline": "\tfind: (self: LibData, sym: string) -> RefData,\n}\n\n",
+    "underline_linemap": [
+      314,
+      315,
+      316,
+      317
     ]
   },
   {
-    "comments": "@class CallableData\n\nA callable external function.\n\nTo call external function, provide memory for save the return value and references for the arguments.\n\nIf return type is `void`, pass `nil`.\n",
-    "linenums": [
+    "comment": "@class CallableData\n\nA callable external function.\n\nTo call external function, provide memory for save the return value and references for the arguments.\n\nIf return type is `void`, pass `nil`.\n",
+    "comment_linemap": [
       318,
       319,
       320,
       321,
       322,
       323,
-      324
+      324,
+      325
+    ],
+    "underline": "export type CallableData = (\n\tret: (RefData | BoxData)?,\n\t...RefData\n) -> () & {\n\t\n}\n\n\n",
+    "underline_linemap": [
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334
     ]
   },
   {
-    "comments": "@class ClosureData\n\nA reference that holds lua function.\n",
-    "linenums": [
+    "comment": "@class ClosureData\n\nA reference that holds lua function.\n",
+    "comment_linemap": [
       335,
       336,
-      337
+      337,
+      338
+    ],
+    "underline": "export type ClosureData = {\n\t",
+    "underline_linemap": [
+      339,
+      340
     ]
   },
   {
-    "comments": "@within ClosureData\n@tag Method\n@method ref\n@tag must_use\n\nCreate a reference of the closure. usually can be used for passing function pointer as argument.\n\nThe created reference keeps the closure from being garbage collected until the reference itself is collected.\n\n@return A reference of the closure\n\t",
-    "linenums": [
+    "comment": "@within ClosureData\n@tag Method\n@method ref\n@tag must_use\n\nCreate a reference of the closure. usually can be used for passing function pointer as argument.\n\nThe created reference keeps the closure from being garbage collected until the reference itself is collected.\n\n@return A reference of the closure\n",
+    "comment_linemap": [
       341,
       342,
       343,
@@ -356,42 +542,73 @@
       347,
       348,
       349,
-      350
+      350,
+      351
+    ],
+    "underline": "\tref: (self: ClosureData) -> RefData,\n}\n\n\n\n\n",
+    "underline_linemap": [
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358
     ]
   },
   {
-    "comments": "@class CTypeInfo\n\nA c numbric type information.\n",
-    "linenums": [
+    "comment": "@class CTypeInfo\n\nA c numbric type information.\n",
+    "comment_linemap": [
       359,
       360,
-      361
+      361,
+      362
+    ],
+    "underline": "export type CTypeInfo<T, R> = {\n\t",
+    "underline_linemap": [
+      363,
+      364
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Field\n@readonly\n@field size\n\nThe size of the type in bytes.\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Field\n@readonly\n@field size\n\nThe size of the type in bytes.\n",
+    "comment_linemap": [
       365,
       366,
       367,
       368,
       369,
-      370
+      370,
+      371
+    ],
+    "underline": "\tsize: number,\n\t",
+    "underline_linemap": [
+      372,
+      373
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Field\n@readonly\n@field signedness\n\nThe signedness of the type.\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Field\n@readonly\n@field signedness\n\nThe signedness of the type.\n",
+    "comment_linemap": [
       374,
       375,
       376,
       377,
       378,
-      379
+      379,
+      380
+    ],
+    "underline": "\tsignedness: boolean,\n\n\t\n\t",
+    "underline_linemap": [
+      381,
+      382,
+      383,
+      384
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a pointer subtype.\n\n@return A pointer subtype\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a pointer subtype.\n\n@return A pointer subtype\n",
+    "comment_linemap": [
       385,
       386,
       387,
@@ -399,12 +616,18 @@
       389,
       390,
       391,
-      392
+      392,
+      393
+    ],
+    "underline": "\tptr: (self: CTypeInfo<T, R>) -> CPtrInfo<CTypeInfo<T, R>>,\n\t",
+    "underline_linemap": [
+      394,
+      395
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method arr\n@tag must_use\n\nCreate an array subtype with specific length.\n\n@param length The length of the array\n@return An array subtype\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method arr\n@tag must_use\n\nCreate an array subtype with specific length.\n\n@param length The length of the array\n@return An array subtype\n",
+    "comment_linemap": [
       396,
       397,
       398,
@@ -413,12 +636,20 @@
       401,
       402,
       403,
-      404
+      404,
+      405
+    ],
+    "underline": "\tarr: (self: CTypeInfo<T, R>, length: number) -> CArrInfo<CTypeInfo<T, R>, R>,\n\n\t\n\t",
+    "underline_linemap": [
+      406,
+      407,
+      408,
+      409
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method box\n@tag must_use\n\nCreate a box with initial values.\n\n@param table The array of element values\n@return A box\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method box\n@tag must_use\n\nCreate a box with initial values.\n\n@param table The array of element values\n@return A box\n",
+    "comment_linemap": [
       410,
       411,
       412,
@@ -427,12 +658,18 @@
       415,
       416,
       417,
-      418
+      418,
+      419
+    ],
+    "underline": "\tbox: (self: CTypeInfo<T, R>, val: R) -> BoxData,\n\t",
+    "underline_linemap": [
+      420,
+      421
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method readData\n@tag must_use\n\nRead a lua value from reference or box.\n\n@param target Target to read data from\n@param offset Offset to read data from\n@return A lua value\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method readData\n@tag must_use\n\nRead a lua value from reference or box.\n\n@param target Target to read data from\n@param offset Offset to read data from\n@return A lua value\n",
+    "comment_linemap": [
       422,
       423,
       424,
@@ -442,12 +679,18 @@
       428,
       429,
       430,
-      431
+      431,
+      432
+    ],
+    "underline": "\treadData: (self: CTypeInfo<T, R>, target: RefData | BoxData, offset: number?) -> R,\n\t",
+    "underline_linemap": [
+      433,
+      434
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method writeData\n\nWrite a lua value into reference or box.\n\n@param target Target to write data into\n@param value Lua data to write\n@param offset Offset to write data into\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method writeData\n\nWrite a lua value into reference or box.\n\n@param target Target to write data into\n@param value Lua data to write\n@param offset Offset to write data into\n",
+    "comment_linemap": [
       435,
       436,
       437,
@@ -456,12 +699,18 @@
       440,
       441,
       442,
-      443
+      443,
+      444
+    ],
+    "underline": "\twriteData: (self: CTypeInfo<T, R>, target: RefData | BoxData, value: R, offset: number?) -> (),\n\t",
+    "underline_linemap": [
+      445,
+      446
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method copyData\n\t\nCopy values from the source and paste them into the target.\n\n@param dst Where the content will be pasted\n@param src The source data\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method copyData\n\t\nCopy values from the source and paste them into the target.\n\n@param dst Where the content will be pasted\n@param src The source data\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n",
+    "comment_linemap": [
       447,
       448,
       449,
@@ -471,12 +720,24 @@
       453,
       454,
       455,
-      456
+      456,
+      457
+    ],
+    "underline": "\tcopyData: (\n\t\tself: CTypeInfo<T, R>,\n\t\tdst: RefData | BoxData,\n\t\tsrc: RefData | BoxData,\n\t\tdstOffset: number?,\n\t\tsrcOffset: number?\n\t) -> (),\n\t",
+    "underline_linemap": [
+      458,
+      459,
+      460,
+      461,
+      462,
+      463,
+      464,
+      465
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method stringifyData\n@tag must_use\n\nStringify data. Useful when output numbers, which Luau can't handle.\n\t\n@param target The target data\n@param offset Offset to stringify data from\n@return A stringified data\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method stringifyData\n@tag must_use\n\nStringify data. Useful when output numbers, which Luau can't handle.\n\t\n@param target The target data\n@param offset Offset to stringify data from\n@return A stringified data\n",
+    "comment_linemap": [
       466,
       467,
       468,
@@ -486,12 +747,21 @@
       472,
       473,
       474,
-      475
+      475,
+      476
+    ],
+    "underline": "\tstringifyData: (self: CTypeInfo<T, R>, target: RefData | BoxData, offset: number?) -> string,\n\n\t\n\t\n\t",
+    "underline_linemap": [
+      477,
+      478,
+      479,
+      480,
+      481
     ]
   },
   {
-    "comments": "@within CTypeInfo\n@tag Method\n@method cast\n\t\nCasting data to different type.\n\nMay result in loss of precision.\n\n@param intoType The target type to convert to\n@param fromData Source data to be converted\n@param intoData Target to write converted data into\n@param fromOffset The offset in the source data\n@param intoOffset The offset in the destination\n\t",
-    "linenums": [
+    "comment": "@within CTypeInfo\n@tag Method\n@method cast\n\t\nCasting data to different type.\n\nMay result in loss of precision.\n\n@param intoType The target type to convert to\n@param fromData Source data to be converted\n@param intoData Target to write converted data into\n@param fromOffset The offset in the source data\n@param intoOffset The offset in the destination\n",
+    "comment_linemap": [
       482,
       483,
       484,
@@ -504,20 +774,42 @@
       491,
       492,
       493,
-      494
+      494,
+      495
+    ],
+    "underline": "\tcast: (\n\t\tself: CTypeInfo<T, R>,\n\t\tintoType: any,\n\t\tfromData: RefData | BoxData,\n\t\tintoData: RefData | BoxData,\n\t\tfromOffset: number?,\n\t\tintoOffset: number?\n\t) -> (),\n} & { [\"__phantom\"]: T }\ntype NumCType<T> = CTypeInfo<T, (number | any)>\n\n",
+    "underline_linemap": [
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507
     ]
   },
   {
-    "comments": "@class CPtrInfo\n\nA c pointer type information.\n",
-    "linenums": [
+    "comment": "@class CPtrInfo\n\nA c pointer type information.\n",
+    "comment_linemap": [
       508,
       509,
-      510
+      510,
+      511
+    ],
+    "underline": "export type CPtrInfo<T> = {\n\t",
+    "underline_linemap": [
+      512,
+      513
     ]
   },
   {
-    "comments": "@within CPtrInfo\n@tag Field\n@readonly\n@field size\n\nThe size of a pointer. should be the same for all pointers.\n\nEquivalent to `ffi.c.usize.size`.\n\t",
-    "linenums": [
+    "comment": "@within CPtrInfo\n@tag Field\n@readonly\n@field size\n\nThe size of a pointer. should be the same for all pointers.\n\nEquivalent to `ffi.c.usize.size`.\n",
+    "comment_linemap": [
       514,
       515,
       516,
@@ -525,23 +817,38 @@
       518,
       519,
       520,
-      521
+      521,
+      522
+    ],
+    "underline": "\tsize: number,\n\t",
+    "underline_linemap": [
+      523,
+      524
     ]
   },
   {
-    "comments": "@within CPtrInfo\n@tag Field\n@readonly\n@field inner\n\nThe inner type of the pointer.\n\t",
-    "linenums": [
+    "comment": "@within CPtrInfo\n@tag Field\n@readonly\n@field inner\n\nThe inner type of the pointer.\n",
+    "comment_linemap": [
       525,
       526,
       527,
       528,
       529,
-      530
+      530,
+      531
+    ],
+    "underline": "\tinner: T,\n\n\t\n\t\n\t",
+    "underline_linemap": [
+      532,
+      533,
+      534,
+      535,
+      536
     ]
   },
   {
-    "comments": "@within CPtrInfo\n@tag Method\n@method arr\n@tag must_use\n\nCreate an array subtype with specific length.\n\n@param length The length of the array\n@return An array subtype\n\t",
-    "linenums": [
+    "comment": "@within CPtrInfo\n@tag Method\n@method arr\n@tag must_use\n\nCreate an array subtype with specific length.\n\n@param length The length of the array\n@return An array subtype\n",
+    "comment_linemap": [
       537,
       538,
       539,
@@ -550,12 +857,19 @@
       542,
       543,
       544,
-      545
+      545,
+      546
+    ],
+    "underline": "\tarr: (self: CPtrInfo<T>, length: number) -> any,\n\t\n\t",
+    "underline_linemap": [
+      547,
+      548,
+      549
     ]
   },
   {
-    "comments": "@within CPtrInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a pointer subtype.\n\n@return A pointer subtype\n\t",
-    "linenums": [
+    "comment": "@within CPtrInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a pointer subtype.\n\n@return A pointer subtype\n",
+    "comment_linemap": [
       550,
       551,
       552,
@@ -563,12 +877,20 @@
       554,
       555,
       556,
-      557
+      557,
+      558
+    ],
+    "underline": "\tptr: (self: CPtrInfo<T>) -> any,\n\n\t\n\t",
+    "underline_linemap": [
+      559,
+      560,
+      561,
+      562
     ]
   },
   {
-    "comments": "@within CPtrInfo\n@tag Method\n@method readRef\n@tag must_use\n\nRead address from data, then return RefData.\n\nUseful when reading pointer fields of structures.\n\nIf the `ref` argument is given, rather than create new RefData, update it.\n\n@param target Target data to read address from\n@param offset Offset to read address from\n@param ref RefData to update\n@return A lua value\n\t",
-    "linenums": [
+    "comment": "@within CPtrInfo\n@tag Method\n@method readRef\n@tag must_use\n\nRead address from data, then return RefData.\n\nUseful when reading pointer fields of structures.\n\nIf the `ref` argument is given, rather than create new RefData, update it.\n\n@param target Target data to read address from\n@param offset Offset to read address from\n@param ref RefData to update\n@return A lua value\n",
+    "comment_linemap": [
       563,
       564,
       565,
@@ -583,12 +905,23 @@
       574,
       575,
       576,
-      577
+      577,
+      578
+    ],
+    "underline": "\treadRef: (\n\t\tself: CPtrInfo<T>,\n\t\ttarget: RefData | BoxData,\n\t\toffset: number?,\n\t\tref: RefData?\n\t) -> RefData,\n\t",
+    "underline_linemap": [
+      579,
+      580,
+      581,
+      582,
+      583,
+      584,
+      585
     ]
   },
   {
-    "comments": "@within CPtrInfo\n@tag Method\n@method writeRef\n@tag must_use\n\nWrite address to data.\n\t\nUseful when writing pointer fields of structures.\n\n@param target Target data to write address into\n@param ref Memory address to write\n@param offset Offset to write address into\n\t",
-    "linenums": [
+    "comment": "@within CPtrInfo\n@tag Method\n@method writeRef\n@tag must_use\n\nWrite address to data.\n\t\nUseful when writing pointer fields of structures.\n\n@param target Target data to write address into\n@param ref Memory address to write\n@param offset Offset to write address into\n",
+    "comment_linemap": [
       586,
       587,
       588,
@@ -600,55 +933,94 @@
       594,
       595,
       596,
-      597
+      597,
+      598
+    ],
+    "underline": "\twriteRef: (\n\t\tself: CPtrInfo<T>,\n\t\ttarget: RefData | BoxData,\n\t\tref: RefData | BoxData | ClosureData,\n\t\toffset: number?\n\t) -> (),\n}\n\n",
+    "underline_linemap": [
+      599,
+      600,
+      601,
+      602,
+      603,
+      604,
+      605,
+      606,
+      607
     ]
   },
   {
-    "comments": "@class CArrInfo\n\nA c sized array type information. It can be used for sturct field.\n\nFor function arguments, use CPtr instead.\n",
-    "linenums": [
+    "comment": "@class CArrInfo\n\nA c sized array type information. It can be used for sturct field.\n\nFor function arguments, use CPtr instead.\n",
+    "comment_linemap": [
       608,
       609,
       610,
       611,
-      612
+      612,
+      613
+    ],
+    "underline": "export type CArrInfo<T, R> = {\n\t",
+    "underline_linemap": [
+      614,
+      615
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Field\n@readonly\n@field size\n\nThe total size of the array in bytes.\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Field\n@readonly\n@field size\n\nThe total size of the array in bytes.\n",
+    "comment_linemap": [
       616,
       617,
       618,
       619,
       620,
-      621
+      621,
+      622
+    ],
+    "underline": "\tsize: number,\n\t",
+    "underline_linemap": [
+      623,
+      624
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Field\n@readonly\n@field length\n\nThe length of the array.\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Field\n@readonly\n@field length\n\nThe length of the array.\n",
+    "comment_linemap": [
       625,
       626,
       627,
       628,
       629,
-      630
+      630,
+      631
+    ],
+    "underline": "\tlength: number,\n\t",
+    "underline_linemap": [
+      632,
+      633
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Field\n@readonly\n@field inner\n\nThe inner element type of the array.\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Field\n@readonly\n@field inner\n\nThe inner element type of the array.\n",
+    "comment_linemap": [
       634,
       635,
       636,
       637,
       638,
-      639
+      639,
+      640
+    ],
+    "underline": "\tinner: T,\n\n\t\n\t",
+    "underline_linemap": [
+      641,
+      642,
+      643,
+      644
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a pointer subtype.\n\n@return A pointer subtype\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a pointer subtype.\n\n@return A pointer subtype\n",
+    "comment_linemap": [
       645,
       646,
       647,
@@ -656,12 +1028,20 @@
       649,
       650,
       651,
-      652
+      652,
+      653
+    ],
+    "underline": "\tptr: (self: CArrInfo<T, R>) -> CPtrInfo<CArrInfo<T, R>>,\n\n\t\n\t",
+    "underline_linemap": [
+      654,
+      655,
+      656,
+      657
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Method\n@method box\n@tag must_use\n\nCreate a box with initial values.\n\n@param table The array of field values\n@return A box\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Method\n@method box\n@tag must_use\n\nCreate a box with initial values.\n\n@param table The array of field values\n@return A box\n",
+    "comment_linemap": [
       658,
       659,
       660,
@@ -670,12 +1050,18 @@
       663,
       664,
       665,
-      666
+      666,
+      667
+    ],
+    "underline": "\tbox: (self: CArrInfo<T, R>, table: { T }) -> BoxData,\n\t",
+    "underline_linemap": [
+      668,
+      669
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Method\n@method readData\n@tag must_use\n\nRead a lua table from reference or box.\n\n@param target Target to read data from\n@param offset Offset to read data from\n@return A table\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Method\n@method readData\n@tag must_use\n\nRead a lua table from reference or box.\n\n@param target Target to read data from\n@param offset Offset to read data from\n@return A table\n",
+    "comment_linemap": [
       670,
       671,
       672,
@@ -685,12 +1071,18 @@
       676,
       677,
       678,
-      679
+      679,
+      680
+    ],
+    "underline": "\treadData: (self: CArrInfo<T, R>, target: RefData | BoxData, offset: number?) -> { T },\n\t",
+    "underline_linemap": [
+      681,
+      682
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Method\n@method writeData\n@tag must_use\n\nWrite a lua table into reference or box.\n\n@param target Target to write data into\n@param table Lua data to write\n@param offset Offset to write data into\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Method\n@method writeData\n@tag must_use\n\nWrite a lua table into reference or box.\n\n@param target Target to write data into\n@param table Lua data to write\n@param offset Offset to write data into\n",
+    "comment_linemap": [
       683,
       684,
       685,
@@ -700,12 +1092,23 @@
       689,
       690,
       691,
-      692
+      692,
+      693
+    ],
+    "underline": "\twriteData: (\n\t\tself: CArrInfo<T, R>,\n\t\ttarget: RefData | BoxData,\n\t\tvalue: { R },\n\t\ttarget_offset: number?\n\t) -> (),\n\t",
+    "underline_linemap": [
+      694,
+      695,
+      696,
+      697,
+      698,
+      699,
+      700
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Method\n@method copyData\n\t\nCopy values from the source and paste them into the target.\n\t\n@param dst Where the content will be pasted\n@param src The source data\n@param dstOffset The offset in the dst where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Method\n@method copyData\n\t\nCopy values from the source and paste them into the target.\n\t\n@param dst Where the content will be pasted\n@param src The source data\n@param dstOffset The offset in the dst where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n",
+    "comment_linemap": [
       701,
       702,
       703,
@@ -715,12 +1118,26 @@
       707,
       708,
       709,
-      710
+      710,
+      711
+    ],
+    "underline": "\tcopyData: (\n\t\tself: CArrInfo<T, R>,\n\t\tdst: RefData | BoxData,\n\t\tsrc: RefData | BoxData,\n\t\tdstOffset: number?,\n\t\tsrcOffset: number?\n\t) -> (),\n\n\t\n\t",
+    "underline_linemap": [
+      712,
+      713,
+      714,
+      715,
+      716,
+      717,
+      718,
+      719,
+      720,
+      721
     ]
   },
   {
-    "comments": "@within CArrInfo\n@tag Method\n@method offset\n@tag must_use\n\nGet the byte offset of the field.\n\t\t\n@param index The element index\n@return The byte offset\n\t",
-    "linenums": [
+    "comment": "@within CArrInfo\n@tag Method\n@method offset\n@tag must_use\n\nGet the byte offset of the field.\n\t\t\n@param index The element index\n@return The byte offset\n",
+    "comment_linemap": [
       722,
       723,
       724,
@@ -729,22 +1146,36 @@
       727,
       728,
       729,
-      730
+      730,
+      731
+    ],
+    "underline": "\toffset: (self: CArrInfo<T, R>, index: number) -> number,\n}\n\n",
+    "underline_linemap": [
+      732,
+      733,
+      734,
+      735
     ]
   },
   {
-    "comments": "@class CFnInfo\n\nA C function pointer type information, with function signature.\n\nFor struct field, array element, or function arguments, use `void:ptr()` instead.\n",
-    "linenums": [
+    "comment": "@class CFnInfo\n\nA C function pointer type information, with function signature.\n\nFor struct field, array element, or function arguments, use `void:ptr()` instead.\n",
+    "comment_linemap": [
       736,
       737,
       738,
       739,
-      740
+      740,
+      741
+    ],
+    "underline": "export type CFnInfo = {\n\t",
+    "underline_linemap": [
+      742,
+      743
     ]
   },
   {
-    "comments": "@within CFnInfo\n@tag Field\n@readonly\n@field size\n\nThe size of a function pointer.\n\nEquivalent to `ffi.c.usize.size`.\n\t",
-    "linenums": [
+    "comment": "@within CFnInfo\n@tag Field\n@readonly\n@field size\n\nThe size of a function pointer.\n\nEquivalent to `ffi.c.usize.size`.\n",
+    "comment_linemap": [
       744,
       745,
       746,
@@ -752,12 +1183,20 @@
       748,
       749,
       750,
-      751
+      751,
+      752
+    ],
+    "underline": "\tsize: number,\n\n\t\n\t",
+    "underline_linemap": [
+      753,
+      754,
+      755,
+      756
     ]
   },
   {
-    "comments": "@within CFnInfo\n@tag Method\n@method callable\n@tag must_use\n\nCreate a callable from reference.\n\n@return A callable\n\t",
-    "linenums": [
+    "comment": "@within CFnInfo\n@tag Method\n@method callable\n@tag must_use\n\nCreate a callable from reference.\n\n@return A callable\n",
+    "comment_linemap": [
       757,
       758,
       759,
@@ -765,12 +1204,18 @@
       761,
       762,
       763,
-      764
+      764,
+      765
+    ],
+    "underline": "\tcallable: (self: CFnInfo, functionRef: RefData) -> CallableData,\n\t",
+    "underline_linemap": [
+      766,
+      767
     ]
   },
   {
-    "comments": "@within CFnInfo\n@tag Method\n@method closure\n@tag must_use\n\nCreate a closure from lua function.\n\nTo return some data, lua function should write value into ret reference.\n\n@return A closure\n\t",
-    "linenums": [
+    "comment": "@within CFnInfo\n@tag Method\n@method closure\n@tag must_use\n\nCreate a closure from lua function.\n\nTo return some data, lua function should write value into ret reference.\n\n@return A closure\n",
+    "comment_linemap": [
       768,
       769,
       770,
@@ -780,31 +1225,53 @@
       774,
       775,
       776,
-      777
+      777,
+      778
+    ],
+    "underline": "\tclosure: (self: CFnInfo, (ret: RefData, ...RefData) -> ()) -> ClosureData,\n}\n\n",
+    "underline_linemap": [
+      779,
+      780,
+      781,
+      782
     ]
   },
   {
-    "comments": "@class CStructInfo\n\nA c struct type information.\n",
-    "linenums": [
+    "comment": "@class CStructInfo\n\nA c struct type information.\n",
+    "comment_linemap": [
       783,
       784,
-      785
+      785,
+      786
+    ],
+    "underline": "export type CStructInfo = {\n\t",
+    "underline_linemap": [
+      787,
+      788
     ]
   },
   {
-    "comments": "@within CStructInfo\n@tag Field\n@readonly\n@field size\n\nThe size of a struct, including padding.\n\t",
-    "linenums": [
+    "comment": "@within CStructInfo\n@tag Field\n@readonly\n@field size\n\nThe size of a struct, including padding.\n",
+    "comment_linemap": [
       789,
       790,
       791,
       792,
       793,
-      794
+      794,
+      795
+    ],
+    "underline": "\tsize: number,\n\n\t\n\t",
+    "underline_linemap": [
+      796,
+      797,
+      798,
+      799
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method arr\n@tag must_use\n\nCreate a struct array type.\n\n@param length The length of the array\n@return A struct array type\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method arr\n@tag must_use\n\nCreate a struct array type.\n\n@param length The length of the array\n@return A struct array type\n",
+    "comment_linemap": [
       800,
       801,
       802,
@@ -813,12 +1280,18 @@
       805,
       806,
       807,
-      808
+      808,
+      809
+    ],
+    "underline": "\tarr: (self: CStructInfo, length: number) -> CArrInfo<CStructInfo, { any }>,\n\t",
+    "underline_linemap": [
+      810,
+      811
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a struct pointer type.\n\n@return A struct pointer type\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a struct pointer type.\n\n@return A struct pointer type\n",
+    "comment_linemap": [
       812,
       813,
       814,
@@ -826,12 +1299,20 @@
       816,
       817,
       818,
-      819
+      819,
+      820
+    ],
+    "underline": "\tptr: (self: CStructInfo) -> CPtrInfo<CStructInfo>,\n\n\t\n\t",
+    "underline_linemap": [
+      821,
+      822,
+      823,
+      824
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method box\n@tag must_use\n\nCreate a box with initial value.\n\n@param table The array of field values\n@return A box\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method box\n@tag must_use\n\nCreate a box with initial value.\n\n@param table The array of field values\n@return A box\n",
+    "comment_linemap": [
       825,
       826,
       827,
@@ -840,12 +1321,18 @@
       830,
       831,
       832,
-      833
+      833,
+      834
+    ],
+    "underline": "\tbox: (self: CStructInfo, table: { any }) -> BoxData,\n\t",
+    "underline_linemap": [
+      835,
+      836
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method readData\n@tag must_use\n\nRead a lua table from reference or box.\n\n@param target Target to read data from\n@param offset Offset to read data from\n@return A table\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method readData\n@tag must_use\n\nRead a lua table from reference or box.\n\n@param target Target to read data from\n@param offset Offset to read data from\n@return A table\n",
+    "comment_linemap": [
       837,
       838,
       839,
@@ -855,12 +1342,18 @@
       843,
       844,
       845,
-      846
+      846,
+      847
+    ],
+    "underline": "\treadData: (self: CStructInfo, target: RefData | BoxData, offset: number?) -> { any },\n\t",
+    "underline_linemap": [
+      848,
+      849
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method writeData\n\nWrite a lua table into reference or box.\n\n@param target Target to write data into\n@param table Lua data to write\n@param offset Offset to write data into\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method writeData\n\nWrite a lua table into reference or box.\n\n@param target Target to write data into\n@param table Lua data to write\n@param offset Offset to write data into\n",
+    "comment_linemap": [
       850,
       851,
       852,
@@ -869,12 +1362,23 @@
       855,
       856,
       857,
-      858
+      858,
+      859
+    ],
+    "underline": "\twriteData: (\n\t\tself: CStructInfo,\n\t\ttarget: RefData | BoxData,\n\t\ttable: { any },\n\t\toffset: number?\n\t) -> (),\n\t",
+    "underline_linemap": [
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method copyData\n\nCopy values from the source and paste them into the target.\n\n@param dst Where the content will be pasted\n@param src The source data\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method copyData\n\nCopy values from the source and paste them into the target.\n\n@param dst Where the content will be pasted\n@param src The source data\n@param dstOffset The offset in the destination where the content will be pasted\n@param srcOffset The offset in the source data from where the content will be copied\n",
+    "comment_linemap": [
       867,
       868,
       869,
@@ -884,12 +1388,26 @@
       873,
       874,
       875,
-      876
+      876,
+      877
+    ],
+    "underline": "\tcopyData: (\n\t\tself: CStructInfo,\n\t\tdst: RefData | BoxData,\n\t\tsrc: RefData | BoxData,\n\t\tdstOffset: number?,\n\t\tsrcOffset: number?\n\t) -> (),\n\n\t\n\t",
+    "underline_linemap": [
+      878,
+      879,
+      880,
+      881,
+      882,
+      883,
+      884,
+      885,
+      886,
+      887
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method offset\n@tag must_use\n\nGet the field offset.\n\n@param index The field index\n@return The byte offset\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method offset\n@tag must_use\n\nGet the field offset.\n\n@param index The field index\n@return The byte offset\n",
+    "comment_linemap": [
       888,
       889,
       890,
@@ -898,12 +1416,18 @@
       893,
       894,
       895,
-      896
+      896,
+      897
+    ],
+    "underline": "\toffset: (self: CStructInfo, index: number) -> number,\n\t",
+    "underline_linemap": [
+      898,
+      899
     ]
   },
   {
-    "comments": "@within CSturctInfo\n@tag Method\n@method field\n@tag must_use\n\nGet the field type.\n\t\t\n@param index The field index\n@return The field type\n\t",
-    "linenums": [
+    "comment": "@within CSturctInfo\n@tag Method\n@method field\n@tag must_use\n\nGet the field type.\n\t\t\n@param index The field index\n@return The field type\n",
+    "comment_linemap": [
       900,
       901,
       902,
@@ -912,31 +1436,53 @@
       905,
       906,
       907,
-      908
+      908,
+      909
+    ],
+    "underline": "\tfield: (self: CStructInfo, index: number) -> CTypes,\n}\n\n",
+    "underline_linemap": [
+      910,
+      911,
+      912,
+      913
     ]
   },
   {
-    "comments": "@class CVoidInfo\n\nA type that represents c void. can only be used for the function return type.\n",
-    "linenums": [
+    "comment": "@class CVoidInfo\n\nA type that represents c void. can only be used for the function return type.\n",
+    "comment_linemap": [
       914,
       915,
-      916
+      916,
+      917
+    ],
+    "underline": "export type CVoidInfo = {\n\t",
+    "underline_linemap": [
+      918,
+      919
     ]
   },
   {
-    "comments": "@within CVoidInfo\n@tag Field\n@readonly\n@field size\n\nThe size of the void type. It is always 0.\n\t",
-    "linenums": [
+    "comment": "@within CVoidInfo\n@tag Field\n@readonly\n@field size\n\nThe size of the void type. It is always 0.\n",
+    "comment_linemap": [
       920,
       921,
       922,
       923,
       924,
-      925
+      925,
+      926
+    ],
+    "underline": "\tsize: number,\n\n\t\n\t",
+    "underline_linemap": [
+      927,
+      928,
+      929,
+      930
     ]
   },
   {
-    "comments": "@within CVoidInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a generic pointer type.\n\n@return Generic pointer type, equivalent to `*void` in C.\n\t",
-    "linenums": [
+    "comment": "@within CVoidInfo\n@tag Method\n@method ptr\n@tag must_use\n\nCreate a generic pointer type.\n\n@return Generic pointer type, equivalent to `*void` in C.\n",
+    "comment_linemap": [
       931,
       932,
       933,
@@ -944,138 +1490,250 @@
       935,
       936,
       937,
-      938
+      938,
+      939
+    ],
+    "underline": "\tptr: (self: CVoidInfo) -> CPtrInfo<CVoidInfo>,\n}\nc.void = {} :: CVoidInfo\n\n\n\n",
+    "underline_linemap": [
+      940,
+      941,
+      942,
+      943,
+      944,
+      945,
+      946
     ]
   },
   {
-    "comments": "@prop u8 CTypeInfo\n@within FFI\n\nA 8-bit sized unsigned integer, Equivalent to `uint8_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop u8 CTypeInfo\n@within FFI\n\nA 8-bit sized unsigned integer, Equivalent to `uint8_t` in `stdint`.\n",
+    "comment_linemap": [
       947,
       948,
       949,
-      950
+      950,
+      951
+    ],
+    "underline": "ffi.u8 = {} :: u8\nexport type u8 = NumCType<\"u8\">\n",
+    "underline_linemap": [
+      952,
+      953,
+      954
     ]
   },
   {
-    "comments": "@prop u16 CTypeInfo\n@within FFI\n\nA 16-bit sized unsigned integer, Equivalent to `uint16_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop u16 CTypeInfo\n@within FFI\n\nA 16-bit sized unsigned integer, Equivalent to `uint16_t` in `stdint`.\n",
+    "comment_linemap": [
       955,
       956,
       957,
-      958
+      958,
+      959
+    ],
+    "underline": "ffi.u16 = {} :: u16\nexport type u16 = NumCType<\"u16\">\n",
+    "underline_linemap": [
+      960,
+      961,
+      962
     ]
   },
   {
-    "comments": "@prop u32 CTypeInfo\n@within FFI\n\nA 32-bit sized unsigned integer, Equivalent to `uint32_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop u32 CTypeInfo\n@within FFI\n\nA 32-bit sized unsigned integer, Equivalent to `uint32_t` in `stdint`.\n",
+    "comment_linemap": [
       963,
       964,
       965,
-      966
+      966,
+      967
+    ],
+    "underline": "ffi.u32 = {} :: u32\nexport type u32 = NumCType<\"u32\">\n",
+    "underline_linemap": [
+      968,
+      969,
+      970
     ]
   },
   {
-    "comments": "@prop u64 CTypeInfo\n@within FFI\n\nA 64-bit sized unsigned integer, Equivalent to `uint64_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop u64 CTypeInfo\n@within FFI\n\nA 64-bit sized unsigned integer, Equivalent to `uint64_t` in `stdint`.\n",
+    "comment_linemap": [
       971,
       972,
       973,
-      974
+      974,
+      975
+    ],
+    "underline": "ffi.u64 = {} :: u64\nexport type u64 = NumCType<\"u64\">\n",
+    "underline_linemap": [
+      976,
+      977,
+      978
     ]
   },
   {
-    "comments": "@prop u128 CTypeInfo\n@within FFI\n\nA 128-bit sized unsigned integer, Equivalent to `uint128_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop u128 CTypeInfo\n@within FFI\n\nA 128-bit sized unsigned integer, Equivalent to `uint128_t` in `stdint`.\n",
+    "comment_linemap": [
       979,
       980,
       981,
-      982
+      982,
+      983
+    ],
+    "underline": "ffi.u128 = {} :: u128\nexport type u128 = NumCType<\"u128\">\n",
+    "underline_linemap": [
+      984,
+      985,
+      986
     ]
   },
   {
-    "comments": "@prop i8 CTypeInfo\n@within FFI\n\nA 8-bit sized signed integer, Equivalent to `int8_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop i8 CTypeInfo\n@within FFI\n\nA 8-bit sized signed integer, Equivalent to `int8_t` in `stdint`.\n",
+    "comment_linemap": [
       987,
       988,
       989,
-      990
+      990,
+      991
+    ],
+    "underline": "ffi.i8 = {} :: i8\nexport type i8 = NumCType<\"i8\">\n",
+    "underline_linemap": [
+      992,
+      993,
+      994
     ]
   },
   {
-    "comments": "@prop i16 CTypeInfo\n@within FFI\n\nA 16-bit sized signed integer, Equivalent to `int16_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop i16 CTypeInfo\n@within FFI\n\nA 16-bit sized signed integer, Equivalent to `int16_t` in `stdint`.\n",
+    "comment_linemap": [
       995,
       996,
       997,
-      998
+      998,
+      999
+    ],
+    "underline": "ffi.i16 = {} :: i16\nexport type i16 = NumCType<\"i16\">\n",
+    "underline_linemap": [
+      1000,
+      1001,
+      1002
     ]
   },
   {
-    "comments": "@prop i32 CTypeInfo\n@within FFI\n\nA 32-bit sized signed integer, Equivalent to `int32_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop i32 CTypeInfo\n@within FFI\n\nA 32-bit sized signed integer, Equivalent to `int32_t` in `stdint`.\n",
+    "comment_linemap": [
       1003,
       1004,
       1005,
-      1006
+      1006,
+      1007
+    ],
+    "underline": "ffi.i32 = {} :: i32\nexport type i32 = NumCType<\"i32\">\n",
+    "underline_linemap": [
+      1008,
+      1009,
+      1010
     ]
   },
   {
-    "comments": "@prop i64 CTypeInfo\n@within FFI\n\nA 64-bit sized signed integer, Equivalent to `int64_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop i64 CTypeInfo\n@within FFI\n\nA 64-bit sized signed integer, Equivalent to `int64_t` in `stdint`.\n",
+    "comment_linemap": [
       1011,
       1012,
       1013,
-      1014
+      1014,
+      1015
+    ],
+    "underline": "ffi.i64 = {} :: i64\nexport type i64 = NumCType<\"i64\">\n",
+    "underline_linemap": [
+      1016,
+      1017,
+      1018
     ]
   },
   {
-    "comments": "@prop i128 CTypeInfo\n@within FFI\n\nA 128-bit sized signed integer, Equivalent to `int128_t` in `stdint`.\n",
-    "linenums": [
+    "comment": "@prop i128 CTypeInfo\n@within FFI\n\nA 128-bit sized signed integer, Equivalent to `int128_t` in `stdint`.\n",
+    "comment_linemap": [
       1019,
       1020,
       1021,
-      1022
+      1022,
+      1023
+    ],
+    "underline": "ffi.i128 = {} :: i128\nexport type i128 = NumCType<\"i128\">\n",
+    "underline_linemap": [
+      1024,
+      1025,
+      1026
     ]
   },
   {
-    "comments": "@prop f32 CTypeInfo\n@within FFI\n\nA single-precision 32-bit sized floating-point, Almost always equivalent to `float` in C.\n",
-    "linenums": [
+    "comment": "@prop f32 CTypeInfo\n@within FFI\n\nA single-precision 32-bit sized floating-point, Almost always equivalent to `float` in C.\n",
+    "comment_linemap": [
       1027,
       1028,
       1029,
-      1030
+      1030,
+      1031
+    ],
+    "underline": "ffi.f32 = {} :: f32\nexport type f32 = NumCType<\"f32\">\n",
+    "underline_linemap": [
+      1032,
+      1033,
+      1034
     ]
   },
   {
-    "comments": "@prop f64 CTypeInfo\n@within FFI\n\nA double-precision 64-bit sized floating-point, Almost always equivalent to `double` in C.\n",
-    "linenums": [
+    "comment": "@prop f64 CTypeInfo\n@within FFI\n\nA double-precision 64-bit sized floating-point, Almost always equivalent to `double` in C.\n",
+    "comment_linemap": [
       1035,
       1036,
       1037,
-      1038
+      1038,
+      1039
+    ],
+    "underline": "ffi.f64 = {} :: f64\nexport type f64 = NumCType<\"f64\">\n",
+    "underline_linemap": [
+      1040,
+      1041,
+      1042
     ]
   },
   {
-    "comments": "@prop usize CTypeInfo\n@within FFI\n\nA machine specific pointer sized unsigned integer.\n",
-    "linenums": [
+    "comment": "@prop usize CTypeInfo\n@within FFI\n\nA machine specific pointer sized unsigned integer.\n",
+    "comment_linemap": [
       1043,
       1044,
       1045,
-      1046
+      1046,
+      1047
+    ],
+    "underline": "ffi.usize = {} :: usize\nexport type usize = NumCType<\"usize\">\n",
+    "underline_linemap": [
+      1048,
+      1049,
+      1050
     ]
   },
   {
-    "comments": "@prop isize CTypeInfo\n@within FFI\n\nA machine specific pointer sized signed integer.\n",
-    "linenums": [
+    "comment": "@prop isize CTypeInfo\n@within FFI\n\nA machine specific pointer sized signed integer.\n",
+    "comment_linemap": [
       1051,
       1052,
       1053,
-      1054
+      1054,
+      1055
+    ],
+    "underline": "ffi.isize = {} :: isize\nexport type isize = NumCType<\"isize\">\n\n\n\n",
+    "underline_linemap": [
+      1056,
+      1057,
+      1058,
+      1059,
+      1060,
+      1061
     ]
   },
   {
-    "comments": "@prop char CTypeInfo\n@within C\n\nCompiler defined C `char` type.\n\nThe signedness may differ depending on the compiler and platform.\n\nYou can get signedness by `signedness` field.\n",
-    "linenums": [
+    "comment": "@prop char CTypeInfo\n@within C\n\nCompiler defined C `char` type.\n\nThe signedness may differ depending on the compiler and platform.\n\nYou can get signedness by `signedness` field.\n",
+    "comment_linemap": [
       1062,
       1063,
       1064,
@@ -1083,124 +1741,236 @@
       1066,
       1067,
       1068,
-      1069
+      1069,
+      1070
+    ],
+    "underline": "c.char = {} :: char\nexport type char = NumCType<\"char\">\n",
+    "underline_linemap": [
+      1071,
+      1072,
+      1073
     ]
   },
   {
-    "comments": "@prop uchar CTypeInfo\n@within C\n\nCompiler defined C `unsigned char` type.\n\nMostly equivalent to `u8`.\n",
-    "linenums": [
+    "comment": "@prop uchar CTypeInfo\n@within C\n\nCompiler defined C `unsigned char` type.\n\nMostly equivalent to `u8`.\n",
+    "comment_linemap": [
       1074,
       1075,
       1076,
       1077,
       1078,
-      1079
+      1079,
+      1080
+    ],
+    "underline": "c.uchar = {} :: uchar\nexport type uchar = NumCType<\"uchar\">\n",
+    "underline_linemap": [
+      1081,
+      1082,
+      1083
     ]
   },
   {
-    "comments": "@prop schar CTypeInfo\n@within C\n\nCompiler defined C `signed char` type.\n",
-    "linenums": [
+    "comment": "@prop schar CTypeInfo\n@within C\n\nCompiler defined C `signed char` type.\n",
+    "comment_linemap": [
       1084,
       1085,
       1086,
-      1087
+      1087,
+      1088
+    ],
+    "underline": "c.schar = {} :: schar\nexport type schar = NumCType<\"schar\">\n",
+    "underline_linemap": [
+      1089,
+      1090,
+      1091
     ]
   },
   {
-    "comments": "@prop short CTypeInfo\n@within C\n\nCompiler defined C `short` type.\n",
-    "linenums": [
+    "comment": "@prop short CTypeInfo\n@within C\n\nCompiler defined C `short` type.\n",
+    "comment_linemap": [
       1092,
       1093,
       1094,
-      1095
+      1095,
+      1096
+    ],
+    "underline": "c.short = {} :: short\nexport type short = NumCType<\"short\">\n",
+    "underline_linemap": [
+      1097,
+      1098,
+      1099
     ]
   },
   {
-    "comments": "@prop ushort CTypeInfo\n@within C\n\nCompiler defined C `unsigned short` type.\n",
-    "linenums": [
+    "comment": "@prop ushort CTypeInfo\n@within C\n\nCompiler defined C `unsigned short` type.\n",
+    "comment_linemap": [
       1100,
       1101,
       1102,
-      1103
+      1103,
+      1104
+    ],
+    "underline": "c.ushort = {} :: ushort\nexport type ushort = NumCType<\"ushort\">\n",
+    "underline_linemap": [
+      1105,
+      1106,
+      1107
     ]
   },
   {
-    "comments": "@prop int CTypeInfo\n@within C\n\nCompiler defined C `int` type.\n\nThe side may differ depending on the compiler and platform.\n",
-    "linenums": [
+    "comment": "@prop int CTypeInfo\n@within C\n\nCompiler defined C `int` type.\n\nThe side may differ depending on the compiler and platform.\n",
+    "comment_linemap": [
       1108,
       1109,
       1110,
       1111,
       1112,
-      1113
+      1113,
+      1114
+    ],
+    "underline": "c.int = {} :: int\nexport type int = NumCType<\"int\">\n",
+    "underline_linemap": [
+      1115,
+      1116,
+      1117
     ]
   },
   {
-    "comments": "@prop uint CTypeInfo\n@within C\n\nCompiler defined C `unsigned int` type.\n\nThe side may differ depending on the compiler and platform.\n",
-    "linenums": [
+    "comment": "@prop uint CTypeInfo\n@within C\n\nCompiler defined C `unsigned int` type.\n\nThe side may differ depending on the compiler and platform.\n",
+    "comment_linemap": [
       1118,
       1119,
       1120,
       1121,
       1122,
-      1123
+      1123,
+      1124
+    ],
+    "underline": "c.uint = {} :: uint\nexport type uint = NumCType<\"uint\">\n",
+    "underline_linemap": [
+      1125,
+      1126,
+      1127
     ]
   },
   {
-    "comments": "@prop long CTypeInfo\n@within C\n\nCompiler defined C `long` type.\n\nThe side may differ depending on the compiler and platform.\n",
-    "linenums": [
+    "comment": "@prop long CTypeInfo\n@within C\n\nCompiler defined C `long` type.\n\nThe side may differ depending on the compiler and platform.\n",
+    "comment_linemap": [
       1128,
       1129,
       1130,
       1131,
       1132,
-      1133
+      1133,
+      1134
+    ],
+    "underline": "c.long = {} :: long\nexport type long = NumCType<\"long\">\n",
+    "underline_linemap": [
+      1135,
+      1136,
+      1137
     ]
   },
   {
-    "comments": "@prop ulong CTypeInfo\n@within C\n\nCompiler defined C `unsigned long` type.\n\nThe side may differ depending on the compiler and platform.\n",
-    "linenums": [
+    "comment": "@prop ulong CTypeInfo\n@within C\n\nCompiler defined C `unsigned long` type.\n\nThe side may differ depending on the compiler and platform.\n",
+    "comment_linemap": [
       1138,
       1139,
       1140,
       1141,
       1142,
-      1143
+      1143,
+      1144
+    ],
+    "underline": "c.ulong = {} :: ulong\nexport type ulong = NumCType<\"ulong\">\n",
+    "underline_linemap": [
+      1145,
+      1146,
+      1147
     ]
   },
   {
-    "comments": "@prop longlong CTypeInfo\n@within C\n\nCompiler defined C `unsigned longlong` type.\n",
-    "linenums": [
+    "comment": "@prop longlong CTypeInfo\n@within C\n\nCompiler defined C `unsigned longlong` type.\n",
+    "comment_linemap": [
       1148,
       1149,
       1150,
-      1151
+      1151,
+      1152
+    ],
+    "underline": "c.longlong = {} :: longlong\nexport type longlong = NumCType<\"longlong\">\n",
+    "underline_linemap": [
+      1153,
+      1154,
+      1155
     ]
   },
   {
-    "comments": "@prop longlong CTypeInfo\n@within C\n\nCompiler defined C `unsigned longlong` type.\n",
-    "linenums": [
+    "comment": "@prop longlong CTypeInfo\n@within C\n\nCompiler defined C `unsigned longlong` type.\n",
+    "comment_linemap": [
       1156,
       1157,
       1158,
-      1159
+      1159,
+      1160
+    ],
+    "underline": "c.ulonglong = {} :: ulonglong\nexport type ulonglong = NumCType<\"ulonglong\">\n\n\n",
+    "underline_linemap": [
+      1161,
+      1162,
+      1163,
+      1164,
+      1165
     ]
   },
   {
-    "comments": "@class CTypes\n\nAll possible C types.\n",
-    "linenums": [
+    "comment": "@class CTypes\n\nAll possible C types.\n",
+    "comment_linemap": [
       1166,
       1167,
-      1168
+      1168,
+      1169
+    ],
+    "underline": "export type CTypes =\n\tu8\n\t| u16\n\t| u32\n\t| u64\n\t| u128\n\t| i8\n\t| i16\n\t| i32\n\t| i64\n\t| i128\n\t| f32\n\t| f64\n\t| usize\n\t| isize\n\t| char\n\t| uchar\n\t| schar\n\t| short\n\t| ushort\n\t| int\n\t| uint\n\t| long\n\t| ulong\n\t| longlong\n\t| ulonglong\n\t| CArrInfo<CTypes, any>\n\t| CPtrInfo<CTypes>\n\t| CFnInfo\n\t| CStructInfo\n\t| CVoidInfo\n\n",
+    "underline_linemap": [
+      1170,
+      1171,
+      1172,
+      1173,
+      1174,
+      1175,
+      1176,
+      1177,
+      1178,
+      1179,
+      1180,
+      1181,
+      1182,
+      1183,
+      1184,
+      1185,
+      1186,
+      1187,
+      1188,
+      1189,
+      1190,
+      1191,
+      1192,
+      1193,
+      1194,
+      1195,
+      1196,
+      1197,
+      1198,
+      1199,
+      1200,
+      1201,
+      1202
     ]
   },
   {
-    "comments": "@within C\n@tag must_use\n\nCreate a function signature type information.\n\n@param args An array of CTypes represents the arguments of the function\n@param ret The return type of the function\n@return A function signature type information\n",
-    "func": {
-      "method": false,
-      "name": "fn"
-    },
-    "linenums": [
+    "comment": "@within C\n@tag must_use\n\nCreate a function signature type information.\n\n@param args An array of CTypes represents the arguments of the function\n@param ret The return type of the function\n@return A function signature type information\n",
+    "comment_linemap": [
       1203,
       1204,
       1205,
@@ -1208,32 +1978,42 @@
       1207,
       1208,
       1209,
-      1210
+      1210,
+      1211
+    ],
+    "underline": "function c.fn(args: { CTypes }, ret: CTypes): CFnInfo\n\treturn nil :: any\nend\n\n",
+    "underline_linemap": [
+      1212,
+      1213,
+      1214,
+      1215,
+      1216
     ]
   },
   {
-    "comments": "@within C\n@tag must_use\n\nCreate a struct type information.\n\n@param fields An array of CTypes represents the fields of the struct\n@return A struct type information\n",
-    "func": {
-      "method": false,
-      "name": "struct"
-    },
-    "linenums": [
+    "comment": "@within C\n@tag must_use\n\nCreate a struct type information.\n\n@param fields An array of CTypes represents the fields of the struct\n@return A struct type information\n",
+    "comment_linemap": [
       1217,
       1218,
       1219,
       1220,
       1221,
       1222,
-      1223
+      1223,
+      1224
+    ],
+    "underline": "function c.struct(fields: { CTypes }): CStructInfo\n\treturn nil :: any\nend\n\n",
+    "underline_linemap": [
+      1225,
+      1226,
+      1227,
+      1228,
+      1229
     ]
   },
   {
-    "comments": "@within FFI\n@tag must_use\n\nCreate a `Ref` with address 0.\n\nCan be used for receive a pointer from external function or pass it as an argument.\n\n@return A zero initialized Ref\n",
-    "func": {
-      "method": false,
-      "name": "nullRef"
-    },
-    "linenums": [
+    "comment": "@within FFI\n@tag must_use\n\nCreate a `Ref` with address 0.\n\nCan be used for receive a pointer from external function or pass it as an argument.\n\n@return A zero initialized Ref\n",
+    "comment_linemap": [
       1230,
       1231,
       1232,
@@ -1241,16 +2021,21 @@
       1234,
       1235,
       1236,
-      1237
+      1237,
+      1238
+    ],
+    "underline": "function ffi.nullRef(): RefData\n\treturn nil :: any\nend\n\n",
+    "underline_linemap": [
+      1239,
+      1240,
+      1241,
+      1242,
+      1243
     ]
   },
   {
-    "comments": "@within FFI\n@tag must_use\n\nCreate a `Box` with specific size.\nThe created box is not filed with zero.\n\n@param size The size of the new box\n@return A allocated box\n",
-    "func": {
-      "method": false,
-      "name": "box"
-    },
-    "linenums": [
+    "comment": "@within FFI\n@tag must_use\n\nCreate a `Box` with specific size.\nThe created box is not filed with zero.\n\n@param size The size of the new box\n@return A allocated box\n",
+    "comment_linemap": [
       1244,
       1245,
       1246,
@@ -1258,53 +2043,78 @@
       1248,
       1249,
       1250,
-      1251
+      1251,
+      1252
+    ],
+    "underline": "function ffi.box(size: number): BoxData\n\treturn nil :: any\nend\n\n",
+    "underline_linemap": [
+      1253,
+      1254,
+      1255,
+      1256,
+      1257
     ]
   },
   {
-    "comments": "@within FFI\n@tag must_use\n\nOpen a dynamic library.\n\n@param name The name of the target library\n@return A dynamic library handle\n",
-    "func": {
-      "method": false,
-      "name": "open"
-    },
-    "linenums": [
+    "comment": "@within FFI\n@tag must_use\n\nOpen a dynamic library.\n\n@param name The name of the target library\n@return A dynamic library handle\n",
+    "comment_linemap": [
       1258,
       1259,
       1260,
       1261,
       1262,
       1263,
-      1264
+      1264,
+      1265
+    ],
+    "underline": "function ffi.open(name: string): LibData\n\treturn nil :: any\nend\n\n",
+    "underline_linemap": [
+      1266,
+      1267,
+      1268,
+      1269,
+      1270
     ]
   },
   {
-    "comments": "@within FFI\n@tag must_use\n\nReturn `true` if the second argument is an integer (i32).\n\n@param val A lua value to check\n@return Whether val is an integer or not\n",
-    "func": {
-      "method": false,
-      "name": "isInteger"
-    },
-    "linenums": [
+    "comment": "@within FFI\n@tag must_use\n\nReturn `true` if the second argument is an integer (i32).\n\n@param val A lua value to check\n@return Whether val is an integer or not\n",
+    "comment_linemap": [
       1271,
       1272,
       1273,
       1274,
       1275,
       1276,
-      1277
+      1277,
+      1278
+    ],
+    "underline": "function ffi.isInteger<T>(val: T): boolean\n\treturn nil :: any\nend\n\n",
+    "underline_linemap": [
+      1279,
+      1280,
+      1281,
+      1282,
+      1283
     ]
   },
   {
-    "comments": "@within FFI\n\nFree referenced memory.\n\n@param data Target memory to free\n",
-    "func": {
-      "method": false,
-      "name": "free"
-    },
-    "linenums": [
+    "comment": "@within FFI\n\nFree referenced memory.\n\n@param data Target memory to free\n",
+    "comment_linemap": [
       1284,
       1285,
       1286,
       1287,
-      1288
+      1288,
+      1289
+    ],
+    "underline": "function ffi.free(data: RefData | BoxData)\n\treturn nil :: any\nend\n\nreturn ffi\n",
+    "underline_linemap": [
+      1290,
+      1291,
+      1292,
+      1293,
+      1294,
+      1295
     ]
   }
 ]

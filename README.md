@@ -36,4 +36,5 @@ It does not always produce the same results as the official moonwave extractor.
 - source map (line info)
 - external tag
 - docgen types, static? etc (compat with lune-doc)
-- type extract (!!)
+- type extract (!!) (with highlight)
+- if multiple kind tag, seperate it

@@ -2,11 +2,11 @@
   ":ungrouped": {},
   "BoxData": {
     "client": false,
-    "comments": "A user manageable heap memory.",
+    "comment": "A user manageable heap memory.",
     "fields": [
       {
         "client": false,
-        "comments": "The size of the box.",
+        "comment": "The size of the box.",
         "ignore": false,
         "kind": "field",
         "line": 196,
@@ -15,23 +15,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "BoxData\n",
             "line": 196,
-            "tag": "within"
+            "name": "within",
+            "value": "BoxData\n"
           },
           {
-            "content": "Field\n",
             "line": 197,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 198,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "size\n",
             "line": 199,
-            "tag": "field"
+            "name": "field",
+            "value": "size\n"
           }
         ],
         "readonly": true,
@@ -49,7 +49,7 @@
     "methods": [
       {
         "client": false,
-        "comments": "Fill the box with zero.",
+        "comment": "Fill the box with zero.",
         "ignore": false,
         "kind": "method",
         "line": 206,
@@ -58,24 +58,24 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "BoxData\n",
             "line": 206,
-            "tag": "within"
+            "name": "within",
+            "value": "BoxData\n"
           },
           {
-            "content": "Method\n",
             "line": 207,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "zero\n",
             "line": 208,
-            "tag": "method"
+            "name": "method",
+            "value": "zero\n"
           },
           {
-            "content": "`BoxData` itself for convenience\n",
             "line": 212,
-            "tag": "return"
+            "name": "return",
+            "value": "`BoxData` itself for convenience\n"
           }
         ],
         "returns": [
@@ -94,7 +94,7 @@
       },
       {
         "client": false,
-        "comments": "Create a reference of the box after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.",
+        "comment": "Create a reference of the box after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.",
         "ignore": false,
         "kind": "method",
         "line": 216,
@@ -110,29 +110,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "BoxData\n",
             "line": 216,
-            "tag": "within"
+            "name": "within",
+            "value": "BoxData\n"
           },
           {
-            "content": "Method\n",
             "line": 217,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "leak\n",
             "line": 218,
-            "tag": "method"
+            "name": "method",
+            "value": "leak\n"
           },
           {
-            "content": "offset Create a reference at the given offset\n",
             "line": 224,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Create a reference at the given offset\n"
           },
           {
-            "content": "A reference of the box\n",
             "line": 225,
-            "tag": "return"
+            "name": "return",
+            "value": "A reference of the box\n"
           }
         ],
         "returns": [
@@ -151,7 +151,7 @@
       },
       {
         "client": false,
-        "comments": "Create a reference of the box.\n\nThe created reference keeps the box from being garbage collected until the reference itself is collected.",
+        "comment": "Create a reference of the box.\n\nThe created reference keeps the box from being garbage collected until the reference itself is collected.",
         "ignore": false,
         "kind": "method",
         "line": 229,
@@ -167,34 +167,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "BoxData\n",
             "line": 229,
-            "tag": "within"
+            "name": "within",
+            "value": "BoxData\n"
           },
           {
-            "content": "Method\n",
             "line": 230,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ref\n",
             "line": 231,
-            "tag": "method"
+            "name": "method",
+            "value": "ref\n"
           },
           {
-            "content": "must_use\n",
             "line": 232,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "offset Create a reference at the given offset\n",
             "line": 238,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Create a reference at the given offset\n"
           },
           {
-            "content": "A reference of the box\n",
             "line": 239,
-            "tag": "return"
+            "name": "return",
+            "value": "A reference of the box\n"
           }
         ],
         "returns": [
@@ -214,7 +214,7 @@
       },
       {
         "client": false,
-        "comments": "Copy content from another data with specific length.",
+        "comment": "Copy content from another data with specific length.",
         "ignore": false,
         "kind": "method",
         "line": 243,
@@ -245,44 +245,44 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "BoxData\n",
             "line": 243,
-            "tag": "within"
+            "name": "within",
+            "value": "BoxData\n"
           },
           {
-            "content": "Method\n",
             "line": 244,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "copyFrom\n",
             "line": 245,
-            "tag": "method"
+            "name": "method",
+            "value": "copyFrom\n"
           },
           {
-            "content": "src The source data\n",
             "line": 249,
-            "tag": "param"
+            "name": "param",
+            "value": "src The source data\n"
           },
           {
-            "content": "length The amount of data to copy, in bytes\n",
             "line": 250,
-            "tag": "param"
+            "name": "param",
+            "value": "length The amount of data to copy, in bytes\n"
           },
           {
-            "content": "dstOffset The offset in the destination where the content will be pasted\n",
             "line": 251,
-            "tag": "param"
+            "name": "param",
+            "value": "dstOffset The offset in the destination where the content will be pasted\n"
           },
           {
-            "content": "srcOffset The offset in the source data from where the content will be copied\n",
             "line": 252,
-            "tag": "param"
+            "name": "param",
+            "value": "srcOffset The offset in the source data from where the content will be copied\n"
           },
           {
-            "content": "`BoxData` itself for convenience\n",
             "line": 253,
-            "tag": "return"
+            "name": "return",
+            "value": "`BoxData` itself for convenience\n"
           }
         ],
         "returns": [
@@ -301,7 +301,7 @@
       },
       {
         "client": false,
-        "comments": "Read string from data with specific length without null termination.",
+        "comment": "Read string from data with specific length without null termination.",
         "ignore": false,
         "kind": "method",
         "line": 263,
@@ -322,39 +322,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "BoxData\n",
             "line": 263,
-            "tag": "within"
+            "name": "within",
+            "value": "BoxData\n"
           },
           {
-            "content": "Method\n",
             "line": 264,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "readString\n",
             "line": 265,
-            "tag": "method"
+            "name": "method",
+            "value": "readString\n"
           },
           {
-            "content": "must_use\n",
             "line": 266,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "length The amount of data to read, in bytes\n",
             "line": 270,
-            "tag": "param"
+            "name": "param",
+            "value": "length The amount of data to read, in bytes\n"
           },
           {
-            "content": "offset Offset to read string from\n",
             "line": 271,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to read string from\n"
           },
           {
-            "content": "A string\n",
             "line": 272,
-            "tag": "return"
+            "name": "return",
+            "value": "A string\n"
           }
         ],
         "returns": [
@@ -374,7 +374,7 @@
       },
       {
         "client": false,
-        "comments": "Write string into data without null termination.",
+        "comment": "Write string into data without null termination.",
         "ignore": false,
         "kind": "method",
         "line": 276,
@@ -405,44 +405,44 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "BoxData\n",
             "line": 276,
-            "tag": "within"
+            "name": "within",
+            "value": "BoxData\n"
           },
           {
-            "content": "Method\n",
             "line": 277,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "writeString\n",
             "line": 278,
-            "tag": "method"
+            "name": "method",
+            "value": "writeString\n"
           },
           {
-            "content": "src The source string\n",
             "line": 282,
-            "tag": "param"
+            "name": "param",
+            "value": "src The source string\n"
           },
           {
-            "content": "length The amount of data to write, in bytes\n",
             "line": 283,
-            "tag": "param"
+            "name": "param",
+            "value": "length The amount of data to write, in bytes\n"
           },
           {
-            "content": "dstOffset The offset in the destination where the content will be pasted\n",
             "line": 284,
-            "tag": "param"
+            "name": "param",
+            "value": "dstOffset The offset in the destination where the content will be pasted\n"
           },
           {
-            "content": "srcOffset The offset in the source string from where the content will be copied\n",
             "line": 285,
-            "tag": "param"
+            "name": "param",
+            "value": "srcOffset The offset in the source string from where the content will be copied\n"
           },
           {
-            "content": "`BoxData` itself for convenience\n",
             "line": 286,
-            "tag": "return"
+            "name": "return",
+            "value": "`BoxData` itself for convenience\n"
           }
         ],
         "returns": [
@@ -465,9 +465,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "BoxData\n",
         "line": 190,
-        "tag": "class"
+        "name": "class",
+        "value": "BoxData\n"
       }
     ],
     "server": false,
@@ -476,123 +476,7 @@
   },
   "C": {
     "client": false,
-    "comments": "Namespace for compile time sized c types.",
-    "functions": [
-      {
-        "client": false,
-        "comments": "Create a function signature type information.",
-        "ignore": false,
-        "kind": "function",
-        "line": 1203,
-        "name": "fn",
-        "params": [
-          {
-            "description": "An array of CTypes represents the arguments of the function\n",
-            "line": 1208,
-            "name": "args"
-          },
-          {
-            "description": "The return type of the function\n",
-            "line": 1209,
-            "name": "ret"
-          }
-        ],
-        "plugin": false,
-        "private": false,
-        "raw_tags": [
-          {
-            "content": "C\n",
-            "line": 1203,
-            "tag": "within"
-          },
-          {
-            "content": "must_use\n",
-            "line": 1204,
-            "tag": "tag"
-          },
-          {
-            "content": "args An array of CTypes represents the arguments of the function\n",
-            "line": 1208,
-            "tag": "param"
-          },
-          {
-            "content": "ret The return type of the function\n",
-            "line": 1209,
-            "tag": "param"
-          },
-          {
-            "content": "A function signature type information\n",
-            "line": 1210,
-            "tag": "return"
-          }
-        ],
-        "returns": [
-          {
-            "description": "A function signature type information\n",
-            "line": 1210
-          }
-        ],
-        "server": false,
-        "tags": [
-          "must_use\n"
-        ],
-        "unreleased": false,
-        "within": "C",
-        "yields": false
-      },
-      {
-        "client": false,
-        "comments": "Create a struct type information.",
-        "ignore": false,
-        "kind": "function",
-        "line": 1217,
-        "name": "struct",
-        "params": [
-          {
-            "description": "An array of CTypes represents the fields of the struct\n",
-            "line": 1222,
-            "name": "fields"
-          }
-        ],
-        "plugin": false,
-        "private": false,
-        "raw_tags": [
-          {
-            "content": "C\n",
-            "line": 1217,
-            "tag": "within"
-          },
-          {
-            "content": "must_use\n",
-            "line": 1218,
-            "tag": "tag"
-          },
-          {
-            "content": "fields An array of CTypes represents the fields of the struct\n",
-            "line": 1222,
-            "tag": "param"
-          },
-          {
-            "content": "A struct type information\n",
-            "line": 1223,
-            "tag": "return"
-          }
-        ],
-        "returns": [
-          {
-            "description": "A struct type information\n",
-            "line": 1223
-          }
-        ],
-        "server": false,
-        "tags": [
-          "must_use\n"
-        ],
-        "unreleased": false,
-        "within": "C",
-        "yields": false
-      }
-    ],
+    "comment": "Namespace for compile time sized c types.",
     "ignore": false,
     "kind": "class",
     "line": 47,
@@ -602,7 +486,7 @@
     "props": [
       {
         "client": false,
-        "comments": "Compiler defined C `char` type.\n\nThe signedness may differ depending on the compiler and platform.\n\nYou can get signedness by `signedness` field.",
+        "comment": "Compiler defined C `char` type.\n\nThe signedness may differ depending on the compiler and platform.\n\nYou can get signedness by `signedness` field.",
         "ignore": false,
         "kind": "prop",
         "line": 1062,
@@ -611,14 +495,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "char CTypeInfo\n",
             "line": 1062,
-            "tag": "prop"
+            "name": "prop",
+            "value": "char CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1063,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -629,7 +513,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `unsigned char` type.\n\nMostly equivalent to `u8`.",
+        "comment": "Compiler defined C `unsigned char` type.\n\nMostly equivalent to `u8`.",
         "ignore": false,
         "kind": "prop",
         "line": 1074,
@@ -638,14 +522,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "uchar CTypeInfo\n",
             "line": 1074,
-            "tag": "prop"
+            "name": "prop",
+            "value": "uchar CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1075,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -656,7 +540,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `signed char` type.",
+        "comment": "Compiler defined C `signed char` type.",
         "ignore": false,
         "kind": "prop",
         "line": 1084,
@@ -665,14 +549,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "schar CTypeInfo\n",
             "line": 1084,
-            "tag": "prop"
+            "name": "prop",
+            "value": "schar CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1085,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -683,7 +567,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `short` type.",
+        "comment": "Compiler defined C `short` type.",
         "ignore": false,
         "kind": "prop",
         "line": 1092,
@@ -692,14 +576,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "short CTypeInfo\n",
             "line": 1092,
-            "tag": "prop"
+            "name": "prop",
+            "value": "short CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1093,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -710,7 +594,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `unsigned short` type.",
+        "comment": "Compiler defined C `unsigned short` type.",
         "ignore": false,
         "kind": "prop",
         "line": 1100,
@@ -719,14 +603,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "ushort CTypeInfo\n",
             "line": 1100,
-            "tag": "prop"
+            "name": "prop",
+            "value": "ushort CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1101,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -737,7 +621,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `int` type.\n\nThe side may differ depending on the compiler and platform.",
+        "comment": "Compiler defined C `int` type.\n\nThe side may differ depending on the compiler and platform.",
         "ignore": false,
         "kind": "prop",
         "line": 1108,
@@ -746,14 +630,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "int CTypeInfo\n",
             "line": 1108,
-            "tag": "prop"
+            "name": "prop",
+            "value": "int CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1109,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -764,7 +648,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `unsigned int` type.\n\nThe side may differ depending on the compiler and platform.",
+        "comment": "Compiler defined C `unsigned int` type.\n\nThe side may differ depending on the compiler and platform.",
         "ignore": false,
         "kind": "prop",
         "line": 1118,
@@ -773,14 +657,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "uint CTypeInfo\n",
             "line": 1118,
-            "tag": "prop"
+            "name": "prop",
+            "value": "uint CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1119,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -791,7 +675,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `long` type.\n\nThe side may differ depending on the compiler and platform.",
+        "comment": "Compiler defined C `long` type.\n\nThe side may differ depending on the compiler and platform.",
         "ignore": false,
         "kind": "prop",
         "line": 1128,
@@ -800,14 +684,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "long CTypeInfo\n",
             "line": 1128,
-            "tag": "prop"
+            "name": "prop",
+            "value": "long CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1129,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -818,7 +702,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `unsigned long` type.\n\nThe side may differ depending on the compiler and platform.",
+        "comment": "Compiler defined C `unsigned long` type.\n\nThe side may differ depending on the compiler and platform.",
         "ignore": false,
         "kind": "prop",
         "line": 1138,
@@ -827,14 +711,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "ulong CTypeInfo\n",
             "line": 1138,
-            "tag": "prop"
+            "name": "prop",
+            "value": "ulong CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1139,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -845,7 +729,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `unsigned longlong` type.",
+        "comment": "Compiler defined C `unsigned longlong` type.",
         "ignore": false,
         "kind": "prop",
         "line": 1148,
@@ -854,14 +738,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "longlong CTypeInfo\n",
             "line": 1148,
-            "tag": "prop"
+            "name": "prop",
+            "value": "longlong CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1149,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -872,7 +756,7 @@
       },
       {
         "client": false,
-        "comments": "Compiler defined C `unsigned longlong` type.",
+        "comment": "Compiler defined C `unsigned longlong` type.",
         "ignore": false,
         "kind": "prop",
         "line": 1156,
@@ -881,14 +765,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "longlong CTypeInfo\n",
             "line": 1156,
-            "tag": "prop"
+            "name": "prop",
+            "value": "longlong CTypeInfo\n"
           },
           {
-            "content": "C\n",
             "line": 1157,
-            "tag": "within"
+            "name": "within",
+            "value": "C\n"
           }
         ],
         "readonly": false,
@@ -900,22 +784,85 @@
     ],
     "raw_tags": [
       {
-        "content": "C\n",
         "line": 47,
-        "tag": "class"
+        "name": "class",
+        "value": "C\n"
       }
     ],
     "server": false,
+    "unknowns": [
+      {
+        "comment": "Create a function signature type information.",
+        "kind": "unknown",
+        "line": 1203,
+        "raw_tags": [
+          {
+            "line": 1203,
+            "name": "within",
+            "value": "C\n"
+          },
+          {
+            "line": 1204,
+            "name": "tag",
+            "value": "must_use\n"
+          },
+          {
+            "line": 1208,
+            "name": "param",
+            "value": "args An array of CTypes represents the arguments of the function\n"
+          },
+          {
+            "line": 1209,
+            "name": "param",
+            "value": "ret The return type of the function\n"
+          },
+          {
+            "line": 1210,
+            "name": "return",
+            "value": "A function signature type information\n"
+          }
+        ],
+        "within": "C"
+      },
+      {
+        "comment": "Create a struct type information.",
+        "kind": "unknown",
+        "line": 1217,
+        "raw_tags": [
+          {
+            "line": 1217,
+            "name": "within",
+            "value": "C\n"
+          },
+          {
+            "line": 1218,
+            "name": "tag",
+            "value": "must_use\n"
+          },
+          {
+            "line": 1222,
+            "name": "param",
+            "value": "fields An array of CTypes represents the fields of the struct\n"
+          },
+          {
+            "line": 1223,
+            "name": "return",
+            "value": "A struct type information\n"
+          }
+        ],
+        "within": "C"
+      }
+    ],
     "unreleased": false,
     "within": "C"
   },
   "CArrInfo": {
     "client": false,
-    "comments": "A c sized array type information. It can be used for sturct field.\n\nFor function arguments, use CPtr instead.",
+    "comment": "A c sized array type information. It can be used for sturct field.\n\nFor function arguments, use CPtr instead.",
     "fields": [
       {
         "client": false,
-        "comments": "The total size of the array in bytes.",
+        "comment": "The total size of the array in bytes.",
         "ignore": false,
         "kind": "field",
         "line": 616,
@@ -924,23 +871,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 616,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 617,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 618,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "size\n",
             "line": 619,
-            "tag": "field"
+            "name": "field",
+            "value": "size\n"
           }
         ],
         "readonly": true,
@@ -953,7 +900,7 @@
       },
       {
         "client": false,
-        "comments": "The length of the array.",
+        "comment": "The length of the array.",
         "ignore": false,
         "kind": "field",
         "line": 625,
@@ -962,23 +909,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 625,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 626,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 627,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "length\n",
             "line": 628,
-            "tag": "field"
+            "name": "field",
+            "value": "length\n"
           }
         ],
         "readonly": true,
@@ -991,7 +938,7 @@
       },
       {
         "client": false,
-        "comments": "The inner element type of the array.",
+        "comment": "The inner element type of the array.",
         "ignore": false,
         "kind": "field",
         "line": 634,
@@ -1000,23 +947,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 634,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 635,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 636,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "inner\n",
             "line": 637,
-            "tag": "field"
+            "name": "field",
+            "value": "inner\n"
           }
         ],
         "readonly": true,
@@ -1034,7 +981,7 @@
     "methods": [
       {
         "client": false,
-        "comments": "Create a pointer subtype.",
+        "comment": "Create a pointer subtype.",
         "ignore": false,
         "kind": "method",
         "line": 645,
@@ -1043,29 +990,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 645,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 646,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ptr\n",
             "line": 647,
-            "tag": "method"
+            "name": "method",
+            "value": "ptr\n"
           },
           {
-            "content": "must_use\n",
             "line": 648,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A pointer subtype\n",
             "line": 652,
-            "tag": "return"
+            "name": "return",
+            "value": "A pointer subtype\n"
           }
         ],
         "returns": [
@@ -1085,7 +1032,7 @@
       },
       {
         "client": false,
-        "comments": "Create a box with initial values.",
+        "comment": "Create a box with initial values.",
         "ignore": false,
         "kind": "method",
         "line": 658,
@@ -1101,34 +1048,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 658,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 659,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "box\n",
             "line": 660,
-            "tag": "method"
+            "name": "method",
+            "value": "box\n"
           },
           {
-            "content": "must_use\n",
             "line": 661,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "table The array of field values\n",
             "line": 665,
-            "tag": "param"
+            "name": "param",
+            "value": "table The array of field values\n"
           },
           {
-            "content": "A box\n",
             "line": 666,
-            "tag": "return"
+            "name": "return",
+            "value": "A box\n"
           }
         ],
         "returns": [
@@ -1148,7 +1095,7 @@
       },
       {
         "client": false,
-        "comments": "Read a lua table from reference or box.",
+        "comment": "Read a lua table from reference or box.",
         "ignore": false,
         "kind": "method",
         "line": 670,
@@ -1169,39 +1116,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 670,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 671,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "readData\n",
             "line": 672,
-            "tag": "method"
+            "name": "method",
+            "value": "readData\n"
           },
           {
-            "content": "must_use\n",
             "line": 673,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "target Target to read data from\n",
             "line": 677,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target to read data from\n"
           },
           {
-            "content": "offset Offset to read data from\n",
             "line": 678,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to read data from\n"
           },
           {
-            "content": "A table\n",
             "line": 679,
-            "tag": "return"
+            "name": "return",
+            "value": "A table\n"
           }
         ],
         "returns": [
@@ -1221,7 +1168,7 @@
       },
       {
         "client": false,
-        "comments": "Write a lua table into reference or box.",
+        "comment": "Write a lua table into reference or box.",
         "ignore": false,
         "kind": "method",
         "line": 683,
@@ -1247,39 +1194,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 683,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 684,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "writeData\n",
             "line": 685,
-            "tag": "method"
+            "name": "method",
+            "value": "writeData\n"
           },
           {
-            "content": "must_use\n",
             "line": 686,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "target Target to write data into\n",
             "line": 690,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target to write data into\n"
           },
           {
-            "content": "table Lua data to write\n",
             "line": 691,
-            "tag": "param"
+            "name": "param",
+            "value": "table Lua data to write\n"
           },
           {
-            "content": "offset Offset to write data into\n",
             "line": 692,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to write data into\n"
           }
         ],
         "server": false,
@@ -1293,7 +1240,7 @@
       },
       {
         "client": false,
-        "comments": "Copy values from the source and paste them into the target.",
+        "comment": "Copy values from the source and paste them into the target.",
         "ignore": false,
         "kind": "method",
         "line": 701,
@@ -1324,39 +1271,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 701,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 702,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "copyData\n",
             "line": 703,
-            "tag": "method"
+            "name": "method",
+            "value": "copyData\n"
           },
           {
-            "content": "dst Where the content will be pasted\n",
             "line": 707,
-            "tag": "param"
+            "name": "param",
+            "value": "dst Where the content will be pasted\n"
           },
           {
-            "content": "src The source data\n",
             "line": 708,
-            "tag": "param"
+            "name": "param",
+            "value": "src The source data\n"
           },
           {
-            "content": "dstOffset The offset in the dst where the content will be pasted\n",
             "line": 709,
-            "tag": "param"
+            "name": "param",
+            "value": "dstOffset The offset in the dst where the content will be pasted\n"
           },
           {
-            "content": "srcOffset The offset in the source data from where the content will be copied\n",
             "line": 710,
-            "tag": "param"
+            "name": "param",
+            "value": "srcOffset The offset in the source data from where the content will be copied\n"
           }
         ],
         "server": false,
@@ -1369,7 +1316,7 @@
       },
       {
         "client": false,
-        "comments": "Get the byte offset of the field.",
+        "comment": "Get the byte offset of the field.",
         "ignore": false,
         "kind": "method",
         "line": 722,
@@ -1385,34 +1332,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CArrInfo\n",
             "line": 722,
-            "tag": "within"
+            "name": "within",
+            "value": "CArrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 723,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "offset\n",
             "line": 724,
-            "tag": "method"
+            "name": "method",
+            "value": "offset\n"
           },
           {
-            "content": "must_use\n",
             "line": 725,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "index The element index\n",
             "line": 729,
-            "tag": "param"
+            "name": "param",
+            "value": "index The element index\n"
           },
           {
-            "content": "The byte offset\n",
             "line": 730,
-            "tag": "return"
+            "name": "return",
+            "value": "The byte offset\n"
           }
         ],
         "returns": [
@@ -1436,9 +1383,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CArrInfo\n",
         "line": 608,
-        "tag": "class"
+        "name": "class",
+        "value": "CArrInfo\n"
       }
     ],
     "server": false,
@@ -1447,11 +1394,11 @@
   },
   "CFnInfo": {
     "client": false,
-    "comments": "A C function pointer type information, with function signature.\n\nFor struct field, array element, or function arguments, use `void:ptr()` instead.",
+    "comment": "A C function pointer type information, with function signature.\n\nFor struct field, array element, or function arguments, use `void:ptr()` instead.",
     "fields": [
       {
         "client": false,
-        "comments": "The size of a function pointer.\n\nEquivalent to `ffi.c.usize.size`.",
+        "comment": "The size of a function pointer.\n\nEquivalent to `ffi.c.usize.size`.",
         "ignore": false,
         "kind": "field",
         "line": 744,
@@ -1460,23 +1407,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CFnInfo\n",
             "line": 744,
-            "tag": "within"
+            "name": "within",
+            "value": "CFnInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 745,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 746,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "size\n",
             "line": 747,
-            "tag": "field"
+            "name": "field",
+            "value": "size\n"
           }
         ],
         "readonly": true,
@@ -1494,7 +1441,7 @@
     "methods": [
       {
         "client": false,
-        "comments": "Create a callable from reference.",
+        "comment": "Create a callable from reference.",
         "ignore": false,
         "kind": "method",
         "line": 757,
@@ -1503,29 +1450,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CFnInfo\n",
             "line": 757,
-            "tag": "within"
+            "name": "within",
+            "value": "CFnInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 758,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "callable\n",
             "line": 759,
-            "tag": "method"
+            "name": "method",
+            "value": "callable\n"
           },
           {
-            "content": "must_use\n",
             "line": 760,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A callable\n",
             "line": 764,
-            "tag": "return"
+            "name": "return",
+            "value": "A callable\n"
           }
         ],
         "returns": [
@@ -1545,7 +1492,7 @@
       },
       {
         "client": false,
-        "comments": "Create a closure from lua function.\n\nTo return some data, lua function should write value into ret reference.",
+        "comment": "Create a closure from lua function.\n\nTo return some data, lua function should write value into ret reference.",
         "ignore": false,
         "kind": "method",
         "line": 768,
@@ -1554,29 +1501,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CFnInfo\n",
             "line": 768,
-            "tag": "within"
+            "name": "within",
+            "value": "CFnInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 769,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "closure\n",
             "line": 770,
-            "tag": "method"
+            "name": "method",
+            "value": "closure\n"
           },
           {
-            "content": "must_use\n",
             "line": 771,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A closure\n",
             "line": 777,
-            "tag": "return"
+            "name": "return",
+            "value": "A closure\n"
           }
         ],
         "returns": [
@@ -1600,9 +1547,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CFnInfo\n",
         "line": 736,
-        "tag": "class"
+        "name": "class",
+        "value": "CFnInfo\n"
       }
     ],
     "server": false,
@@ -1611,11 +1558,11 @@
   },
   "CPtrInfo": {
     "client": false,
-    "comments": "A c pointer type information.",
+    "comment": "A c pointer type information.",
     "fields": [
       {
         "client": false,
-        "comments": "The size of a pointer. should be the same for all pointers.\n\nEquivalent to `ffi.c.usize.size`.",
+        "comment": "The size of a pointer. should be the same for all pointers.\n\nEquivalent to `ffi.c.usize.size`.",
         "ignore": false,
         "kind": "field",
         "line": 514,
@@ -1624,23 +1571,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CPtrInfo\n",
             "line": 514,
-            "tag": "within"
+            "name": "within",
+            "value": "CPtrInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 515,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 516,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "size\n",
             "line": 517,
-            "tag": "field"
+            "name": "field",
+            "value": "size\n"
           }
         ],
         "readonly": true,
@@ -1653,7 +1600,7 @@
       },
       {
         "client": false,
-        "comments": "The inner type of the pointer.",
+        "comment": "The inner type of the pointer.",
         "ignore": false,
         "kind": "field",
         "line": 525,
@@ -1662,23 +1609,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CPtrInfo\n",
             "line": 525,
-            "tag": "within"
+            "name": "within",
+            "value": "CPtrInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 526,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 527,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "inner\n",
             "line": 528,
-            "tag": "field"
+            "name": "field",
+            "value": "inner\n"
           }
         ],
         "readonly": true,
@@ -1696,7 +1643,7 @@
     "methods": [
       {
         "client": false,
-        "comments": "Create an array subtype with specific length.",
+        "comment": "Create an array subtype with specific length.",
         "ignore": false,
         "kind": "method",
         "line": 537,
@@ -1712,34 +1659,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CPtrInfo\n",
             "line": 537,
-            "tag": "within"
+            "name": "within",
+            "value": "CPtrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 538,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "arr\n",
             "line": 539,
-            "tag": "method"
+            "name": "method",
+            "value": "arr\n"
           },
           {
-            "content": "must_use\n",
             "line": 540,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "length The length of the array\n",
             "line": 544,
-            "tag": "param"
+            "name": "param",
+            "value": "length The length of the array\n"
           },
           {
-            "content": "An array subtype\n",
             "line": 545,
-            "tag": "return"
+            "name": "return",
+            "value": "An array subtype\n"
           }
         ],
         "returns": [
@@ -1759,7 +1706,7 @@
       },
       {
         "client": false,
-        "comments": "Create a pointer subtype.",
+        "comment": "Create a pointer subtype.",
         "ignore": false,
         "kind": "method",
         "line": 550,
@@ -1768,29 +1715,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CPtrInfo\n",
             "line": 550,
-            "tag": "within"
+            "name": "within",
+            "value": "CPtrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 551,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ptr\n",
             "line": 552,
-            "tag": "method"
+            "name": "method",
+            "value": "ptr\n"
           },
           {
-            "content": "must_use\n",
             "line": 553,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A pointer subtype\n",
             "line": 557,
-            "tag": "return"
+            "name": "return",
+            "value": "A pointer subtype\n"
           }
         ],
         "returns": [
@@ -1810,7 +1757,7 @@
       },
       {
         "client": false,
-        "comments": "Read address from data, then return RefData.\n\nUseful when reading pointer fields of structures.\n\nIf the `ref` argument is given, rather than create new RefData, update it.",
+        "comment": "Read address from data, then return RefData.\n\nUseful when reading pointer fields of structures.\n\nIf the `ref` argument is given, rather than create new RefData, update it.",
         "ignore": false,
         "kind": "method",
         "line": 563,
@@ -1836,44 +1783,44 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CPtrInfo\n",
             "line": 563,
-            "tag": "within"
+            "name": "within",
+            "value": "CPtrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 564,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "readRef\n",
             "line": 565,
-            "tag": "method"
+            "name": "method",
+            "value": "readRef\n"
           },
           {
-            "content": "must_use\n",
             "line": 566,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "target Target data to read address from\n",
             "line": 574,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target data to read address from\n"
           },
           {
-            "content": "offset Offset to read address from\n",
             "line": 575,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to read address from\n"
           },
           {
-            "content": "ref RefData to update\n",
             "line": 576,
-            "tag": "param"
+            "name": "param",
+            "value": "ref RefData to update\n"
           },
           {
-            "content": "A lua value\n",
             "line": 577,
-            "tag": "return"
+            "name": "return",
+            "value": "A lua value\n"
           }
         ],
         "returns": [
@@ -1893,7 +1840,7 @@
       },
       {
         "client": false,
-        "comments": "Write address to data.\n\t\nUseful when writing pointer fields of structures.",
+        "comment": "Write address to data.\n\t\nUseful when writing pointer fields of structures.",
         "ignore": false,
         "kind": "method",
         "line": 586,
@@ -1919,39 +1866,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CPtrInfo\n",
             "line": 586,
-            "tag": "within"
+            "name": "within",
+            "value": "CPtrInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 587,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "writeRef\n",
             "line": 588,
-            "tag": "method"
+            "name": "method",
+            "value": "writeRef\n"
           },
           {
-            "content": "must_use\n",
             "line": 589,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "target Target data to write address into\n",
             "line": 595,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target data to write address into\n"
           },
           {
-            "content": "ref Memory address to write\n",
             "line": 596,
-            "tag": "param"
+            "name": "param",
+            "value": "ref Memory address to write\n"
           },
           {
-            "content": "offset Offset to write address into\n",
             "line": 597,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to write address into\n"
           }
         ],
         "server": false,
@@ -1969,9 +1916,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CPtrInfo\n",
         "line": 508,
-        "tag": "class"
+        "name": "class",
+        "value": "CPtrInfo\n"
       }
     ],
     "server": false,
@@ -1980,11 +1927,11 @@
   },
   "CStructInfo": {
     "client": false,
-    "comments": "A c struct type information.",
+    "comment": "A c struct type information.",
     "fields": [
       {
         "client": false,
-        "comments": "The size of a struct, including padding.",
+        "comment": "The size of a struct, including padding.",
         "ignore": false,
         "kind": "field",
         "line": 789,
@@ -1993,23 +1940,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CStructInfo\n",
             "line": 789,
-            "tag": "within"
+            "name": "within",
+            "value": "CStructInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 790,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 791,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "size\n",
             "line": 792,
-            "tag": "field"
+            "name": "field",
+            "value": "size\n"
           }
         ],
         "readonly": true,
@@ -2029,9 +1976,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CStructInfo\n",
         "line": 783,
-        "tag": "class"
+        "name": "class",
+        "value": "CStructInfo\n"
       }
     ],
     "server": false,
@@ -2042,7 +1989,7 @@
     "methods": [
       {
         "client": false,
-        "comments": "Create a struct array type.",
+        "comment": "Create a struct array type.",
         "ignore": false,
         "kind": "method",
         "line": 800,
@@ -2058,34 +2005,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 800,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 801,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "arr\n",
             "line": 802,
-            "tag": "method"
+            "name": "method",
+            "value": "arr\n"
           },
           {
-            "content": "must_use\n",
             "line": 803,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "length The length of the array\n",
             "line": 807,
-            "tag": "param"
+            "name": "param",
+            "value": "length The length of the array\n"
           },
           {
-            "content": "A struct array type\n",
             "line": 808,
-            "tag": "return"
+            "name": "return",
+            "value": "A struct array type\n"
           }
         ],
         "returns": [
@@ -2105,7 +2052,7 @@
       },
       {
         "client": false,
-        "comments": "Create a struct pointer type.",
+        "comment": "Create a struct pointer type.",
         "ignore": false,
         "kind": "method",
         "line": 812,
@@ -2114,29 +2061,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 812,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 813,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ptr\n",
             "line": 814,
-            "tag": "method"
+            "name": "method",
+            "value": "ptr\n"
           },
           {
-            "content": "must_use\n",
             "line": 815,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A struct pointer type\n",
             "line": 819,
-            "tag": "return"
+            "name": "return",
+            "value": "A struct pointer type\n"
           }
         ],
         "returns": [
@@ -2156,7 +2103,7 @@
       },
       {
         "client": false,
-        "comments": "Create a box with initial value.",
+        "comment": "Create a box with initial value.",
         "ignore": false,
         "kind": "method",
         "line": 825,
@@ -2172,34 +2119,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 825,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 826,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "box\n",
             "line": 827,
-            "tag": "method"
+            "name": "method",
+            "value": "box\n"
           },
           {
-            "content": "must_use\n",
             "line": 828,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "table The array of field values\n",
             "line": 832,
-            "tag": "param"
+            "name": "param",
+            "value": "table The array of field values\n"
           },
           {
-            "content": "A box\n",
             "line": 833,
-            "tag": "return"
+            "name": "return",
+            "value": "A box\n"
           }
         ],
         "returns": [
@@ -2219,7 +2166,7 @@
       },
       {
         "client": false,
-        "comments": "Read a lua table from reference or box.",
+        "comment": "Read a lua table from reference or box.",
         "ignore": false,
         "kind": "method",
         "line": 837,
@@ -2240,39 +2187,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 837,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 838,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "readData\n",
             "line": 839,
-            "tag": "method"
+            "name": "method",
+            "value": "readData\n"
           },
           {
-            "content": "must_use\n",
             "line": 840,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "target Target to read data from\n",
             "line": 844,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target to read data from\n"
           },
           {
-            "content": "offset Offset to read data from\n",
             "line": 845,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to read data from\n"
           },
           {
-            "content": "A table\n",
             "line": 846,
-            "tag": "return"
+            "name": "return",
+            "value": "A table\n"
           }
         ],
         "returns": [
@@ -2292,7 +2239,7 @@
       },
       {
         "client": false,
-        "comments": "Write a lua table into reference or box.",
+        "comment": "Write a lua table into reference or box.",
         "ignore": false,
         "kind": "method",
         "line": 850,
@@ -2318,34 +2265,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 850,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 851,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "writeData\n",
             "line": 852,
-            "tag": "method"
+            "name": "method",
+            "value": "writeData\n"
           },
           {
-            "content": "target Target to write data into\n",
             "line": 856,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target to write data into\n"
           },
           {
-            "content": "table Lua data to write\n",
             "line": 857,
-            "tag": "param"
+            "name": "param",
+            "value": "table Lua data to write\n"
           },
           {
-            "content": "offset Offset to write data into\n",
             "line": 858,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to write data into\n"
           }
         ],
         "server": false,
@@ -2358,7 +2305,7 @@
       },
       {
         "client": false,
-        "comments": "Copy values from the source and paste them into the target.",
+        "comment": "Copy values from the source and paste them into the target.",
         "ignore": false,
         "kind": "method",
         "line": 867,
@@ -2389,39 +2336,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 867,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 868,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "copyData\n",
             "line": 869,
-            "tag": "method"
+            "name": "method",
+            "value": "copyData\n"
           },
           {
-            "content": "dst Where the content will be pasted\n",
             "line": 873,
-            "tag": "param"
+            "name": "param",
+            "value": "dst Where the content will be pasted\n"
           },
           {
-            "content": "src The source data\n",
             "line": 874,
-            "tag": "param"
+            "name": "param",
+            "value": "src The source data\n"
           },
           {
-            "content": "dstOffset The offset in the destination where the content will be pasted\n",
             "line": 875,
-            "tag": "param"
+            "name": "param",
+            "value": "dstOffset The offset in the destination where the content will be pasted\n"
           },
           {
-            "content": "srcOffset The offset in the source data from where the content will be copied\n",
             "line": 876,
-            "tag": "param"
+            "name": "param",
+            "value": "srcOffset The offset in the source data from where the content will be copied\n"
           }
         ],
         "server": false,
@@ -2434,7 +2381,7 @@
       },
       {
         "client": false,
-        "comments": "Get the field offset.",
+        "comment": "Get the field offset.",
         "ignore": false,
         "kind": "method",
         "line": 888,
@@ -2450,34 +2397,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 888,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 889,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "offset\n",
             "line": 890,
-            "tag": "method"
+            "name": "method",
+            "value": "offset\n"
           },
           {
-            "content": "must_use\n",
             "line": 891,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "index The field index\n",
             "line": 895,
-            "tag": "param"
+            "name": "param",
+            "value": "index The field index\n"
           },
           {
-            "content": "The byte offset\n",
             "line": 896,
-            "tag": "return"
+            "name": "return",
+            "value": "The byte offset\n"
           }
         ],
         "returns": [
@@ -2497,7 +2444,7 @@
       },
       {
         "client": false,
-        "comments": "Get the field type.",
+        "comment": "Get the field type.",
         "ignore": false,
         "kind": "method",
         "line": 900,
@@ -2513,34 +2460,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CSturctInfo\n",
             "line": 900,
-            "tag": "within"
+            "name": "within",
+            "value": "CSturctInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 901,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "field\n",
             "line": 902,
-            "tag": "method"
+            "name": "method",
+            "value": "field\n"
           },
           {
-            "content": "must_use\n",
             "line": 903,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "index The field index\n",
             "line": 907,
-            "tag": "param"
+            "name": "param",
+            "value": "index The field index\n"
           },
           {
-            "content": "The field type\n",
             "line": 908,
-            "tag": "return"
+            "name": "return",
+            "value": "The field type\n"
           }
         ],
         "returns": [
@@ -2562,11 +2509,11 @@
   },
   "CTypeInfo": {
     "client": false,
-    "comments": "A c numbric type information.",
+    "comment": "A c numbric type information.",
     "fields": [
       {
         "client": false,
-        "comments": "The size of the type in bytes.",
+        "comment": "The size of the type in bytes.",
         "ignore": false,
         "kind": "field",
         "line": 365,
@@ -2575,23 +2522,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 365,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 366,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 367,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "size\n",
             "line": 368,
-            "tag": "field"
+            "name": "field",
+            "value": "size\n"
           }
         ],
         "readonly": true,
@@ -2604,7 +2551,7 @@
       },
       {
         "client": false,
-        "comments": "The signedness of the type.",
+        "comment": "The signedness of the type.",
         "ignore": false,
         "kind": "field",
         "line": 374,
@@ -2613,23 +2560,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 374,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 375,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 376,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "signedness\n",
             "line": 377,
-            "tag": "field"
+            "name": "field",
+            "value": "signedness\n"
           }
         ],
         "readonly": true,
@@ -2647,7 +2594,7 @@
     "methods": [
       {
         "client": false,
-        "comments": "Create a pointer subtype.",
+        "comment": "Create a pointer subtype.",
         "ignore": false,
         "kind": "method",
         "line": 385,
@@ -2656,29 +2603,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 385,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 386,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ptr\n",
             "line": 387,
-            "tag": "method"
+            "name": "method",
+            "value": "ptr\n"
           },
           {
-            "content": "must_use\n",
             "line": 388,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A pointer subtype\n",
             "line": 392,
-            "tag": "return"
+            "name": "return",
+            "value": "A pointer subtype\n"
           }
         ],
         "returns": [
@@ -2698,7 +2645,7 @@
       },
       {
         "client": false,
-        "comments": "Create an array subtype with specific length.",
+        "comment": "Create an array subtype with specific length.",
         "ignore": false,
         "kind": "method",
         "line": 396,
@@ -2714,34 +2661,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 396,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 397,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "arr\n",
             "line": 398,
-            "tag": "method"
+            "name": "method",
+            "value": "arr\n"
           },
           {
-            "content": "must_use\n",
             "line": 399,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "length The length of the array\n",
             "line": 403,
-            "tag": "param"
+            "name": "param",
+            "value": "length The length of the array\n"
           },
           {
-            "content": "An array subtype\n",
             "line": 404,
-            "tag": "return"
+            "name": "return",
+            "value": "An array subtype\n"
           }
         ],
         "returns": [
@@ -2761,7 +2708,7 @@
       },
       {
         "client": false,
-        "comments": "Create a box with initial values.",
+        "comment": "Create a box with initial values.",
         "ignore": false,
         "kind": "method",
         "line": 410,
@@ -2777,34 +2724,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 410,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 411,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "box\n",
             "line": 412,
-            "tag": "method"
+            "name": "method",
+            "value": "box\n"
           },
           {
-            "content": "must_use\n",
             "line": 413,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "table The array of element values\n",
             "line": 417,
-            "tag": "param"
+            "name": "param",
+            "value": "table The array of element values\n"
           },
           {
-            "content": "A box\n",
             "line": 418,
-            "tag": "return"
+            "name": "return",
+            "value": "A box\n"
           }
         ],
         "returns": [
@@ -2824,7 +2771,7 @@
       },
       {
         "client": false,
-        "comments": "Read a lua value from reference or box.",
+        "comment": "Read a lua value from reference or box.",
         "ignore": false,
         "kind": "method",
         "line": 422,
@@ -2845,39 +2792,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 422,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 423,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "readData\n",
             "line": 424,
-            "tag": "method"
+            "name": "method",
+            "value": "readData\n"
           },
           {
-            "content": "must_use\n",
             "line": 425,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "target Target to read data from\n",
             "line": 429,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target to read data from\n"
           },
           {
-            "content": "offset Offset to read data from\n",
             "line": 430,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to read data from\n"
           },
           {
-            "content": "A lua value\n",
             "line": 431,
-            "tag": "return"
+            "name": "return",
+            "value": "A lua value\n"
           }
         ],
         "returns": [
@@ -2897,7 +2844,7 @@
       },
       {
         "client": false,
-        "comments": "Write a lua value into reference or box.",
+        "comment": "Write a lua value into reference or box.",
         "ignore": false,
         "kind": "method",
         "line": 435,
@@ -2923,34 +2870,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 435,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 436,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "writeData\n",
             "line": 437,
-            "tag": "method"
+            "name": "method",
+            "value": "writeData\n"
           },
           {
-            "content": "target Target to write data into\n",
             "line": 441,
-            "tag": "param"
+            "name": "param",
+            "value": "target Target to write data into\n"
           },
           {
-            "content": "value Lua data to write\n",
             "line": 442,
-            "tag": "param"
+            "name": "param",
+            "value": "value Lua data to write\n"
           },
           {
-            "content": "offset Offset to write data into\n",
             "line": 443,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to write data into\n"
           }
         ],
         "server": false,
@@ -2963,7 +2910,7 @@
       },
       {
         "client": false,
-        "comments": "Copy values from the source and paste them into the target.",
+        "comment": "Copy values from the source and paste them into the target.",
         "ignore": false,
         "kind": "method",
         "line": 447,
@@ -2994,39 +2941,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 447,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 448,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "copyData\n",
             "line": 449,
-            "tag": "method"
+            "name": "method",
+            "value": "copyData\n"
           },
           {
-            "content": "dst Where the content will be pasted\n",
             "line": 453,
-            "tag": "param"
+            "name": "param",
+            "value": "dst Where the content will be pasted\n"
           },
           {
-            "content": "src The source data\n",
             "line": 454,
-            "tag": "param"
+            "name": "param",
+            "value": "src The source data\n"
           },
           {
-            "content": "dstOffset The offset in the destination where the content will be pasted\n",
             "line": 455,
-            "tag": "param"
+            "name": "param",
+            "value": "dstOffset The offset in the destination where the content will be pasted\n"
           },
           {
-            "content": "srcOffset The offset in the source data from where the content will be copied\n",
             "line": 456,
-            "tag": "param"
+            "name": "param",
+            "value": "srcOffset The offset in the source data from where the content will be copied\n"
           }
         ],
         "server": false,
@@ -3039,7 +2986,7 @@
       },
       {
         "client": false,
-        "comments": "Stringify data. Useful when output numbers, which Luau can't handle.",
+        "comment": "Stringify data. Useful when output numbers, which Luau can't handle.",
         "ignore": false,
         "kind": "method",
         "line": 466,
@@ -3060,39 +3007,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 466,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 467,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "stringifyData\n",
             "line": 468,
-            "tag": "method"
+            "name": "method",
+            "value": "stringifyData\n"
           },
           {
-            "content": "must_use\n",
             "line": 469,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "target The target data\n",
             "line": 473,
-            "tag": "param"
+            "name": "param",
+            "value": "target The target data\n"
           },
           {
-            "content": "offset Offset to stringify data from\n",
             "line": 474,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to stringify data from\n"
           },
           {
-            "content": "A stringified data\n",
             "line": 475,
-            "tag": "return"
+            "name": "return",
+            "value": "A stringified data\n"
           }
         ],
         "returns": [
@@ -3112,7 +3059,7 @@
       },
       {
         "client": false,
-        "comments": "Casting data to different type.\n\nMay result in loss of precision.",
+        "comment": "Casting data to different type.\n\nMay result in loss of precision.",
         "ignore": false,
         "kind": "method",
         "line": 482,
@@ -3148,44 +3095,44 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CTypeInfo\n",
             "line": 482,
-            "tag": "within"
+            "name": "within",
+            "value": "CTypeInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 483,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "cast\n",
             "line": 484,
-            "tag": "method"
+            "name": "method",
+            "value": "cast\n"
           },
           {
-            "content": "intoType The target type to convert to\n",
             "line": 490,
-            "tag": "param"
+            "name": "param",
+            "value": "intoType The target type to convert to\n"
           },
           {
-            "content": "fromData Source data to be converted\n",
             "line": 491,
-            "tag": "param"
+            "name": "param",
+            "value": "fromData Source data to be converted\n"
           },
           {
-            "content": "intoData Target to write converted data into\n",
             "line": 492,
-            "tag": "param"
+            "name": "param",
+            "value": "intoData Target to write converted data into\n"
           },
           {
-            "content": "fromOffset The offset in the source data\n",
             "line": 493,
-            "tag": "param"
+            "name": "param",
+            "value": "fromOffset The offset in the source data\n"
           },
           {
-            "content": "intoOffset The offset in the destination\n",
             "line": 494,
-            "tag": "param"
+            "name": "param",
+            "value": "intoOffset The offset in the destination\n"
           }
         ],
         "server": false,
@@ -3202,9 +3149,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CTypeInfo\n",
         "line": 359,
-        "tag": "class"
+        "name": "class",
+        "value": "CTypeInfo\n"
       }
     ],
     "server": false,
@@ -3213,7 +3160,7 @@
   },
   "CTypes": {
     "client": false,
-    "comments": "All possible C types.",
+    "comment": "All possible C types.",
     "ignore": false,
     "kind": "class",
     "line": 1166,
@@ -3222,9 +3169,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CTypes\n",
         "line": 1166,
-        "tag": "class"
+        "name": "class",
+        "value": "CTypes\n"
       }
     ],
     "server": false,
@@ -3233,11 +3180,11 @@
   },
   "CVoidInfo": {
     "client": false,
-    "comments": "A type that represents c void. can only be used for the function return type.",
+    "comment": "A type that represents c void. can only be used for the function return type.",
     "fields": [
       {
         "client": false,
-        "comments": "The size of the void type. It is always 0.",
+        "comment": "The size of the void type. It is always 0.",
         "ignore": false,
         "kind": "field",
         "line": 920,
@@ -3246,23 +3193,23 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CVoidInfo\n",
             "line": 920,
-            "tag": "within"
+            "name": "within",
+            "value": "CVoidInfo\n"
           },
           {
-            "content": "Field\n",
             "line": 921,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Field\n"
           },
           {
             "line": 922,
-            "tag": "readonly"
+            "name": "readonly"
           },
           {
-            "content": "size\n",
             "line": 923,
-            "tag": "field"
+            "name": "field",
+            "value": "size\n"
           }
         ],
         "readonly": true,
@@ -3280,7 +3227,7 @@
     "methods": [
       {
         "client": false,
-        "comments": "Create a generic pointer type.",
+        "comment": "Create a generic pointer type.",
         "ignore": false,
         "kind": "method",
         "line": 931,
@@ -3289,29 +3236,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "CVoidInfo\n",
             "line": 931,
-            "tag": "within"
+            "name": "within",
+            "value": "CVoidInfo\n"
           },
           {
-            "content": "Method\n",
             "line": 932,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ptr\n",
             "line": 933,
-            "tag": "method"
+            "name": "method",
+            "value": "ptr\n"
           },
           {
-            "content": "must_use\n",
             "line": 934,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "Generic pointer type, equivalent to `*void` in C.\n",
             "line": 938,
-            "tag": "return"
+            "name": "return",
+            "value": "Generic pointer type, equivalent to `*void` in C.\n"
           }
         ],
         "returns": [
@@ -3335,9 +3282,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CVoidInfo\n",
         "line": 914,
-        "tag": "class"
+        "name": "class",
+        "value": "CVoidInfo\n"
       }
     ],
     "server": false,
@@ -3346,7 +3293,7 @@
   },
   "CallableData": {
     "client": false,
-    "comments": "A callable external function.\n\nTo call external function, provide memory for save the return value and references for the arguments.\n\nIf return type is `void`, pass `nil`.",
+    "comment": "A callable external function.\n\nTo call external function, provide memory for save the return value and references for the arguments.\n\nIf return type is `void`, pass `nil`.",
     "ignore": false,
     "kind": "class",
     "line": 318,
@@ -3355,9 +3302,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "CallableData\n",
         "line": 318,
-        "tag": "class"
+        "name": "class",
+        "value": "CallableData\n"
       }
     ],
     "server": false,
@@ -3366,14 +3313,14 @@
   },
   "ClosureData": {
     "client": false,
-    "comments": "A reference that holds lua function.",
+    "comment": "A reference that holds lua function.",
     "ignore": false,
     "kind": "class",
     "line": 335,
     "methods": [
       {
         "client": false,
-        "comments": "Create a reference of the closure. usually can be used for passing function pointer as argument.\n\nThe created reference keeps the closure from being garbage collected until the reference itself is collected.",
+        "comment": "Create a reference of the closure. usually can be used for passing function pointer as argument.\n\nThe created reference keeps the closure from being garbage collected until the reference itself is collected.",
         "ignore": false,
         "kind": "method",
         "line": 341,
@@ -3382,29 +3329,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "ClosureData\n",
             "line": 341,
-            "tag": "within"
+            "name": "within",
+            "value": "ClosureData\n"
           },
           {
-            "content": "Method\n",
             "line": 342,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ref\n",
             "line": 343,
-            "tag": "method"
+            "name": "method",
+            "value": "ref\n"
           },
           {
-            "content": "must_use\n",
             "line": 344,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A reference of the closure\n",
             "line": 350,
-            "tag": "return"
+            "name": "return",
+            "value": "A reference of the closure\n"
           }
         ],
         "returns": [
@@ -3428,9 +3375,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "ClosureData\n",
         "line": 335,
-        "tag": "class"
+        "name": "class",
+        "value": "ClosureData\n"
       }
     ],
     "server": false,
@@ -3439,238 +3386,7 @@
   },
   "FFI": {
     "client": false,
-    "comments": "> Note: **This library is technical preview**, not completed yet. Behaviors can be changed in future.\n\nBuilt-in library for foreign function interface.\n\n### Example usage\nlib.c:\n```c\nint add(int a, int b) {\n\treturn a + b;\n}\n```\ninit.luau:\n```lua\nlocal ffi = require(\"@lune/ffi\")\n\n-- Create function signature\nlocal addSignature = ffi.c.fn({ ffi.c.int, ffi.c.int }, ffi.c.int)\n\n-- Load library\nlocal lib = ffi.open(\"./lib.so\")\n\n-- Get symbol from library\nlocal addSymbol = lib:find(\"add\")\n\n-- Create CallableData\nlocal add = addSignature:callable(addSymbol)\n\n-- Create result box and arguments\nlocal result = ffi.box(ffi.c.int.size)\nlocal a = ffi.c.int:box(1)\nlocal b = ffi.c.int:box(2)\n\n-- Call external function\nadd(result, a:ref(), b:ref())\n\n-- Get number from result\nprint(ffi.c.int:readData(result))\n```",
-    "functions": [
-      {
-        "client": false,
-        "comments": "Create a `Ref` with address 0.\n\nCan be used for receive a pointer from external function or pass it as an argument.",
-        "ignore": false,
-        "kind": "function",
-        "line": 1230,
-        "name": "nullRef",
-        "plugin": false,
-        "private": false,
-        "raw_tags": [
-          {
-            "content": "FFI\n",
-            "line": 1230,
-            "tag": "within"
-          },
-          {
-            "content": "must_use\n",
-            "line": 1231,
-            "tag": "tag"
-          },
-          {
-            "content": "A zero initialized Ref\n",
-            "line": 1237,
-            "tag": "return"
-          }
-        ],
-        "returns": [
-          {
-            "description": "A zero initialized Ref\n",
-            "line": 1237
-          }
-        ],
-        "server": false,
-        "tags": [
-          "must_use\n"
-        ],
-        "unreleased": false,
-        "within": "FFI",
-        "yields": false
-      },
-      {
-        "client": false,
-        "comments": "Create a `Box` with specific size.\nThe created box is not filed with zero.",
-        "ignore": false,
-        "kind": "function",
-        "line": 1244,
-        "name": "box",
-        "params": [
-          {
-            "description": "The size of the new box\n",
-            "line": 1250,
-            "name": "size"
-          }
-        ],
-        "plugin": false,
-        "private": false,
-        "raw_tags": [
-          {
-            "content": "FFI\n",
-            "line": 1244,
-            "tag": "within"
-          },
-          {
-            "content": "must_use\n",
-            "line": 1245,
-            "tag": "tag"
-          },
-          {
-            "content": "size The size of the new box\n",
-            "line": 1250,
-            "tag": "param"
-          },
-          {
-            "content": "A allocated box\n",
-            "line": 1251,
-            "tag": "return"
-          }
-        ],
-        "returns": [
-          {
-            "description": "A allocated box\n",
-            "line": 1251
-          }
-        ],
-        "server": false,
-        "tags": [
-          "must_use\n"
-        ],
-        "unreleased": false,
-        "within": "FFI",
-        "yields": false
-      },
-      {
-        "client": false,
-        "comments": "Open a dynamic library.",
-        "ignore": false,
-        "kind": "function",
-        "line": 1258,
-        "name": "open",
-        "params": [
-          {
-            "description": "The name of the target library\n",
-            "line": 1263,
-            "name": "name"
-          }
-        ],
-        "plugin": false,
-        "private": false,
-        "raw_tags": [
-          {
-            "content": "FFI\n",
-            "line": 1258,
-            "tag": "within"
-          },
-          {
-            "content": "must_use\n",
-            "line": 1259,
-            "tag": "tag"
-          },
-          {
-            "content": "name The name of the target library\n",
-            "line": 1263,
-            "tag": "param"
-          },
-          {
-            "content": "A dynamic library handle\n",
-            "line": 1264,
-            "tag": "return"
-          }
-        ],
-        "returns": [
-          {
-            "description": "A dynamic library handle\n",
-            "line": 1264
-          }
-        ],
-        "server": false,
-        "tags": [
-          "must_use\n"
-        ],
-        "unreleased": false,
-        "within": "FFI",
-        "yields": false
-      },
-      {
-        "client": false,
-        "comments": "Return `true` if the second argument is an integer (i32).",
-        "ignore": false,
-        "kind": "function",
-        "line": 1271,
-        "name": "isInteger",
-        "params": [
-          {
-            "description": "A lua value to check\n",
-            "line": 1276,
-            "name": "val"
-          }
-        ],
-        "plugin": false,
-        "private": false,
-        "raw_tags": [
-          {
-            "content": "FFI\n",
-            "line": 1271,
-            "tag": "within"
-          },
-          {
-            "content": "must_use\n",
-            "line": 1272,
-            "tag": "tag"
-          },
-          {
-            "content": "val A lua value to check\n",
-            "line": 1276,
-            "tag": "param"
-          },
-          {
-            "content": "Whether val is an integer or not\n",
-            "line": 1277,
-            "tag": "return"
-          }
-        ],
-        "returns": [
-          {
-            "description": "Whether val is an integer or not\n",
-            "line": 1277
-          }
-        ],
-        "server": false,
-        "tags": [
-          "must_use\n"
-        ],
-        "unreleased": false,
-        "within": "FFI",
-        "yields": false
-      },
-      {
-        "client": false,
-        "comments": "Free referenced memory.",
-        "ignore": false,
-        "kind": "function",
-        "line": 1284,
-        "name": "free",
-        "params": [
-          {
-            "description": "Target memory to free\n",
-            "line": 1288,
-            "name": "data"
-          }
-        ],
-        "plugin": false,
-        "private": false,
-        "raw_tags": [
-          {
-            "content": "FFI\n",
-            "line": 1284,
-            "tag": "within"
-          },
-          {
-            "content": "data Target memory to free\n",
-            "line": 1288,
-            "tag": "param"
-          }
-        ],
-        "server": false,
-        "unreleased": false,
-        "within": "FFI",
-        "yields": false
-      }
-    ],
+    "comment": "> Note: **This library is technical preview**, not completed yet. Behaviors can be changed in future.\n\nBuilt-in library for foreign function interface.\n\n### Example usage\nlib.c:\n```c\nint add(int a, int b) {\n\treturn a + b;\n}\n```\ninit.luau:\n```lua\nlocal ffi = require(\"@lune/ffi\")\n\n-- Create function signature\nlocal addSignature = ffi.c.fn({ ffi.c.int, ffi.c.int }, ffi.c.int)\n\n-- Load library\nlocal lib = ffi.open(\"./lib.so\")\n\n-- Get symbol from library\nlocal addSymbol = lib:find(\"add\")\n\n-- Create CallableData\nlocal add = addSignature:callable(addSymbol)\n\n-- Create result box and arguments\nlocal result = ffi.box(ffi.c.int.size)\nlocal a = ffi.c.int:box(1)\nlocal b = ffi.c.int:box(2)\n\n-- Call external function\nadd(result, a:ref(), b:ref())\n\n-- Get number from result\nprint(ffi.c.int:readData(result))\n```",
     "ignore": false,
     "kind": "class",
     "line": 2,
@@ -3680,7 +3396,7 @@
     "props": [
       {
         "client": false,
-        "comments": "Namespace for compile time sized c types.",
+        "comment": "Namespace for compile time sized c types.",
         "ignore": false,
         "kind": "prop",
         "line": 54,
@@ -3689,14 +3405,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "C C\n",
             "line": 54,
-            "tag": "prop"
+            "name": "prop",
+            "value": "C C\n"
           },
           {
-            "content": "FFI\n",
             "line": 55,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3707,7 +3423,7 @@
       },
       {
         "client": false,
-        "comments": "A 8-bit sized unsigned integer, Equivalent to `uint8_t` in `stdint`.",
+        "comment": "A 8-bit sized unsigned integer, Equivalent to `uint8_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 947,
@@ -3716,14 +3432,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "u8 CTypeInfo\n",
             "line": 947,
-            "tag": "prop"
+            "name": "prop",
+            "value": "u8 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 948,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3734,7 +3450,7 @@
       },
       {
         "client": false,
-        "comments": "A 16-bit sized unsigned integer, Equivalent to `uint16_t` in `stdint`.",
+        "comment": "A 16-bit sized unsigned integer, Equivalent to `uint16_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 955,
@@ -3743,14 +3459,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "u16 CTypeInfo\n",
             "line": 955,
-            "tag": "prop"
+            "name": "prop",
+            "value": "u16 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 956,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3761,7 +3477,7 @@
       },
       {
         "client": false,
-        "comments": "A 32-bit sized unsigned integer, Equivalent to `uint32_t` in `stdint`.",
+        "comment": "A 32-bit sized unsigned integer, Equivalent to `uint32_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 963,
@@ -3770,14 +3486,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "u32 CTypeInfo\n",
             "line": 963,
-            "tag": "prop"
+            "name": "prop",
+            "value": "u32 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 964,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3788,7 +3504,7 @@
       },
       {
         "client": false,
-        "comments": "A 64-bit sized unsigned integer, Equivalent to `uint64_t` in `stdint`.",
+        "comment": "A 64-bit sized unsigned integer, Equivalent to `uint64_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 971,
@@ -3797,14 +3513,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "u64 CTypeInfo\n",
             "line": 971,
-            "tag": "prop"
+            "name": "prop",
+            "value": "u64 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 972,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3815,7 +3531,7 @@
       },
       {
         "client": false,
-        "comments": "A 128-bit sized unsigned integer, Equivalent to `uint128_t` in `stdint`.",
+        "comment": "A 128-bit sized unsigned integer, Equivalent to `uint128_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 979,
@@ -3824,14 +3540,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "u128 CTypeInfo\n",
             "line": 979,
-            "tag": "prop"
+            "name": "prop",
+            "value": "u128 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 980,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3842,7 +3558,7 @@
       },
       {
         "client": false,
-        "comments": "A 8-bit sized signed integer, Equivalent to `int8_t` in `stdint`.",
+        "comment": "A 8-bit sized signed integer, Equivalent to `int8_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 987,
@@ -3851,14 +3567,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "i8 CTypeInfo\n",
             "line": 987,
-            "tag": "prop"
+            "name": "prop",
+            "value": "i8 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 988,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3869,7 +3585,7 @@
       },
       {
         "client": false,
-        "comments": "A 16-bit sized signed integer, Equivalent to `int16_t` in `stdint`.",
+        "comment": "A 16-bit sized signed integer, Equivalent to `int16_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 995,
@@ -3878,14 +3594,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "i16 CTypeInfo\n",
             "line": 995,
-            "tag": "prop"
+            "name": "prop",
+            "value": "i16 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 996,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3896,7 +3612,7 @@
       },
       {
         "client": false,
-        "comments": "A 32-bit sized signed integer, Equivalent to `int32_t` in `stdint`.",
+        "comment": "A 32-bit sized signed integer, Equivalent to `int32_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 1003,
@@ -3905,14 +3621,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "i32 CTypeInfo\n",
             "line": 1003,
-            "tag": "prop"
+            "name": "prop",
+            "value": "i32 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 1004,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3923,7 +3639,7 @@
       },
       {
         "client": false,
-        "comments": "A 64-bit sized signed integer, Equivalent to `int64_t` in `stdint`.",
+        "comment": "A 64-bit sized signed integer, Equivalent to `int64_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 1011,
@@ -3932,14 +3648,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "i64 CTypeInfo\n",
             "line": 1011,
-            "tag": "prop"
+            "name": "prop",
+            "value": "i64 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 1012,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3950,7 +3666,7 @@
       },
       {
         "client": false,
-        "comments": "A 128-bit sized signed integer, Equivalent to `int128_t` in `stdint`.",
+        "comment": "A 128-bit sized signed integer, Equivalent to `int128_t` in `stdint`.",
         "ignore": false,
         "kind": "prop",
         "line": 1019,
@@ -3959,14 +3675,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "i128 CTypeInfo\n",
             "line": 1019,
-            "tag": "prop"
+            "name": "prop",
+            "value": "i128 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 1020,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -3977,7 +3693,7 @@
       },
       {
         "client": false,
-        "comments": "A single-precision 32-bit sized floating-point, Almost always equivalent to `float` in C.",
+        "comment": "A single-precision 32-bit sized floating-point, Almost always equivalent to `float` in C.",
         "ignore": false,
         "kind": "prop",
         "line": 1027,
@@ -3986,14 +3702,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "f32 CTypeInfo\n",
             "line": 1027,
-            "tag": "prop"
+            "name": "prop",
+            "value": "f32 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 1028,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -4004,7 +3720,7 @@
       },
       {
         "client": false,
-        "comments": "A double-precision 64-bit sized floating-point, Almost always equivalent to `double` in C.",
+        "comment": "A double-precision 64-bit sized floating-point, Almost always equivalent to `double` in C.",
         "ignore": false,
         "kind": "prop",
         "line": 1035,
@@ -4013,14 +3729,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "f64 CTypeInfo\n",
             "line": 1035,
-            "tag": "prop"
+            "name": "prop",
+            "value": "f64 CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 1036,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -4031,7 +3747,7 @@
       },
       {
         "client": false,
-        "comments": "A machine specific pointer sized unsigned integer.",
+        "comment": "A machine specific pointer sized unsigned integer.",
         "ignore": false,
         "kind": "prop",
         "line": 1043,
@@ -4040,14 +3756,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "usize CTypeInfo\n",
             "line": 1043,
-            "tag": "prop"
+            "name": "prop",
+            "value": "usize CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 1044,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -4058,7 +3774,7 @@
       },
       {
         "client": false,
-        "comments": "A machine specific pointer sized signed integer.",
+        "comment": "A machine specific pointer sized signed integer.",
         "ignore": false,
         "kind": "prop",
         "line": 1051,
@@ -4067,14 +3783,14 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "isize CTypeInfo\n",
             "line": 1051,
-            "tag": "prop"
+            "name": "prop",
+            "value": "isize CTypeInfo\n"
           },
           {
-            "content": "FFI\n",
             "line": 1052,
-            "tag": "within"
+            "name": "within",
+            "value": "FFI\n"
           }
         ],
         "readonly": false,
@@ -4086,29 +3802,156 @@
     ],
     "raw_tags": [
       {
-        "content": "FFI\n",
         "line": 2,
-        "tag": "class"
+        "name": "class",
+        "value": "FFI\n"
       },
       {
         "line": 3,
-        "tag": "unreleased"
+        "name": "unreleased"
       }
     ],
     "server": false,
+    "unknowns": [
+      {
+        "comment": "Create a `Ref` with address 0.\n\nCan be used for receive a pointer from external function or pass it as an argument.",
+        "kind": "unknown",
+        "line": 1230,
+        "raw_tags": [
+          {
+            "line": 1230,
+            "name": "within",
+            "value": "FFI\n"
+          },
+          {
+            "line": 1231,
+            "name": "tag",
+            "value": "must_use\n"
+          },
+          {
+            "line": 1237,
+            "name": "return",
+            "value": "A zero initialized Ref\n"
+          }
+        ],
+        "within": "FFI"
+      },
+      {
+        "comment": "Create a `Box` with specific size.\nThe created box is not filed with zero.",
+        "kind": "unknown",
+        "line": 1244,
+        "raw_tags": [
+          {
+            "line": 1244,
+            "name": "within",
+            "value": "FFI\n"
+          },
+          {
+            "line": 1245,
+            "name": "tag",
+            "value": "must_use\n"
+          },
+          {
+            "line": 1250,
+            "name": "param",
+            "value": "size The size of the new box\n"
+          },
+          {
+            "line": 1251,
+            "name": "return",
+            "value": "A allocated box\n"
+          }
+        ],
+        "within": "FFI"
+      },
+      {
+        "comment": "Open a dynamic library.",
+        "kind": "unknown",
+        "line": 1258,
+        "raw_tags": [
+          {
+            "line": 1258,
+            "name": "within",
+            "value": "FFI\n"
+          },
+          {
+            "line": 1259,
+            "name": "tag",
+            "value": "must_use\n"
+          },
+          {
+            "line": 1263,
+            "name": "param",
+            "value": "name The name of the target library\n"
+          },
+          {
+            "line": 1264,
+            "name": "return",
+            "value": "A dynamic library handle\n"
+          }
+        ],
+        "within": "FFI"
+      },
+      {
+        "comment": "Return `true` if the second argument is an integer (i32).",
+        "kind": "unknown",
+        "line": 1271,
+        "raw_tags": [
+          {
+            "line": 1271,
+            "name": "within",
+            "value": "FFI\n"
+          },
+          {
+            "line": 1272,
+            "name": "tag",
+            "value": "must_use\n"
+          },
+          {
+            "line": 1276,
+            "name": "param",
+            "value": "val A lua value to check\n"
+          },
+          {
+            "line": 1277,
+            "name": "return",
+            "value": "Whether val is an integer or not\n"
+          }
+        ],
+        "within": "FFI"
+      },
+      {
+        "comment": "Free referenced memory.",
+        "kind": "unknown",
+        "line": 1284,
+        "raw_tags": [
+          {
+            "line": 1284,
+            "name": "within",
+            "value": "FFI\n"
+          },
+          {
+            "line": 1288,
+            "name": "param",
+            "value": "data Target memory to free\n"
+          }
+        ],
+        "within": "FFI"
+      }
+    ],
     "unreleased": true,
     "within": "FFI"
   },
   "LibData": {
     "client": false,
-    "comments": "A dynamic opened library handle.",
+    "comment": "A dynamic opened library handle.",
     "ignore": false,
     "kind": "class",
     "line": 298,
     "methods": [
       {
         "client": false,
-        "comments": "Find a symbol from the dynamic library.",
+        "comment": "Find a symbol from the dynamic library.",
         "ignore": false,
         "kind": "method",
         "line": 304,
@@ -4124,34 +3967,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "LibData\n",
             "line": 304,
-            "tag": "within"
+            "name": "within",
+            "value": "LibData\n"
           },
           {
-            "content": "Method\n",
             "line": 305,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "find\n",
             "line": 306,
-            "tag": "method"
+            "name": "method",
+            "value": "find\n"
           },
           {
-            "content": "must_use\n",
             "line": 307,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "sym The name of the symbol\n",
             "line": 311,
-            "tag": "param"
+            "name": "param",
+            "value": "sym The name of the symbol\n"
           },
           {
-            "content": "A `Ref` of the found symbol\n",
             "line": 312,
-            "tag": "return"
+            "name": "return",
+            "value": "A `Ref` of the found symbol\n"
           }
         ],
         "returns": [
@@ -4175,9 +4018,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "LibData\n",
         "line": 298,
-        "tag": "class"
+        "name": "class",
+        "value": "LibData\n"
       }
     ],
     "server": false,
@@ -4186,14 +4029,14 @@
   },
   "RefData": {
     "client": false,
-    "comments": "A user manageable memory reference.\n\nIt can be GCed, But it doesn't free the referenced memory.",
+    "comment": "A user manageable memory reference.\n\nIt can be GCed, But it doesn't free the referenced memory.",
     "ignore": false,
     "kind": "class",
     "line": 63,
     "methods": [
       {
         "client": false,
-        "comments": "Create a RefData by dereference this reference.\nThe created reference has no boundaries and has no restrictions.\n\nThis method is unsafe.",
+        "comment": "Create a RefData by dereference this reference.\nThe created reference has no boundaries and has no restrictions.\n\nThis method is unsafe.",
         "ignore": false,
         "kind": "method",
         "line": 71,
@@ -4202,29 +4045,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 71,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 72,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "deref\n",
             "line": 73,
-            "tag": "method"
+            "name": "method",
+            "value": "deref\n"
           },
           {
-            "content": "must_use\n",
             "line": 74,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A dereferenced `RefData`\n",
             "line": 81,
-            "tag": "return"
+            "name": "return",
+            "value": "A dereferenced `RefData`\n"
           }
         ],
         "returns": [
@@ -4244,7 +4087,7 @@
       },
       {
         "client": false,
-        "comments": "Create a reference with specific offset from this reference.\n\nThe created reference can be GCed and holds same data.",
+        "comment": "Create a reference with specific offset from this reference.\n\nThe created reference can be GCed and holds same data.",
         "ignore": false,
         "kind": "method",
         "line": 85,
@@ -4260,34 +4103,34 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 85,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 86,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "offset\n",
             "line": 87,
-            "tag": "method"
+            "name": "method",
+            "value": "offset\n"
           },
           {
-            "content": "must_use\n",
             "line": 88,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "offset Create a reference at the given offset\n",
             "line": 94,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Create a reference at the given offset\n"
           },
           {
-            "content": "A offseted reference\n",
             "line": 95,
-            "tag": "return"
+            "name": "return",
+            "value": "A offseted reference\n"
           }
         ],
         "returns": [
@@ -4307,7 +4150,7 @@
       },
       {
         "client": false,
-        "comments": "Create a reference of this reference.\n\nThe created reference keeps the target reference from being garbage collected until created reference itself is collected.",
+        "comment": "Create a reference of this reference.\n\nThe created reference keeps the target reference from being garbage collected until created reference itself is collected.",
         "ignore": false,
         "kind": "method",
         "line": 99,
@@ -4316,29 +4159,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 99,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 100,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "ref\n",
             "line": 101,
-            "tag": "method"
+            "name": "method",
+            "value": "ref\n"
           },
           {
-            "content": "must_use\n",
             "line": 102,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "A reference of this reference\n",
             "line": 108,
-            "tag": "return"
+            "name": "return",
+            "value": "A reference of this reference\n"
           }
         ],
         "returns": [
@@ -4358,7 +4201,7 @@
       },
       {
         "client": false,
-        "comments": "Create a reference of this reference after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.",
+        "comment": "Create a reference of this reference after leaking it.\n\nGC doesn't manage destruction after this action. You must free it later.",
         "ignore": false,
         "kind": "method",
         "line": 112,
@@ -4367,24 +4210,24 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 112,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 113,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "leak\n",
             "line": 114,
-            "tag": "method"
+            "name": "method",
+            "value": "leak\n"
           },
           {
-            "content": "A reference of this reference\n",
             "line": 120,
-            "tag": "return"
+            "name": "return",
+            "value": "A reference of this reference\n"
           }
         ],
         "returns": [
@@ -4403,7 +4246,7 @@
       },
       {
         "client": false,
-        "comments": "Check reference is null or not.",
+        "comment": "Check reference is null or not.",
         "ignore": false,
         "kind": "method",
         "line": 124,
@@ -4412,29 +4255,29 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 124,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 125,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "isNull\n",
             "line": 126,
-            "tag": "method"
+            "name": "method",
+            "value": "isNull\n"
           },
           {
-            "content": "must_use\n",
             "line": 127,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "Whether reference is null or not\n",
             "line": 131,
-            "tag": "return"
+            "name": "return",
+            "value": "Whether reference is null or not\n"
           }
         ],
         "returns": [
@@ -4454,7 +4297,7 @@
       },
       {
         "client": false,
-        "comments": "Copy content from another data with specific length.",
+        "comment": "Copy content from another data with specific length.",
         "ignore": false,
         "kind": "method",
         "line": 135,
@@ -4485,44 +4328,44 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 135,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 136,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "copyFrom\n",
             "line": 137,
-            "tag": "method"
+            "name": "method",
+            "value": "copyFrom\n"
           },
           {
-            "content": "src The source data\n",
             "line": 141,
-            "tag": "param"
+            "name": "param",
+            "value": "src The source data\n"
           },
           {
-            "content": "length The amount of data to copy, in bytes\n",
             "line": 142,
-            "tag": "param"
+            "name": "param",
+            "value": "length The amount of data to copy, in bytes\n"
           },
           {
-            "content": "dstOffset The offset in the destination where the content will be pasted\n",
             "line": 143,
-            "tag": "param"
+            "name": "param",
+            "value": "dstOffset The offset in the destination where the content will be pasted\n"
           },
           {
-            "content": "srcOffset The offset in the source data from where the content will be copied\n",
             "line": 144,
-            "tag": "param"
+            "name": "param",
+            "value": "srcOffset The offset in the source data from where the content will be copied\n"
           },
           {
-            "content": "`RefData` itself for convenience\n",
             "line": 145,
-            "tag": "return"
+            "name": "return",
+            "value": "`RefData` itself for convenience\n"
           }
         ],
         "returns": [
@@ -4541,7 +4384,7 @@
       },
       {
         "client": false,
-        "comments": "Read string from data with specific length without null termination.",
+        "comment": "Read string from data with specific length without null termination.",
         "ignore": false,
         "kind": "method",
         "line": 155,
@@ -4562,39 +4405,39 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 155,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 156,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "readString\n",
             "line": 157,
-            "tag": "method"
+            "name": "method",
+            "value": "readString\n"
           },
           {
-            "content": "must_use\n",
             "line": 158,
-            "tag": "tag"
+            "name": "tag",
+            "value": "must_use\n"
           },
           {
-            "content": "length The amount of data to read, in bytes\n",
             "line": 162,
-            "tag": "param"
+            "name": "param",
+            "value": "length The amount of data to read, in bytes\n"
           },
           {
-            "content": "offset Offset to read string from\n",
             "line": 163,
-            "tag": "param"
+            "name": "param",
+            "value": "offset Offset to read string from\n"
           },
           {
-            "content": "A string\n",
             "line": 164,
-            "tag": "return"
+            "name": "return",
+            "value": "A string\n"
           }
         ],
         "returns": [
@@ -4614,7 +4457,7 @@
       },
       {
         "client": false,
-        "comments": "Write string into data without null termination.",
+        "comment": "Write string into data without null termination.",
         "ignore": false,
         "kind": "method",
         "line": 168,
@@ -4645,44 +4488,44 @@
         "private": false,
         "raw_tags": [
           {
-            "content": "RefData\n",
             "line": 168,
-            "tag": "within"
+            "name": "within",
+            "value": "RefData\n"
           },
           {
-            "content": "Method\n",
             "line": 169,
-            "tag": "tag"
+            "name": "tag",
+            "value": "Method\n"
           },
           {
-            "content": "writeString\n",
             "line": 170,
-            "tag": "method"
+            "name": "method",
+            "value": "writeString\n"
           },
           {
-            "content": "src The source string\n",
             "line": 174,
-            "tag": "param"
+            "name": "param",
+            "value": "src The source string\n"
           },
           {
-            "content": "length The amount of data to write, in bytes\n",
             "line": 175,
-            "tag": "param"
+            "name": "param",
+            "value": "length The amount of data to write, in bytes\n"
           },
           {
-            "content": "dstOffset The offset in the destination where the content will be pasted\n",
             "line": 176,
-            "tag": "param"
+            "name": "param",
+            "value": "dstOffset The offset in the destination where the content will be pasted\n"
           },
           {
-            "content": "srcOffset The offset in the source string from where the content will be copied\n",
             "line": 177,
-            "tag": "param"
+            "name": "param",
+            "value": "srcOffset The offset in the source string from where the content will be copied\n"
           },
           {
-            "content": "`RefData` itself for convenience\n",
             "line": 178,
-            "tag": "return"
+            "name": "return",
+            "value": "`RefData` itself for convenience\n"
           }
         ],
         "returns": [
@@ -4705,9 +4548,9 @@
     "private": false,
     "raw_tags": [
       {
-        "content": "RefData\n",
         "line": 63,
-        "tag": "class"
+        "name": "class",
+        "value": "RefData\n"
       }
     ],
     "server": false,

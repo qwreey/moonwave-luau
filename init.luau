@@ -3,305 +3,1622 @@
 
 -- TODO: external
 -- TODO: moonwave_high_interface
+-- TODO: split if too kind tag in one block
+
+-- AS keyword
+-- typeof keyword
+-- TODO: ...T, T..., (...: string): string
 
 local parser = require("./parser-lua")
 
+--#region Utility functions
 local function errline(line: number): string
 	return `[line: {line}]`
 end
 local function stripWhitespaces(str: string): string
 	return string.gsub(string.gsub(str, "^%s+", ""), "%s+$", "")
 end
-local function get_or_create_table<T>(item: T & {}, key: string): { any }
-	local t = item[key]
+local function getOrCreateTable<T>(items: T & {}, key: string): { any }
+	local t = items[key]
 	if t then
 		return t
 	end
 	t = {}
-	item[key] = t
+	items[key] = t
 	return t
 end
-local function set_or_concat_string(item: { any }, key: string, content: string)
-	local str = item[key]
+local function setOrConcatString(items: { any }, key: string, content: string)
+	local str = items[key]
 	if str then
-		item[key] = `{str}\n{content}`
+		items[key] = `{str}\n{content}`
 	else
-		item[key] = content
+		items[key] = content
 	end
 end
+local function count_newlines(str: string, startAt: number?, endAt: number?): string
+	local count = 0
+	local pos = startAt or 1
+	endAt = endAt or #str
+	while true do
+		pos = string.find(str, "\n", pos)
+		if not pos then
+			break
+		end
+		if pos > endAt then
+			break
+		end
+		pos += 1
+		count += 1
+	end
+	return count
+end
+local function deindentInner(line: string): string
+	return `\n{line}`
+end
+local function deindent(str: string, indent: string): string
+	return string.gsub(str, `\n{indent}([^\n]+)`, deindentInner)
+end
+--#endregion Utility functions
 
---#region raw, read from file string
--- Parse --[=[(.*)]=] segment
+--#region type, luau type parser
+local type_luau_keywords = {
+	["local"] = true,
+	["function"] = true,
+	["type"] = true,
+	["export"] = true,
+	["return"] = true,
+	["end"] = true,
+	["if"] = true,
+	["while"] = true,
+	["for"] = true,
+	["until"] = true,
+	["repeat"] = true,
+	["continue"] = true,
+}
+local TOKEN_NAME = 1
+local TOKEN_OR = 2
+local TOKEN_AND = 3
+local TOKEN_INTERFACE = 4
+local TOKEN_WHITESPACE = 5
+local TOKEN_NEWLINE = 6
+local TOKEN_BRACKET_OPEN = 7
+local TOKEN_BRACKET_CLOSE = 8
+local TOKEN_BRACKET_INNER = 9
+local TOKEN_FUNC = 10
+local TOKEN_GENERIC_NAME = 11
+local TOKEN_NULLABLE = 12
+local GENERIC_START = 1
+local GENERIC_END = 2
+local GENERIC_DELIMITER = 3
+local GENERIC_ARGUMENT = 4
+local GENERIC_WHITESPACE = 5
+local GENERIC_NEWLINE = 6
+local GENERIC_VARARG = 7
+local GENERIC_PACK = 8
+local IFITEM_KEY_OPEN = 1
+local IFITEM_KEY_CLOSE = 2
+local IFITEM_KEY = 3
+local IFITEM_STRING_KEY = 4
+local IFITEM_COLON = 5
+local IFITEM_VALUE = 6
+local IFITEM_WHITESPACE = 7
+local IFITEM_NEWLINE = 8
+local INTERFACE_OPEN = 1
+local INTERFACE_CLOSE = 2
+local INTERFACE_ITEM = 3
+local INTERFACE_DELIMITER = 4
+local INTERFACE_WHITESPACE = 5
+local INTERFACE_NEWLINE = 6
+local FUNC_ARROW = 1
+local FUNC_WHITESPACE = 2
+local FUNC_NEWLINE = 3
+local FUNC_BRACKET_OPEN = 4
+local FUNC_BRACKET_CLOSE = 5
+local FUNC_ARGNAME = 6
+local FUNC_ARGTYPE = 7
+local FUNC_DELIMITER = 8
+local FUNC_COLON = 9
+local FUNC_RETTYPE = 10
+local FUNC_VARARG = 11
+local FUNC_PACK = 12
+local FUNC_VARNAME = 13
+local type_parser
+type_parser = parser.createParser({
+	--#region Interface
+	"{",
+	interface_parser = parser.createParser({
+		-- EOF
+		"}",
+		function(self, _str, _pos, _startAt, endAt)
+			table.insert(self.items, { type = INTERFACE_CLOSE })
+			return endAt + 1, true
+		end,
+
+		colon_parser = parser.createParser({
+			"\n",
+			function(self, _str, _pos, _startAt, endAt)
+				table.insert(self.items, { type = IFITEM_NEWLINE })
+				return endAt + 1
+			end,
+			"([\t ]+)",
+			function(self, _str, _pos, _startAt, endAt, value)
+				table.insert(self.items, { type = IFITEM_WHITESPACE, value = value })
+				return endAt + 1
+			end,
+			":",
+			function(self, _str, _pos, _startAt, endAt)
+				table.insert(self.items, { type = IFITEM_COLON })
+				return endAt + 1, true
+			end,
+			init = function(self, _str, pos, items)
+				self.items = items
+			end,
+		}),
+
+		-- [string]: string
+		"%[",
+		close_parser = parser.createParser({
+			"\n",
+			function(self, _str, _pos, _startAt, endAt)
+				table.insert(self.items, { type = IFITEM_NEWLINE })
+				return endAt + 1
+			end,
+			"([\t ]+)",
+			function(self, _str, _pos, _startAt, endAt, value)
+				table.insert(self.items, { type = IFITEM_WHITESPACE, value = value })
+				return endAt + 1
+			end,
+			"%]",
+			function(self, _str, _pos, _startAt, endAt)
+				table.insert(self.items, { type = IFITEM_KEY_CLOSE })
+				return endAt + 1, true
+			end,
+			init = function(self, _str, pos, items)
+				self.items = items
+			end,
+		}),
+		function(self, str, _pos, _startAt, endAt)
+			if not self.available then
+				error("A delimiter ',' not provided between interface fields")
+			end
+			local keyType, keyTypeEndAt = self.super(str, endAt + 1)
+			local value = {
+				{ type = IFITEM_KEY_OPEN },
+				{ type = IFITEM_KEY, value = keyType },
+			}
+			local _close, closeEndAt = self:close_parser(str, keyTypeEndAt + 1, value)
+			local _colon, colonEndAt = self:colon_parser(str, closeEndAt + 1, value)
+			local valueType, valueTypeEndAt = self.super(str, colonEndAt + 1)
+			table.insert(value, {
+				type = IFITEM_VALUE,
+				value = valueType,
+			})
+			self.available = false
+			table.insert(self.items, {
+				type = INTERFACE_ITEM,
+				value = value,
+			})
+			return valueTypeEndAt + 1
+		end,
+
+		-- key: string
+		"([_%a][%w_]*)()[\n\t ]*:",
+		function(self, str, _pos, _startAt, endAt, key, colonStartAt)
+			if not self.available then
+				error("A delimiter ',' not provided between interface fields")
+			end
+			local value = {
+				{ type = IFITEM_STRING_KEY, value = key },
+			}
+			
+			local _colon, colonEndAt = self:colon_parser(str, colonStartAt, value)
+			local valueType, valueTypeEndAt = self.super(str, colonEndAt + 1)
+			table.insert(value, {
+				type = IFITEM_VALUE,
+				value = valueType,
+			})
+			self.available = false
+			table.insert(self.items, {
+				type = INTERFACE_ITEM,
+				value = value,
+			})
+			return valueTypeEndAt + 1
+		end,
+
+		-- Delimiter
+		",",
+		function(self, _str, _pos, _startAt, endAt)
+			if self.available then
+				error("A delimiter ',' has been entered where a delimiter is not needed.")
+			end
+			self.available = true
+			table.insert(self.items, {
+				type = INTERFACE_DELIMITER,
+			})
+			return endAt + 1
+		end,
+
+		-- Newline
+		"\n",
+		function(self, _str, _pos, _startAt, endAt)
+			table.insert(self.items, { type = INTERFACE_NEWLINE })
+			return endAt + 1
+		end,
+
+		-- Whitespaces
+		"([\t ]+)",
+		function(self, _str, _pos, _startAt, endAt, value)
+			table.insert(self.items, { type = INTERFACE_WHITESPACE, value = value })
+			return endAt + 1
+		end,
+
+		-- string
+		"()",
+		function(self, str, pos, startAt, endAt)
+			if not self.available then
+				error("A delimiter ',' not provided between interface fields")
+			end
+			local valueType, valueTypeEndAt = self.super(str, startAt)
+			self.available = false
+			table.insert(self.items, {
+				type = INTERFACE_ITEM,
+				value = {{ type = IFITEM_VALUE, value = valueType }},
+			})
+			return valueTypeEndAt + 1
+		end,
+
+		init = function(self)
+			self.available = true
+			self.items = { { type = INTERFACE_OPEN } }
+		end,
+	}),
+	function(self, str, pos, startAt, endAt)
+		if not self.available then
+			return self.lastPos + 1, true
+		end
+		if self.deferred_generic then
+			error("Generics cannot precede interface")
+		end
+		local interface, interfaceEndAt = self:interface_parser(str, endAt + 1)
+		table.insert(self.items, {
+			type = TOKEN_INTERFACE,
+			value = interface.items,
+		})
+		self.lastPos = interfaceEndAt + 1
+		self.available = false
+		return interfaceEndAt + 1
+	end,
+	--#endregion Interface
+
+	--#region Generics
+	"([ \t\n]*)<",
+	generic_parser = parser.createParser({
+		-- TODO: comment
+		whitespace_parser = parser.createParser({
+			"([ \t]+)",
+			function(self, str, pos, startAt, endAt, value)
+				table.insert(self.items, {
+					type = GENERIC_WHITESPACE,
+					value = value,
+				})
+			end,
+			"\n",
+			function(self, str, pos, startAt, endAt)
+				if self.parent then
+					self.parent.line += 1
+				end
+				table.insert(self.items, { type = GENERIC_NEWLINE })
+			end,
+			init = function(self, _str, pos, items)
+				self.items = items
+			end,
+			noEOF = true,
+		}),
+
+		-- Whitespaces
+		"([ \t]+)",
+		function(self, str, pos, startAt, endAt, value)
+			table.insert(self.items, {
+				type = GENERIC_WHITESPACE,
+				value = value,
+			})
+		end,
+
+		-- Newline
+		"\n",
+		function(self, str, pos, startAt, endAt)
+			self.line += 1
+			table.insert(self.items, { type = GENERIC_NEWLINE })
+		end,
+
+		-- Delimiter
+		",",
+		function(self, str, pos, startAt, endAt)
+			if self.available then
+				error("A delimiter ',' has been entered where a delimiter is not needed.")
+			end
+			self.available = true
+			table.insert(self.items, { type = GENERIC_DELIMITER })
+		end,
+
+		-- EOF
+		">([ \t\n]*)",
+		function(self, str, pos, startAt, endAt, whitespaces)
+			if self.available then
+				error("Generic terminated when generic parameter was expected.")
+			end
+			table.insert(self.items, { type = GENERIC_END })
+			self:whitespace_parser(whitespaces, 1, self.items)
+			return endAt + 1, true
+		end,
+
+		-- Name
+		"([_%a][%w_]*)",
+		function(self, str, pos, startAt, endAt, value)
+			if not self.available then
+				error("A delimiter ',' not provided between generic parameters")
+			end
+			self.available = false
+			self.generic_names[value] = true
+			table.insert(self.items, {
+				type = GENERIC_ARGUMENT,
+				value = value,
+			})
+		end,
+
+		"%.%.%.",
+		function(self, str, pos, startAt, endAt)
+			if not self.available then
+				if self.vararg then
+					error("The variable arguments syntax and the type pack syntax cannot be used together")
+				end
+				table.insert(self.items, { type = GENERIC_PACK })
+				return endAt + 1
+			end
+			if self.vararg then
+				error("The variable arguments syntax cannot appear twice")
+			end
+			if not self.isArgument then
+				error("The variable arguments syntax cannot be used in generic declarations")
+			end
+			table.insert(self.items, { type = GENERIC_VARARG })
+			self.vararg = true
+			return endAt + 1
+		end,
+
+		init = function(self, _str, pos, options)
+			self.available = true
+			self.line = 0
+			self.items = options.items
+			self.isArgument = options.isArgument
+			self.generic_names = {}
+			table.insert(self.items, { type = GENERIC_START })
+		end,
+		stop = function(self)
+			return self.generic_names
+		end,
+	}),
+	function(self, str, pos, startAt, endAt, whitespaces)
+		local generic = {}
+		self.generic_parser.whitespace_parser(whitespaces, 1, generic)
+		local lastItem = self.items[#self.items]
+		local isArgument = lastItem and lastItem.type == TOKEN_NAME
+		local generic_names, genericEndAt = self:generic_parser(str, endAt + 1, {
+			isArgument = isArgument,
+			items = generic,
+		})
+		if isArgument then
+			self.lastPos = genericEndAt + 1
+			lastItem.generic = generic
+		elseif not self.available then
+			error("Unexpected generic started")
+		else
+			self.deferred_generic_names = generic_names
+			self.deferred_generic = generic
+		end
+		return genericEndAt + 1
+	end,
+	--#endregion Generics
+
+	--#region Operators, allow next object
+	"|",
+	function(self, str, pos, startAt, endAt)
+		if self.disable_operators then
+			return startAt, true
+		end
+		if self.available then
+			error("The '|' operator cannot be used because there is no preceding type.")
+		end
+		if self.deferred_generic then
+			error("The '|' operator cannot follow a generic.") -- unsolved generic
+		end
+		self.available = true
+		table.insert(self.items, {
+			type = TOKEN_OR,
+		})
+		return endAt + 1
+	end,
+	"&",
+	function(self, str, pos, startAt, endAt)
+		if self.disable_operators then
+			return startAt, true
+		end
+		if self.available then
+			error("The '&' operator cannot be used because there is no preceding type.")
+		end
+		if self.deferred_generic then
+			error("The '&' operator cannot follow a generic.")
+		end
+		self.lastPos = endAt + 1
+		self.available = true
+		table.insert(self.items, {
+			type = TOKEN_AND,
+		})
+		return endAt + 1
+	end,
+	--#endregion Operators, allow next object
+
+	--#region Whitespaces
+	-- Whitespaces
+	"([ \t]+)",
+	function(self, str, pos, startAt, endAt, value)
+		table.insert(self.items, {
+			type = TOKEN_WHITESPACE,
+			value = value
+		})
+		self.lastPos = endAt + 1
+		return endAt + 1
+	end,
+	-- New lines
+	"\n",
+	function(self, str, pos, startAt, endAt)
+		self.lastPos = endAt + 1
+		table.insert(self.items, {
+			type = TOKEN_NEWLINE,
+		})
+		return endAt + 1
+	end,
+	--#endregion Whitespaces
+
+	-- Named type (eg: string)
+	"([_%a][%w_]*)",
+	function(self, str, pos, startAt, endAt, value)
+		if not self.available then
+			return self.lastPos + 1, true
+		end
+		if self.deferred_generic then
+			error("Generics cannot precede type names")
+		end
+		-- Got luau keyword, stop type parsing
+		if type_luau_keywords[value] then
+			return self.lastPos + 1, true
+		end
+		self.lastPos = endAt + 1
+		self.available = false
+		table.insert(self.items, {
+			type = (
+				if
+					self.generic_names
+					and self.generic_names[value]
+				then TOKEN_GENERIC_NAME
+				else TOKEN_NAME
+			),
+			value = value,
+		})
+		return endAt + 1
+	end,
+
+	"%?",
+	function(self, str, pos, startAt, endAt)
+		if self.disable_operators then
+			return startAt, true
+		end
+		if self.available then
+			error("The '?' operator cannot be used because there is no preceding type.")
+		end
+		if self.deferred_generic then
+			error("The '?' operator cannot follow a generic.")
+		end
+		self.lastPos = endAt + 1
+		table.insert(self.items, {
+			type = TOKEN_NULLABLE,
+		})
+		return endAt + 1
+	end,
+
+	parser.luaStrings(function() end),
+
+	func_argument_parser = parser.createParser({
+		whitespace_parser = parser.createParser({
+			"([ \t]+)",
+			function(self, str, pos, startAt, endAt, value)
+				table.insert(self.items, {
+					type = FUNC_WHITESPACE,
+					value = value,
+				})
+			end,
+			"\n",
+			function(self, str, pos, startAt, endAt)
+				table.insert(self.items, { type = FUNC_NEWLINE })
+			end,
+			init = function(self, _str, pos, items)
+				self.items = items
+			end,
+			noEOF = true,
+		}),
+		push_item = function(self, str, startAt)
+			if not self.available then
+				error("A delimiter ',' not provided between function arguments")
+			end
+			local argType, argTypeEndAt = self.super(str, startAt, {
+				generic_names = (
+					if
+						self.parent
+						and self.parent.deferred_generic
+					then self.parent.deferred_generic_names
+					else nil
+				),
+			})
+			if #argType == 0 then
+				error("More arguments expected, but got none")
+			end
+			table.insert(self.items, { type = FUNC_ARGTYPE, value = argType })
+			self.available = false
+			return argTypeEndAt
+		end,
+
+		"([ \t]+)",
+		function(self, str, pos, startAt, endAt, value)
+			table.insert(self.items, {
+				type = FUNC_WHITESPACE,
+				value = value,
+			})
+		end,
+		"\n",
+		function(self, str, pos, startAt, endAt)
+			table.insert(self.items, { type = FUNC_NEWLINE })
+		end,
+
+		-- Name argument
+		"([_%a][%w_]*)([\n\t ]*):",
+		function(self, str, pos, startAt, endAt, argName, whitespaces)
+			table.insert(self.items, { type = FUNC_ARGNAME, value = argName })
+			self.whitespace_parser(whitespaces, 1, self.items)
+			table.insert(self.items, { type = FUNC_COLON })
+			local argTypeEndAt = self:push_item(str, endAt + 1)
+			return argTypeEndAt + 1
+		end,
+
+		-- Delimiter
+		",",
+		function(self)
+			if self.vararg then
+				error("The variable arguments must be the last")
+			end
+			self.delimiter = true
+			if self.available then
+				error("A delimiter ',' has been entered where a delimiter is not needed.")
+			end
+			self.available = true
+			self.vararg = false
+			table.insert(self.items, { type = FUNC_DELIMITER })
+		end,
+
+		-- EOF
+		"%)",
+		function(self, str, pos, startAt, endAt)
+			if self.delimiter and self.available then
+				error("Function arguments are closed when more function arguments are expected.")
+			end
+			table.insert(self.items, { type = FUNC_BRACKET_CLOSE })
+			return endAt + 1, true
+		end,
+
+		"%.%.%.([\n\t ]*):",
+		function(self, str, pos, startAt, endAt, whitespaces)
+			if not self.allow_varname then
+				error("The named variable arguments is not allowed")
+			end
+			table.insert(self.items, { type = FUNC_VARNAME })
+			self.whitespace_parser(whitespaces, 1, self.items)
+			table.insert(self.items, { type = FUNC_COLON })
+			local argTypeEndAt = self:push_item(str, endAt + 1)
+			return argTypeEndAt + 1
+		end,
+		"%.%.%.",
+		function(self, str, pos, startAt, endAt)
+			if not self.available then
+				if self.vararg then
+					error("The variable arguments syntax and the type pack syntax cannot be used together")
+				end
+				table.insert(self.items, { type = FUNC_PACK })
+				return endAt + 1
+			end
+			if self.vararg then
+				error("The variable arguments syntax cannot appear twice")
+			end
+			table.insert(self.items, { type = FUNC_VARARG })
+			self.vararg = true
+			return endAt + 1
+		end,
+
+		"()",
+		function(self, str, pos, startAt, endAt)
+			local argTypeEndAt = self:push_item(str, endAt + 1)
+			return argTypeEndAt + 1
+		end,
+
+		init = function(self, _str, pos, options)
+			if options then
+				self.allow_varname = options.allow_varname
+				self.items = options.items
+			end
+			self.available = true
+		end
+	}),
+	func_return_parser = parser.createParser({
+		push_item = function(self, str, startAt)
+			if not self.available then
+				error("A delimiter ',' not provided between function returns")
+			end
+			self.available = false
+			local returnType, returnTypeEndAt = self.super(str, startAt, {
+				generic_names = (
+					if
+						self.parent
+						and self.parent.deferred_generic
+					then self.parent.deferred_generic_names
+					else nil
+				),
+			})
+			table.insert(self.items, { type = FUNC_RETTYPE, value = returnType })
+			return returnTypeEndAt
+		end,
+		check_varret_got_type = function(self)
+
+		end,
+
+		"([ \t]+)",
+		function(self, str, pos, startAt, endAt, value)
+			table.insert(self.items, {
+				type = FUNC_WHITESPACE,
+				value = value,
+			})
+		end,
+		"\n",
+		function(self, str, pos, startAt, endAt)
+			table.insert(self.items, { type = FUNC_NEWLINE })
+		end,
+
+		"%.%.%.",
+		function(self, str, pos, startAt, endAt)
+			if not self.available then
+				if self.vararg then
+					error("The variable returns syntax and the type pack syntax cannot be used together")
+				end
+				table.insert(self.items, { type = FUNC_PACK })
+				return endAt + 1
+			end
+			if self.vararg then
+				error("The variable returns syntax cannot appear twice")
+			end
+			table.insert(self.items, { type = FUNC_VARARG })
+			self.vararg = true
+			return endAt + 1
+		end,
+
+		"%(",
+		function(self, str, pos, startAt, endAt)
+			if self.multi then
+				local returnTypeEndAt = self:push_item(str, startAt)
+				return returnTypeEndAt + 1
+			end
+			self.multi = true
+			table.insert(self.items, { type = FUNC_BRACKET_OPEN })
+			return endAt + 1
+		end,
+
+		-- Multi EOF
+		"%)",
+		function(self, str, pos, startAt, endAt)
+			if not self.multi then
+				error("Function return bracket match failed")
+				return startAt, true
+			end
+			if self.available and self.delimiter then
+				error("Function returns are closed when more function returns are expected.")
+			end
+			if self.available and self.vararg then
+				error("The variable returns syntax requires a type")
+			end
+			table.insert(self.items, { type = FUNC_BRACKET_CLOSE })
+			return endAt + 1, true
+		end,
+
+		-- Delimiter
+		",",
+		function(self, str, pos, startAt, endAt)
+			if not self.multi then
+				if self.available and self.vararg then
+					error("The variable returns syntax requires a type")
+				end
+				return startAt, true
+			end
+			if self.vararg then
+				error("The variable returns must be the last")
+			end
+			self.delimiter = true
+			if self.available then
+				error("A delimiter ',' has been entered where a delimiter is not needed.")
+			end
+			self.available = true
+			table.insert(self.items, { type = FUNC_DELIMITER })
+			return endAt + 1
+		end,
+
+		"()",
+		function(self, str, pos, startAt, endAt)
+			if (not self.multi) and (not self.available) then
+				return startAt, true
+			end
+			local returnTypeEndAt = self:push_item(str, startAt)
+			return returnTypeEndAt + 1
+		end,
+
+		init = function(self, _str, pos, items)
+			self.items = items
+			self.available = true
+		end,
+	}),
+
+	"%(", -- push 'inner'
+	-- todo: show error unclosed with lineno
+	-- todo: comment
+	get_inner_end = parser.createParser({
+		parser.luaStrings(function() end),
+		"%(",
+		function(self, str, pos, startAt, endAt)
+			self.level += 1
+		end,
+		"%)",
+		function(self, str, pos, startAt, endAt)
+			local level = self.level - 1
+			self.level = level
+			if level == 0 then
+				return endAt + 1, true
+			end
+			return endAt + 1
+		end,
+		init = function(self, _str, _pos)
+			self.level = 1
+		end,
+		orphans = function(self) end,
+	}),
+	func_arrow = parser.createParser({
+		"([ \t]+)",
+		function(self, str, pos, startAt, endAt, value)
+			table.insert(self.items, { type = FUNC_WHITESPACE, value = value })
+			self.arrow = true
+			return endAt + 1
+		end,
+		"\n",
+		function(self, str, pos, startAt, endAt)
+			table.insert(self.items, { type = FUNC_NEWLINE })
+			self.arrow = true
+			return endAt + 1
+		end,
+		"%->",
+		function(self, str, pos, startAt, endAt)
+			table.insert(self.items, { type = FUNC_ARROW })
+			self.arrow = true
+			return endAt + 1, true
+		end,
+		"()",
+		function(self, str, pos, startAt, endAt)
+			return endAt + 1, true
+		end,
+		init = function(self)
+			self.items = {}
+		end,
+		noEOF = true,
+	}),
+	function(self, str, pos, startAt, endAt)
+		local _, innerEndAt = self:get_inner_end(str, endAt + 1)
+		local arrow, arrowEndAt = self:func_arrow(str, innerEndAt + 1)
+		if arrow.arrow then
+			self:init_deferred_generic_names()
+			local value = { { type = FUNC_BRACKET_OPEN } }
+			local argsType, _argsTypeEndAt = self:func_argument_parser(str, startAt + 1, {
+				items = value
+			})
+			table.insert(argsType, { type = FUNC_BRACKET_CLOSE })
+			table.move(arrow.items, 1, #arrow.items, #value+1, value)
+			local _returnType, returnTypeEndAt = self:func_return_parser(str, arrowEndAt + 1, value)
+			table.insert(self.items, {
+				type = TOKEN_FUNC,
+				value = value,
+				generic = self.deferred_generic,
+			})
+			self.deferred_generic = nil
+			self.lastPos = returnTypeEndAt + 1
+			self.available = false
+			return returnTypeEndAt + 1
+		else
+			if self.deferred_generic then
+				error("Generics cannot precede brackets")
+			end
+			local innerType, _innerTypeEndAt = type_parser(str, startAt + 1)
+			table.insert(self.items, { type = TOKEN_BRACKET_OPEN })
+			table.insert(self.items, { type = TOKEN_BRACKET_INNER, value = innerType })
+			table.insert(self.items, { type = TOKEN_BRACKET_CLOSE })
+			self.lastPos = innerEndAt + 1
+			self.available = false
+			return innerEndAt + 1
+		end
+	end,
+
+	init_deferred_generic_names = function(self)
+		if (not self.generic_names) and (not self.deferred_generic) then
+			return
+		end
+		for name in pairs(self.generic_names) do
+			self.deferred_generic_names[name] = true
+		end
+	end,
+	init = function(self, _str, pos, options)
+		self.line = 1
+		self.items = {}
+		if options then
+			self.linemaps = options.linemaps
+			self.disable_operators = options.disable_operators
+			self.generic_names = options.generic_names
+		end
+		if not self.generic_names then
+			self.generic_names = {}
+		end
+		self.available = true
+		self.deferred_generic = nil
+		self.deferred_generic_names = nil
+		self.lastPos = pos
+	end,
+	"()",
+	function(self, str, pos, startAt, endAt)
+		return self.lastPos, true
+	end,
+	stop = function(self)
+		return self.items
+	end,
+
+	noEOF = true,
+	-- "^%s*local%s+([_%a][_%w]*)%s+=%s+function",
+})
+--#endregion type
+
+--#region type render
+export type type_ifitem = {}
+export type type_token = { value: any, type: number }
+local type_render = {}
+function type_render.interface_item(buf, item)
+	for _, token in ipairs(item) do
+		local ttype = token.type
+		if ttype == IFITEM_COLON then
+			table.insert(buf, '<span class="t-iface-item-colon">:</span>')
+		elseif ttype == IFITEM_KEY_CLOSE then
+			table.insert(buf, '<span class="t-iface-item-key-close">]</span>')
+		elseif ttype == IFITEM_KEY_OPEN then
+			table.insert(buf, '<span class="t-iface-item-key-open">[</span>')
+		elseif ttype == IFITEM_NEWLINE then
+			table.insert(buf, '<br/>')
+		elseif ttype == IFITEM_STRING_KEY then
+			table.insert(buf, `<span class="t-iface-item-string-key">{token.value}</span>`)
+		elseif ttype == IFITEM_WHITESPACE then
+			table.insert(buf, `<span class="t-iface-item-whitespace">{token.value}</span>`)
+		elseif ttype == IFITEM_KEY then
+			type_render.type(buf, token.value)
+		elseif ttype == IFITEM_VALUE then
+			type_render.type(buf, token.value)
+		end
+	end
+end
+function type_render.interface(buf, item)
+	for _, token in ipairs(item) do
+		local ttype = token.type
+		if ttype == INTERFACE_OPEN then
+			table.insert(buf, '<span class="t-iface-open">{</span>')
+		elseif ttype == INTERFACE_CLOSE then
+			table.insert(buf, '<span class="t-iface-close">}</span>')
+		elseif ttype == INTERFACE_DELIMITER then
+			table.insert(buf, '<span class="t-iface-delimiter">,</span>')
+		elseif ttype == INTERFACE_NEWLINE then
+			table.insert(buf, '<br/>')
+		elseif ttype == INTERFACE_WHITESPACE then
+			table.insert(buf, `<span class="t-iface-whitespace">{token.value}</span>`)
+		elseif ttype == INTERFACE_ITEM then
+			type_render.interface_item(buf, token.value)
+		end
+	end
+end
+function type_render.generic(buf, generic)
+	for _, token in ipairs(generic) do
+		if token.type == GENERIC_WHITESPACE then
+			table.insert(buf, `<span class="t-generic-whitespace">{token.value}</span>`)
+		elseif token.type == GENERIC_DELIMITER then
+			table.insert(buf, '<span class="t-generic-delimiter">,</span>')
+		elseif token.type == GENERIC_ARGUMENT then
+			table.insert(buf, `<span class="t-generic-argument">{token.value}</span>`)
+		elseif token.type == GENERIC_NEWLINE then
+			table.insert(buf, '<br/>')
+		elseif token.type == GENERIC_START then
+			table.insert(buf, '<span class="t-generic-start">&lt;</span>')
+		elseif token.type == GENERIC_END then
+			table.insert(buf, '<span class="t-generic-end">&gt;</span>')
+		elseif token.type == GENERIC_VARARG then
+			table.insert(buf, '<span class="t-generic-vararg">...</span>')
+		elseif token.type == GENERIC_PACK then
+			table.insert(buf, '<span class="t-generic-pack">...</span>')
+		end
+	end
+end
+function type_render.func(buf, item)
+	for _, token in ipairs(item) do
+		if token.type == FUNC_WHITESPACE then
+			table.insert(buf, `<span class="t-func-whitespace">{token.value}</span>`)
+		elseif token.type == FUNC_NEWLINE then
+			table.insert(buf, '<br/>')
+		elseif token.type == FUNC_ARGNAME then
+			table.insert(buf, `<span class="t-func-arg-name">{token.value}</span>`)
+		elseif token.type == FUNC_ARGTYPE then
+			type_render.type(buf, token.value)
+		elseif token.type == FUNC_ARROW then
+			table.insert(buf, '<span class="t-func-arrow">-&gt;</span>')
+		elseif token.type == FUNC_BRACKET_CLOSE then
+			table.insert(buf, '<span class="t-func-bracket-close">)</span>')
+		elseif token.type == FUNC_BRACKET_OPEN then
+			table.insert(buf, '<span class="t-func-bracket-start">(</span>')
+		elseif token.type == FUNC_COLON then
+			table.insert(buf, '<span class="t-func-colon">:</span>')
+		elseif token.type == FUNC_DELIMITER then
+			table.insert(buf, '<span class="t-func-delimiter">,</span>')
+		elseif token.type == FUNC_RETTYPE then
+			type_render.type(buf, token.value)
+		elseif token.type == FUNC_VARARG then
+			table.insert(buf, '<span class="t-func-vararg">...</span>')
+		elseif token.type == FUNC_PACK then
+			table.insert(buf, '<span class="t-func-pack">...</span>')
+		end
+	end
+end
+function type_render.type(buf, item)
+	for _, token in ipairs(item) do
+		if token.type == TOKEN_NULLABLE then
+			table.insert(buf, '<span class="t-nullable">?</span>')
+		elseif token.type == TOKEN_AND then
+			table.insert(buf, '<span class="t-and">&amp;</span>')
+		elseif token.type == TOKEN_OR then
+			table.insert(buf, '<span class="t-or">|</span>')
+		elseif token.type == TOKEN_NAME then
+			table.insert(buf, `<span class="t-name">{token.value}</span>`)
+			if token.generic then
+				type_render.generic(buf, token.generic)
+			end
+		elseif token.type == TOKEN_GENERIC_NAME then
+			table.insert(buf, `<span class="t-generic-name">{token.value}</span>`)
+			if token.generic then
+				type_render.generic(buf, token.generic)
+			end
+		elseif token.type == TOKEN_WHITESPACE then
+			table.insert(buf, `<span class="t-whitespace">{token.value}</span>`)
+		elseif token.type == TOKEN_NEWLINE then
+			table.insert(buf, '<br/>')
+		elseif token.type == TOKEN_INTERFACE then
+			type_render.interface(buf, token.value)
+		elseif token.type == TOKEN_BRACKET_CLOSE then
+			table.insert(buf, '<span class="t-bracket-close">{</span>')
+		elseif token.type == TOKEN_BRACKET_OPEN then
+			table.insert(buf, '<span class="t-bracket-close">}</span>')
+		elseif token.type == TOKEN_BRACKET_INNER then
+			type_render.type(buf, token.value)
+		elseif token.type == TOKEN_FUNC then
+			if token.generic then
+				type_render.generic(buf, token.generic)
+			end
+			type_render.func(buf, token.value)
+		end
+	end
+end
+function type_render.render(tree)
+	local buf = {}
+	type_render.type(buf, tree)
+	return table.concat(buf)
+end
+--#endregion type render
+
+--#region raw, read from raw content string
+-- Parse --[=[(.*)]=] segment, and save underlines for type extracting
 -- RawFile => { "comment", ... }
 local moonwave_raw = parser.createParser({
-	parser.luaStrings(function()
-		return
-	end),
-	-- Declare start
+	-- TODO: --[[]] support
+	-- TODO: `` support
+	-- TODO: luastring error check
+
+	--#region Blocked declare
 	"%-%-%[=%[([\n%s]-\n)(%s*)",
-	declare = parser.createParser({
-		"%]=%]",
-		parser.eof,
+	block_parser = parser.createParser({ -- get inside content
+		-- EOF
+		"[ \t]*%]=%][ \t]*(\n?)",
+		function(self, str, pos, startAt, endAt, newline)
+			self.eof = true
+			if newline == "\n" then
+				self.newline = true
+			end
+			return endAt + 1, true
+		end,
 		orphans = function(self, str)
 			self.content = str
 		end,
-	}),
-	function(self, str, pos, startAt, endAt, newlines, indent)
-		self.checkunder = true
-		self:process_comment_buffer()
-		local parsed, declareEndAt = self:declare(str, endAt + 1)
-
-		-- count newlines
-		for _ in string.gmatch(newlines, "\n") do
-			self.line += 1
-		end
-
-		-- Remove indent
-		local content = string.gsub(parsed.content, `\n{indent}([^\n]+)`, function(line)
-			return "\n" .. line
-		end)
-
-		local linenums = {}
-		local last = 1
-		for endpos in string.gmatch(content, "()\n") do
-			table.insert(linenums, self.line)
-			self.line += 1
-			last = endpos + 1
-		end
-		local content_len = #content
-		if content_len > last then
-			-- need test (  adsf]=]  ) like this no linebreak in ending
-			table.insert(linenums, self.line)
-		end
-
-		table.insert(self.comments, { linenums = linenums, comments = content })
-		return declareEndAt + 1
-	end,
-
-	{ "%-%-%-[\t ]*([^\n]+\n)", "%-%-%-[\t ]*([^\n]+)$" },
-	function(self, str, pos, startAt, endAt, comment)
-		self.checkunder = true
-		table.insert(get_or_create_table(self, "buffer_comments"), comment)
-		table.insert(get_or_create_table(self, "buffer_lines"), self.line)
-		self.line += 1
-	end,
-
-	"[\t ]*\n",
-	function(self)
-		self.line += 1
-	end,
-
-	process_comment_buffer = function(self)
-		local buffer_comments = self.buffer_comments
-		if not buffer_comments then
-			return
-		end
-		table.insert(self.comments, {
-			linenums = self.buffer_lines,
-			comments = table.concat(buffer_comments),
-		})
-		self.buffer_lines = nil
-		self.buffer_comments = nil
-	end,
-	under_parser = parser.createParser({
-		"^[ \t]*local[ \t]+([_%a][_%w]*)[ \t]+=[ \t]+function",
-		function(self, str, pos, startAt, endAt, name)
-			self.method = false
-			self.name = name
-			return endAt + 1, true
+		stop = function(self)
+			if not self.eof then
+				error(`{errline(self.parent.line)} comment block \`--[=[\` started but not closed`)
+			end
+			if not self.content then
+				self.content = ""
+			end
+			return self
 		end,
-		{
-			"^[ \t]*local[ \t]+function[ \t]+",
-			"^[ \t]*function[ \t]+",
-		},
-		function(self, str, pos, startAt, endAt)
-			local result, resultEndAt = self:function_parser(str, endAt + 1)
-			self.result = result
-			return resultEndAt + 1, true
-		end,
-		function_parser = parser.createParser({
-			"([_%a][_%w]*)",
-			function(self, str, pos, startAt, endAt, name)
-				if not self.indexed then
-					error(`{errline(self.parent.parent.line)} malformed function define`)
-				end
-				self.indexed = false
-				self.parent.name = name
-			end,
-			"\t ",
-			parser.ignore,
-			"%.",
-			function(self)
-				if self.parent.method then
-					error(`{errline(self.parent.parent.line)} malformed function define`)
-				end
-				self.indexed = true
-			end,
-			":",
-			function(self)
-				if self.parent.method then
-					error("malformed function define")
-				end
-				self.parent.method = true
-				self.indexed = true
-			end,
-			"[%(<]",
-			parser.eof,
-			init = function(self)
-				self.indexed = true
-				self.parent.method = false
-			end,
-			stop = function(self)
-				if self.indexed then
-					error(`{errline(self.parent.parent.line)} malformed function define`)
-				end
-			end,
-			tailing = function() end,
-			orphans = function() end,
-		}),
 		noEOF = true,
 	}),
-	orphans = function(self, under)
-		self:process_comment_buffer()
-		if self.checkunder then
-			local result = self:under_parser(under)
-			if result.name then
-				self.comments[#self.comments].func = {
-					name = result.name,
-					method = result.method,
-				}
-			end
+	function(self, str, pos, startAt, endAt, newlines, indent)
+		-- Process deferred inline and underline if possible
+		self:process_deferred_inline()
+		self:process_underline()
+
+		-- Count heading newlines
+		self.line += count_newlines(newlines)
+
+		-- Get deindented content (measured by first comment line)
+		local block, blockEndAt = self:block_parser(str, endAt + 1)
+		local content = deindent(block.content, indent)
+
+		-- Push comment linemap
+		local linemap = {}
+		for _ in string.gmatch(content, "()\n") do
+			table.insert(linemap, self.line)
+			self.line += 1
 		end
-		self.checkunder = false
+		table.insert(linemap, self.line)
+
+		-- Count tailing newline
+		if block.newline then
+			self.line += 1
+		end
+
+		-- Push comment
+		table.insert(self.segments, { comment_linemap = linemap, comment = content })
+		return blockEndAt + 1
 	end,
+	--#endregion Blocked declare
+
+	--#region Inline declare; deferred pushing for grouping
+	{ "%-%-%-[\t ]*([^\n]+)(\n)", "%-%-%-[\t ]*([^\n]+)$" },
+	function(self, str, pos, startAt, endAt, comment, newline)
+		-- Process underline at inline declare starting
+		if not self.inline_lastline then
+			self:process_underline()
+		end
+
+		-- Clear whitespace, linebreaks between two inline
+		table.clear(self.underline_buffer)
+		table.clear(self.underline_linemap)
+
+		-- Push deferred inline comment
+		table.insert(self.inline_buffer, comment)
+
+		-- Process newline
+		if newline == "\n" then
+			table.insert(self.inline_buffer, "\n")
+			table.insert(self.inline_linemap, self.line)
+			self.line += 1
+		end
+
+		-- Save lastline -- FIXME:
+		self.inline_lastline = self.line
+	end,
+	process_deferred_inline = function(self)
+		-- No deferred inline => skip
+		local inline_lastline = self.inline_lastline
+		if not inline_lastline then
+			return
+		end
+
+		-- Push last line
+		local inline_linemap = self.inline_linemap
+		if inline_lastline ~= inline_linemap[#inline_linemap] then
+			table.insert(inline_linemap, inline_lastline)
+		end
+
+		-- Push content
+		table.insert(self.segments, {
+			comment_linemap = inline_linemap,
+			comment = table.concat(self.inline_buffer),
+		})
+
+		-- Clear deferred inline declare buffer
+		self.inline_linemap = {}
+		self.inline_buffer = {}
+		self.inline_lastline = nil
+	end,
+	--#endregion Inline declare
+
+	--#region Orphans
+	-- Comment line; ignore
+	"%-%-[^\n]*",
+	parser.ignore, -- We dont need anything here
+	-- Newline line and empty line; push as underline
+	"([\t ]*\n)",
+	function(self, str, pos, startAt, endAt, content)
+		-- Push as under line; for parsing under type/function
+		table.insert(self.underline_buffer, content)
+		table.insert(self.underline_linemap, self.line)
+		self.line += 1
+		self.underline_lastline = self.line
+	end,
+	-- Lua string; push as underline and process deferred inline
+	parser.luaStrings(function(self, str, pos, startAt, endAt, _str)
+		-- Process deferred inline declare if possible
+		self:process_deferred_inline()
+
+		-- Push as underline
+		local content = string.sub(str, startAt, endAt)
+		table.insert(self.underline_buffer, content)
+
+		-- Count lines
+		for endpos in string.gmatch(content, "()\n") do
+			table.insert(self.underline_linemap, self.line)
+			self.line += 1
+		end
+		self.underline_lastline = self.line
+	end),
+	-- Push orphans as underline, process deferred inline
+	orphans = function(self, under)
+		-- Process deferred inline declare if possible
+		self:process_deferred_inline()
+
+		-- Push as underline
+		table.insert(self.underline_buffer, under)
+		self.underline_lastline = self.line
+		-- orphans has no newline char, consumed by above tokens
+	end,
+	--#endregion Orphans
+
+	--#region Underline push
+	process_underline = function(self)
+		-- self argument is not considered here;
+		local underline_lastline = self.underline_lastline
+		local comment = self.segments[#self.segments]
+		if comment and underline_lastline then
+			table.insert(self.underline_linemap, underline_lastline)
+			comment.underline = table.concat(self.underline_buffer)
+			comment.underline_linemap = self.underline_linemap
+		end
+		self.underline_buffer = {}
+		self.underline_linemap = {}
+		self.underline_lastline = nil
+	end,
+	--#endregion Underline push
+
 	init = function(self)
 		self.line = 1
 		self.checkunder = false
-		self.comments = {}
+		self.segments = {}
+
+		self.inline_buffer = {}
+		self.inline_linemap = {}
+		self.inline_lastline = nil
+		self.underline_buffer = {}
+		self.underline_linemap = {}
+		self.underline_lastline = nil
 	end,
 	stop = function(self)
-		self:process_comment_buffer()
-		return self.comments
+		self:process_deferred_inline()
+		self:process_underline()
+		return self.segments
 	end,
 	noEOF = true,
 })
-export type moonwave_raw_func = { name: string, method: boolean }
-export type moonwave_raw = { [number]: { comments: string, linenums: { number }, func: moonwave_raw_func? } }
---#endregion raw, read from file string
+export type moonwave_raw_linemap = { [number]: number }
+export type moonwave_raw = {
+	[number]: { comment: string, comment_linemap: { moonwave_raw_linemap }, underline: string, underline_linemap: { moonwave_raw_linemap } },
+}
+--#endregion raw
 
---#region low, block to element
--- Parse @tag and comments. one --[=[]=] => one element
-local moonwave_parser = parser.createParser({
+--#region underline parser, parse underline code content
+-- local under = table.concat(self.underline_buffer)
+-- local result, _ = self:under_func_parser(under)
+-- if result.name then
+-- 	self.comment[#self.comment].func = {
+-- 		name = result.name,
+-- 		method = result.method,
+-- 	}
+-- end
+-- under_type_parser
+local RESERVED_TYPE = 1
+local RESERVED_FUNCTION = 2
+local RESERVED_EXPORT = 3
+local RESERVED_COLON = 4
+local RESERVED_EQUAL = 5
+local RESERVED_INDEX_OPEN = 6
+local RESERVED_INDEX_CLOSE = 7
+local EXPANSION_GENERIC = 15
+local EXPANSION_NAME = 16
+local EXPANSION_TYPE = 17
+local EXPANSION_WHITESPACE = 18
+local under_type_parser = parser.createParser({
+	init = function(self, _str, pos, options)
+		self.items = {}
+	end,
+	push_items = function(self, item)
+		table.insert(self.items, item)
+	end,
+	push_whitespace = function(self, whitespace)
+		if string.len(whitespace) == 0 then
+			return
+		end
+		self:push_items({ type = EXPANSION_WHITESPACE, value = whitespace })
+	end,
+	stop = function(self)
+		return self.items
+	end,
+
+	-- Type define starting with `export type` or `type`
+	"%s*export(%s+)type",
+	function(self, str, pos, startAt, endAt, name, whitespace)
+		self:push_items({ type = RESERVED_EXPORT })
+		self:push_whitespace(whitespace)
+		self:push_items({ type = RESERVED_TYPE })
+		self.define = true
+	end,
+	"%s*type",
+	function(self, str, pos, startAt, endAt, name)
+		self:push_items({ type = RESERVED_TYPE })
+		self.define = true
+	end,
+
+	-- name
+	"(%s*)([_%a][_%w]+)",
+	function(self, str, pos, startAt, endAt, whitespace, name)
+		if self.name then
+			error("TRANSLATE_ME: 이름이 두번 연속 올 수 없음")
+		end
+		if not self.define then
+			error("TRANSLATE_ME: 선언문이 오기 전에 이름이 올 수 없음")
+		end
+		self:push_whitespace(whitespace)
+		self.name = name
+		self:push_items({ type = EXPANSION_NAME, value = name })
+	end,
+
+	-- generic for type define
+	"(%s*)<",
+	function(self, str, pos, startAt, endAt, whitespaces)
+		if not self.name then
+			error("TRANSLATE_ME: 이름이 오기 전에 제네릭이 올 수 없음")
+		end
+		if self.generics then
+			error("TRANSLATE_ME: 선행하는 제네릭이 이미 있음")
+		end
+		local generic = {}
+		self.generics = generic
+		type_parser.generic_parser.whitespace_parser(whitespaces, 1, generic)
+		local _generic_names, genericEndAt = type_parser.generic_parser(str, endAt + 1, {
+			isArgument = false,
+			items = generic,
+		})
+		self:push_items({ type = EXPANSION_GENERIC, value = generic })
+		return genericEndAt + 1
+	end,
+	"(%s*)=(%s*)",
+	function(self, str, pos, startAt, endAt, whitespace_front, whitespace_back)
+		if not self.name then
+			error("TRANSLATE_ME: equal 은 이름 뒤에 올 수 있음")
+		end
+		self:push_whitespace(whitespace_front)
+		self:push_items({ type = RESERVED_EQUAL })
+		self:push_whitespace(whitespace_back)
+		local parsed, parsedEndAt = type_parser(str, endAt + 1)
+		self:push_items({ type = EXPANSION_TYPE, value = parsed })
+		self.parsed = parsed
+		return parsedEndAt + 1, true
+	end,
+	"()",
+	function(self, str, pos, startAt, endAt)
+		if self.define and not self.name then
+			error("TRANSLATE_ME: 정의문 뒤에 이름이 오지 않음")
+		elseif self.define then
+			error("TRANSLATE_ME: 정의문 뒤에 타입 서술자가 오지 않음")
+		end
+		return pos, true
+	end,
+})
+local under_func_parser = parser.createParser({
+
+})
+-- local under_func_parser = parser.createParser({
+-- 	colon_parser = parser.createParser({
+-- 		":",
+-- 		function(self, str, pos, startAt, endAt, name)
+-- 			self.colon = true
+-- 			table.insert(self.items, { type = RESERVED_COLON })
+-- 		end,
+-- 		init = function(self, str, pos, items)
+-- 			self.items = items
+-- 		end,
+-- 	})
+
+-- 	"^%s*local%s+([_%a][_%w]*)%s*=%s*function",
+-- 	function(self, str, pos, startAt, endAt, name)
+-- 		self.method = false
+-- 		self.name = name
+-- 		return endAt + 1, true
+-- 	end,
+-- 	{
+-- 		"^%s*local%s+function%s+",
+-- 		"^%s*function%s+",
+-- 	},
+-- 	function(self, str, pos, startAt, endAt)
+-- 		local result, resultEndAt = self:function_parser(str, endAt + 1)
+-- 		self.result = result
+-- 		return resultEndAt + 1, true
+-- 	end,
+-- 	function_parser = parser.createParser({
+-- 		"([_%a][_%w]*)",
+-- 		function(self, str, pos, startAt, endAt, name)
+-- 			if not self.indexed then
+-- 				error(`{errline(self.parent.parent.line)} malformed function define`)
+-- 			end
+-- 			self.indexed = false
+-- 			self.parent.name = name
+-- 		end,
+-- 		"%s+",
+-- 		parser.ignore,
+-- 		"%.",
+-- 		function(self)
+-- 			if self.parent.method then
+-- 				error(`{errline(self.parent.parent.line)} malformed function define`)
+-- 			end
+-- 			self.indexed = true
+-- 		end,
+-- 		":",
+-- 		function(self)
+-- 			if self.parent.method then
+-- 				error(`{errline(self.parent.parent.line)} malformed function define`)
+-- 			end
+-- 			self.parent.method = true
+-- 			self.indexed = true
+-- 		end,
+-- 		"[%(<]",
+-- 		parser.eof,
+-- 		init = function(self)
+-- 			self.indexed = true
+-- 			self.parent.method = false
+-- 		end,
+-- 		stop = function(self)
+-- 			if self.indexed then
+-- 				error(`{errline(self.parent.parent.line)} malformed function define`)
+-- 			end
+-- 		end,
+-- 		tailing = function() end,
+-- 		orphans = function() end,
+-- 	}),
+-- 	noEOF = true,
+-- })
+-- export type T<> = ty
+-- export type T = ty
+-- type T<> = ty
+-- type T = ty
+-- under type parser <-- need concating
+local under_field_parser = parser.createParser({
+	init = function(self, _str, pos, options)
+		self.items = {}
+	end,
+	push_items = function(self, item)
+		table.insert(self.items, item)
+	end,
+	push_whitespace = function(self, whitespace)
+		if string.len(whitespace) == 0 then
+			return
+		end
+		self:push_items({ type = EXPANSION_WHITESPACE, value = whitespace })
+	end,
+	stop = function(self)
+		return self.items
+	end,
+
+	"%s*([_%a][_%w]+)(%s*):(%s*)",
+	function(self, str, pos, startAt, endAt, name, whitespace1, whitespace2)
+		self.name = name
+		self:push_items({ type = EXPANSION_NAME, value = name })
+		self:push_whitespace(whitespace1)
+		self:push_items({ type = RESERVED_COLON })
+		self:push_whitespace(whitespace2)
+		print(str, endAt + 1)
+		local parsed, parsedEndAt = type_parser(str, endAt + 1)
+		self:push_items({ type = EXPANSION_TYPE, value = parsed })
+		return parsedEndAt + 1, true
+	end,
+
+	"%s*%[(%s*)",
+	indexer = parser.createParser({
+		"(%s*)%](%s*):(%s*)",
+		function(self, str, pos, startAt, endAt, whitespace1, whitespace2, whitespace3)
+			self.parent:push_whitespace(whitespace1)
+			self.parent:push_items({ type = RESERVED_INDEX_CLOSE })
+			self.parent:push_whitespace(whitespace2)
+			self.parent:push_items({ type = RESERVED_COLON })
+			self.parent:push_whitespace(whitespace3)
+			return endAt + 1, true
+		end,
+	}),
+	function(self, str, pos, startAt, endAt, whitespace)
+		self:push_items({ type = RESERVED_INDEX_OPEN })
+		self:push_whitespace(whitespace)
+		local idxParsed, idxParsedEndAt = type_parser(str, endAt + 1)
+		self:push_items({ type = EXPANSION_TYPE, value = idxParsed })
+		local _, closedAt = self:indexer(str, idxParsedEndAt + 1)
+		local typeParsed, typeParedEndAt = type_parser(str, closedAt + 1)
+		self:push_items({ type = RESERVED_TYPE, value = typeParsed })
+		return typeParedEndAt + 1, true
+	end,
+	noEOF = true,
+})
+-- print(under_type_parser([[
+-- 	export type qwreey<G> = {G}
+-- ]]))
+print(under_field_parser([[
+	wow: Take<true>
+]]))
+
+--#endregion underline parser
+
+--#region low, blocks to element (tag, comment)
+-- Parse @tag and comment. one --[=[]=] => one element
+local LOW_ITEM_COMMENT = 0
+local LOW_ITEM_TAG = 1
+local moonwave_low_parser = parser.createParser({
 	"\n",
 	function(self)
 		self.line += 1
-		table.insert(self.comments, "\n")
+		table.insert(self.comment, "\n")
 	end,
 
 	-- Process escape
 	"(\\.)",
 	function(self, str, pos, startAt, endAt, char)
-		table.insert(self.comments, char)
+		table.insert(self.comment, char)
 	end,
-	-- Should be 'comments' content. ignore tagged annotations
+
+	-- Code block, should be 'comments' content. ignore tagged annotations
 	"```",
 	codeInner = parser.createParser({
 		"```",
 		parser.eof,
 		"\n",
 		function(self)
-			table.insert(self.parent.comments, "\n")
+			table.insert(self.parent.comment, "\n")
 			self.parent.line += 1
 		end,
 		orphans = function(self, str)
-			table.insert(self.parent.comments, str)
+			table.insert(self.parent.comment, str)
 		end,
 		stop = function(self)
-			table.insert(self.parent.comments, "```")
+			table.insert(self.parent.comment, "```")
 		end,
 	}),
 	function(self, str, pos, startAt, endAt)
-		table.insert(self.comments, "```")
+		table.insert(self.comment, "```")
 		local _, codeEndAt = self:codeInner(str, endAt + 1)
 		return codeEndAt + 1
 	end,
+
+	-- Inline codes, should be 'comments' content. ignore tagged annotations
 	"`",
 	inlineInner = parser.createParser({
 		-- Process escape
 		"(\\.)",
 		function(self, str, pos, startAt, endAt, char)
-			table.insert(self.parent.comments, char)
+			table.insert(self.parent.comment, char)
 		end,
 		"\n",
 		function(self)
-			table.insert(self.parent.comments, "\n")
+			table.insert(self.parent.comment, "\n")
 			self.parent.line += 1
 		end,
 		"`",
 		parser.eof,
 		orphans = function(self, str)
-			table.insert(self.parent.comments, str)
+			table.insert(self.parent.comment, str)
 		end,
 		stop = function(self)
-			table.insert(self.parent.comments, "`")
+			table.insert(self.parent.comment, "`")
 		end,
 	}),
 	function(self, str, pos, startAt, endAt)
-		table.insert(self.comments, "`")
+		table.insert(self.comment, "`")
 		local _, codeEndAt = self:inlineInner(str, endAt + 1)
 		return codeEndAt + 1
 	end,
 
-	-- Tagged annotations
-	-- "[%s\n]*@(%a+) +([^\n]+)[%s\n]*",
+	-- Tagged annotations, with arguments
 	{ "@(%a+) +([^\n]+\n)", "@(%a+) +([^\n]+)$" },
-	function(self, str, pos, startAt, endAt, tag, content)
-		table.insert(self.tags, { tag = tag, content = content, line = self.linemaps[self.line] })
+	function(self, str, pos, startAt, endAt, name, value)
+		self:push_item({ name = name, value = value, line = self.linemaps[self.line] })
 		self.line += 1
 	end,
+
+	-- Tagged annotations, without arguments
 	{ "@(%a+)([\n \t])", "@(%a+)$" },
-	function(self, str, pos, startAt, endAt, tag, tailing)
-		table.insert(self.tags, { tag = tag, line = self.linemaps[self.line] })
+	function(self, str, pos, startAt, endAt, name, tailing)
+		self:push_item({ name = name, line = self.linemaps[self.line] })
 		if tailing == "\n" then
 			self.line += 1
 		end
 	end,
 
+	push_item = function(self, item)
+		if #self.comment ~= 0 then
+			table.insert(self.items, {
+				value = stripWhitespaces(table.concat(self.comment)),
+				type = LOW_ITEM_COMMENT,
+			})
+		end
+		self.comment = {}
+		if item then
+			item.type = LOW_ITEM_TAG
+			table.insert(self.items, item)
+		end
+	end,
 	orphans = function(self, str)
-		table.insert(self.comments, str)
+		table.insert(self.comment, str)
 	end,
 	tailing = function(self, str)
-		table.insert(self.comments, str)
+		table.insert(self.comment, str)
 	end,
 	init = function(self, _str, _pos, linemaps)
-		self.comments = {}
-		self.tags = {}
+		self.comment = {}
 		self.line = 1
 		self.linemaps = linemaps
+		self.items = {}
 	end,
 	stop = function(self)
+		self:push_item()
 		return {
-			comments = stripWhitespaces(table.concat(self.comments)),
-			tags = self.tags,
+			items = self.items,
 			first_line = self.linemaps[1],
 			end_line = self.linemaps[self.line - 1],
 		}
 	end,
 	noEOF = true,
 })
-export type moonwave_low_tag = { line: number, tag: string, content: string }
-export type moonwave_low_tag_list = { [number]: moonwave_low_tag }
+export type moonwave_low_comment = {
+	type: number,
+	value: string,
+}
+export type moonwave_low_tag = {
+	type: number,
+	value: string?,
+	name: string,
+	line: number,
+}
 export type moonwave_low_element = {
 	first_line: number,
-	comments: string,
-	tags: moonwave_low_tag_list,
-	func: moonwave_raw_func,
+	end_line: number,
+	items: { moonwave_low_comment & moonwave_low_tag },
+	type: any,
 }
 export type moonwave_low = { [number]: moonwave_low_element }
 local function moonwave_low(segments: moonwave_raw): moonwave_low
 	local low = table.create(#segments) :: moonwave_low
 	for index, raw in ipairs(segments) do
-		local element = moonwave_parser(raw.comments, 1, raw.linenums)
+		local element = moonwave_low_parser(raw.comment, 1, raw.comment_linemap)
 		element.func = raw.func
 		low[index] = element
 	end
@@ -309,13 +1626,13 @@ local function moonwave_low(segments: moonwave_raw): moonwave_low
 end
 local function moonwave_low_tag_find(tags: moonwave_low_tag_list, tag_name: string): moonwave_low_tag?
 	for _, tag in ipairs(tags) do
-		if tag.tag == tag_name then
+		if tag.name == tag_name then
 			return tag
 		end
 	end
 	return nil
 end
---#endregion low, block to element
+--#endregion low
 
 --#region middle, gather elements by within, specific element kind
 export type moonwave_middle_kind = "method" | "class" | "function" | "interface" | "prop" | "field" | "type" | "unknown"
@@ -328,12 +1645,22 @@ local moonwave_middle_kind_lookup = {
 	"field",
 	"type",
 }
-export type moonwave_middle_tag = { tag: string, comments: string, line: number }
+local moonwave_commentable_tags = {
+	param = true,
+	["return"] = true,
+	error = true,
+}
+export type moonwave_middle_tag = {
+	value: string?,
+	name: string,
+	line: number,
+	comment: string?,
+}
 export type moonwave_middle_tag_list = { [number]: moonwave_middle_tag }
 export type moonwave_middle_element = {
 	kind: moonwave_middle_kind,
 	within: string | ":ungrouped",
-	comments: string,
+	comment: string,
 	name: string?,
 	tags: moonwave_middle_tag_list,
 	line: number,
@@ -348,11 +1675,11 @@ export type moonwave_middle = {
 	[":ungrouped"]: { [number]: moonwave_middle_element },
 }
 local function moonwave_middle_get_kind(element: moonwave_low_element): (moonwave_middle_kind, string)
-	local tags = element.tags
+	local tags = element.items
 	for _, kind in ipairs(moonwave_middle_kind_lookup) do
 		local tag = moonwave_low_tag_find(tags, kind)
 		if tag then
-			return kind, stripWhitespaces(tag.content)
+			return kind, stripWhitespaces(tag.value)
 		end
 	end
 	local func = element.func
@@ -379,32 +1706,54 @@ end
 local function moonwave_middle(low: moonwave_low): moonwave_middle
 	local middle = {} :: moonwave_middle
 	for _, element in ipairs(low) do
-		local tags = element.tags
+		local items = element.items
 		local kind, name = moonwave_middle_get_kind(element)
-		local within = moonwave_low_tag_find(tags, "within")
-		moonwave_middle_push(middle, {
+		local within = moonwave_low_tag_find(items, "within")
+		local tags = {}
+		local result = {
 			name = name,
 			within = if kind == "class"
 				then name
-				else (if within then stripWhitespaces(within.content) else ":ungrouped"),
-			comments = element.comments,
+				else (if within then stripWhitespaces(within.value) else ":ungrouped"),
 			tags = tags,
 			kind = kind,
 			line = element.first_line,
-		})
+			comment = "",
+		}
+		local commentTarget = result
+		for _, item in ipairs(items) do
+			if item.type == LOW_ITEM_COMMENT then
+				if not commentTarget.comment then
+					commentTarget.comment = ""
+				end
+				commentTarget.comment ..= item.value
+			else
+				local tag = {
+					name = item.name,
+					line = item.line,
+					value = item.value,
+				}
+				table.insert(tags, tag)
+				commentTarget =
+					if moonwave_commentable_tags[item.name]
+					then tag
+					else result
+			end
+		end
+		moonwave_middle_push(middle, result)
 	end
 	return middle
 end
---#endregion middle, gather elements by within, specific element kind
+--#endregion middle
 
---#region high, handle all moonwave metadatas and export classes
+--#region high, handle all moonwave tags and export classes
 export type moonwave_high_kind = moonwave_middle_kind
 export type moonwave_high_base = {
 	kind: moonwave_high_kind,
 	line: number,
 	within: string,
 	name: string,
-	comments: string,
+	comment: string,
 	tags: { [number]: string }?,
 	unused_tags: moonwave_middle_tag_list?,
 	raw_tags: moonwave_middle_tag_list,
@@ -439,12 +1788,12 @@ export type moonwave_high_unknown = {
 	kind: "unknown",
 	line: number,
 	within: string,
-	comments: string,
+	comment: string,
 	raw_tags: moonwave_middle_tag_list,
 }
-export type moonwave_high_function_param = { name: string, type: string?, description: string?, line: number }
-export type moonwave_high_function_return = { type: string, description: string?, line: number }
-export type moonwave_high_function_error = { type: string, description: string?, line: number }
+export type moonwave_high_function_param = { name: string, type: string?, description: string?, line: number, comment: string? }
+export type moonwave_high_function_return = { type: string, description: string?, line: number, comment: string? }
+export type moonwave_high_function_error = { type: string, description: string?, line: number, comment: string? }
 export type moonwave_high_function = {
 	yields: boolean,
 
@@ -509,23 +1858,23 @@ local function moonwave_high_list_push(moonwave_class_list: moonwave_high, item:
 
 	table.insert(list, item)
 end
-local function parse_dashed_content(dashed_comments: string, line: number): (string?, string?, boolean?)
-	local head, body = string.match(dashed_comments, "^(.-)[\t ]+%-%-[\t ]+(.+)$")
+local function parse_dashed_value(dashed_value: string, line: number): (string?, string?, boolean?)
+	local head, body = string.match(dashed_value, "^(.-)[\t ]+%-%-[\t ]+(.+)$")
 	if head then
 		return head, body, true
 	end
 
 	-- with ""
-	local first_char = string.sub(dashed_comments, 1, 1)
+	local first_char = string.sub(dashed_value, 1, 1)
 	if first_char == "[" or first_char == "'" or first_char == '"' then
-		local passed, err, endAt = pcall(parser.luaStringParser(dashed_comments))
+		local passed, err, endAt = pcall(parser.luaStringParser(dashed_value))
 		if not passed then
 			error(`{errline(line)} lua string parsing failed. {err}`)
 		end
-		return string.sub(dashed_comments, 1, endAt), stripWhitespaces(string.sub(dashed_comments, endAt + 1, -1)), true
+		return string.sub(dashed_value, 1, endAt), stripWhitespaces(string.sub(dashed_value, endAt + 1, -1)), true
 	end
 
-	head, body = string.match(dashed_comments, "^([^ \t]+) +(.+)$")
+	head, body = string.match(dashed_value, "^([^ \t]+) +(.+)$")
 	if head then
 		return head, body, false
 	end
@@ -533,8 +1882,8 @@ local function parse_dashed_content(dashed_comments: string, line: number): (str
 end
 -- handle tag tag
 local function moonwave_high_handle_base(item: moonwave_high_base, tag: moonwave_middle_tag): boolean
-	if tag.tag == "tag" then
-		table.insert(get_or_create_table(item, "tags"), tag.content)
+	if tag.name == "tag" then
+		table.insert(getOrCreateTable(item, "tags"), tag.value)
 		return true
 	end
 
@@ -549,28 +1898,28 @@ local function moonwave_high_handle_usage(item: moonwave_high_usage, tag: moonwa
 	end
 
 	-- unreleased
-	if tag.tag == "unreleased" then
+	if tag.name == "unreleased" then
 		item.unreleased = true
 		return true
 	end
 
 	-- deprecated
-	if tag.tag == "deprecated" then
+	if tag.name == "deprecated" then
 		if item.deprecated then
-			item.deprecated.body = `{item.deprecated.body}\n{tag.content}`
+			item.deprecated.body = `{item.deprecated.body}\n{tag.value}`
 		else
-			local head, body = parse_dashed_content(tag.content, tag.line)
+			local head, body = parse_dashed_value(tag.value, tag.line)
 			item.deprecated = {
 				head = head or "",
-				body = body or tag.content,
+				body = body or tag.value,
 			}
 		end
 		return true
 	end
 
 	-- since
-	if tag.tag == "since" then
-		set_or_concat_string(item, "since", tag.content)
+	if tag.name == "since" then
+		setOrConcatString(item, "since", tag.value)
 		return true
 	end
 
@@ -586,13 +1935,13 @@ local function moonwave_high_handle_realm(item: moonwave_high_realm, tag: moonwa
 		return false
 	end
 
-	if tag.tag == "server" then
+	if tag.name == "server" then
 		item.server = true
 		return true
-	elseif tag.tag == "client" then
+	elseif tag.name == "client" then
 		item.client = true
 		return true
-	elseif tag.tag == "plugin" then
+	elseif tag.name == "plugin" then
 		item.plugin = true
 		return true
 	end
@@ -608,10 +1957,10 @@ local function moonwave_high_handle_visibility(item: moonwave_high_visibility, t
 		return false
 	end
 
-	if tag.tag == "private" then
+	if tag.name == "private" then
 		item.private = true
 		return true
-	elseif tag.tag == "ignore" then
+	elseif tag.name == "ignore" then
 		item.ignore = true
 		return true
 	end
@@ -630,14 +1979,14 @@ local function moonwave_high_handle_field(item: moonwave_high_field, tag: moonwa
 		return false
 	end
 
-	if tag.tag == "readonly" then
+	if tag.name == "readonly" then
 		item.readonly = true
 		return true
 	end
 
 	return false
 end
--- handle param, return, error tag
+-- handle yields, param, return, error tag
 local function moonwave_high_handle_function(item: moonwave_high_function, tag: moonwave_middle_tag?): boolean
 	-- default
 	if not tag then
@@ -645,20 +1994,21 @@ local function moonwave_high_handle_function(item: moonwave_high_function, tag: 
 		return false
 	end
 
-	if tag.tag == "yields" then
+	if tag.name == "yields" then
 		item.yields = true
 		return true
 	end
 
-	if tag.tag == "param" then
-		local name, tailing = string.match(tag.content, "^([^ \t]+)[\t ]+(.+)$")
+	if tag.name == "param" then
+		local name, tailing = string.match(tag.value, "^([^ \t]+)[\t ]+(.+)$")
 		if not name then
-			error(`{errline(tag.line)} unexpect param content: {tag.content}`)
+			error(`{errline(tag.line)} unexpect param content: {tag.value}`)
 		end
-		local head, body, dashed = parse_dashed_content(tailing, tag.line)
+		local head, body, dashed = parse_dashed_value(tailing, tag.line)
 		local param = {
 			name = name,
 			line = tag.line,
+			comment = tag.comment,
 		} :: moonwave_high_function_param
 		if head and dashed then
 			param.type = head
@@ -666,39 +2016,45 @@ local function moonwave_high_handle_function(item: moonwave_high_function, tag: 
 		elseif tailing ~= "" then
 			param.description = tailing
 		end
-		table.insert(get_or_create_table(item, "params"), param)
+		table.insert(getOrCreateTable(item, "params"), param)
 		return true
 	end
 
-	if tag.tag == "return" then
-		local return_ = { line = tag.line } :: moonwave_high_function_return
-		local head, body, dashed = parse_dashed_content(tag.content, tag.line)
+	if tag.name == "return" then
+		local return_ = {
+			line = tag.line,
+			comment = tag.comment,
+		} :: moonwave_high_function_return
+		local head, body, dashed = parse_dashed_value(tag.value, tag.line)
 		if head and dashed then
 			return_.type = head
 			return_.description = body
 		else
-			if tag.content == "" then
+			if tag.value == "" then
 				error(`{errline(tag.line)} missing content on reutrn`)
 			end
-			return_.description = tag.content
+			return_.description = tag.value
 		end
-		table.insert(get_or_create_table(item, "returns"), return_)
+		table.insert(getOrCreateTable(item, "returns"), return_)
 		return true
 	end
 
-	if tag.tag == "error" then
-		local head, body = parse_dashed_content(tag.content, tag.line)
-		local error_ = { line = tag.line } :: moonwave_high_function_error
+	if tag.name == "error" then
+		local head, body = parse_dashed_value(tag.value, tag.line)
+		local error_ = {
+			line = tag.line,
+			comment = tag.comment,
+		} :: moonwave_high_function_error
 		if head then
 			error_.type = head
 			error_.description = body
 		else
-			if tag.content == "" then
+			if tag.value == "" then
 				error(`{errline(tag.line)} missing content on error`)
 			end
-			error_.type = tag.content
+			error_.type = tag.value
 		end
-		table.insert(get_or_create_table(item, "errors"), error_)
+		table.insert(getOrCreateTable(item, "errors"), error_)
 		return true
 	end
 
@@ -711,13 +2067,13 @@ local function moonwave_high_handle_type(
 	},
 	tag: moonwave_middle_tag
 ): boolean
-	if tag.tag == "type" then
-		local name, type_ = string.match(tag.content, "^([^ \t]+)[ \t]+$")
+	if tag.name == "type" then
+		local name, type_ = string.match(tag.value, "^([^ \t]+)[ \t]+$")
 		if not name then
 			error(`{errline(tag.line)} missing content on type`)
 		end
 		table.insert(
-			get_or_create_table(item, "types"),
+			getOrCreateTable(item, "types"),
 			{ name = name, type = type_, line = tag.line } :: moonwave_high_type
 		)
 		return true
@@ -728,7 +2084,7 @@ end
 -- handle middle element (to high item)
 local function moonwave_high_handle_element(element: moonwave_middle_element): moonwave_high_item
 	local base = {
-		comments = element.comments,
+		comment = element.comment,
 		within = element.within,
 		name = element.name,
 		kind = element.kind,
@@ -772,14 +2128,14 @@ local function moonwave_high_handle_element(element: moonwave_middle_element): m
 		elseif isFunction and moonwave_high_handle_function(base :: moonwave_high_function, tag) then
 		elseif hasTypes and moonwave_high_handle_type(base :: any, tag) then
 		elseif
-			tag.tag == "within"
-			or tag.tag == "class"
-			or tag.tag == "method"
-			or tag.tag == "function"
-			or tag.tag == "interface"
-			or tag.tag == "prop"
-			or tag.tag == "field"
-			or tag.tag == "type"
+			tag.name == "within"
+			or tag.name == "class"
+			or tag.name == "method"
+			or tag.name == "function"
+			or tag.name == "interface"
+			or tag.name == "prop"
+			or tag.name == "field"
+			or tag.name == "type"
 		then
 		else
 			-- unprocessed tag
@@ -807,62 +2163,7 @@ local function moonwave_high(middle: moonwave_middle): moonwave_high
 
 	return high
 end
---#endregion high, handle all moonwave metadatas and export classes
-
---#region compat
--- export type Source = {
--- 	path: string,
--- 	line: number,
--- }
-
--- export type FunctionParam = {
--- 	name: string,
--- 	desc: string,
--- 	lua_type: string,
--- }
-
--- export type FunctionReturn = {
--- 	desc: string,
--- 	lua_type: string,
--- }
-
--- export type Function = {
--- 	name: string,
--- 	desc: string,
--- 	params: { FunctionParam },
--- 	returns: { FunctionReturn },
--- 	function_type: string,
--- 	tags: { string }?,
--- 	source: Source,
--- }
-
--- export type Property = {
--- 	name: string,
--- 	desc: string,
--- 	lua_type: string,
--- 	tags: { string }?,
--- 	source: Source,
--- }
-
--- export type Type = {
--- 	name: string,
--- 	desc: string,
--- 	source: Source,
--- }
-
--- export type Item = {
--- 	name: string,
--- 	desc: string,
--- 	functions: { Function },
--- 	properties: { Property },
--- 	types: { Type },
--- 	source: Source,
--- }
-
--- local function highToCompat(): { Item }
-
--- end
---#endregion
+--#endregion high
 
 --#region docgen, compat with lune docgen
 local docgen = {}
@@ -945,7 +2246,7 @@ function docgen:pushAttrs(item: moonwave_high_field | moonwave_high_function | m
 	end
 	if item.unused_tags then
 		for _, tag in item.unused_tags do
-			if tag.tag == "muse_use" then
+			if tag.name == "muse_use" then
 				self:push("**@must_use**\n")
 				pushed = true
 				break
@@ -985,9 +2286,9 @@ function docgen:pushProps(props: { moonwave_high_field }, _titleIndent: number?,
 			self:push(`{docgen.inline(docgen.strip(item.type))}\n\n`)
 		end
 
-		-- comments
-		if item.comments ~= "" then
-			self:push(`{docgen.strip(item.comments)}\n`)
+		-- comment
+		if item.comment ~= "" then
+			self:push(`{docgen.strip(item.comment)}\n`)
 		end
 
 		-- hr
@@ -1029,9 +2330,9 @@ function docgen:pushFunctions(functions: { moonwave_high_function }, _titleInden
 		-- attrs
 		self:pushAttrs(item)
 
-		-- comments
-		if item.comments ~= "" then
-			self:push(`{docgen.strip(item.comments)}\n\n`)
+		-- comment
+		if item.comment ~= "" then
+			self:push(`{docgen.strip(item.comment)}\n\n`)
 		end
 
 		-- params
@@ -1134,9 +2435,9 @@ function docgen:pushClass(class: moonwave_high_class, _titleIndent: number?): do
 		methods, methodConstructors = docgen.filterConstructor(class.methods)
 	end
 
-	-- Push comments
-	if class.comments ~= "" then
-		self:pushComments(class.comments)
+	-- Push comment
+	if class.comment ~= "" then
+		self:pushComment(class.comment)
 	end
 
 	-- Push constructors
@@ -1168,8 +2469,8 @@ function docgen:pushClass(class: moonwave_high_class, _titleIndent: number?): do
 	return self
 end
 
-function docgen:pushComments(comments: string): docgen
-	self:push(`{docgen.strip(comments)}\n\n`)
+function docgen:pushComment(comment: string): docgen
+	self:push(`{docgen.strip(comment)}\n\n`)
 	return self
 end
 
@@ -1178,16 +2479,16 @@ function docgen:pushSimpleField(fields: { moonwave_high_field }, options: docgen
 	local withType = options and options.withType
 	local withoutCommentLinebreak = options and options.withoutCommentLinebreak
 	for _, field in fields do
-		local comments = if field.comments == ""
+		local comment = if field.comment == ""
 			then ""
 			else `{if withoutCommentLinebreak then " " else "\n\n"}{docgen.indent(
-				docgen.strip(field.comments),
+				docgen.strip(field.comment),
 				"  "
 			)}{if withoutCommentLinebreak then "" else "\n"}`
 		if withType then
-			self:push(`- **{docgen.strip(field.name)}** {docgen.inline(docgen.strip(field.type))}{comments}\n`)
+			self:push(`- **{docgen.strip(field.name)}** {docgen.inline(docgen.strip(field.type))}{comment}\n`)
 		else
-			self:push(`- {docgen.inline(docgen.strip(field.name))}{comments}\n`)
+			self:push(`- {docgen.inline(docgen.strip(field.name))}{comment}\n`)
 		end
 	end
 	return self
@@ -1232,7 +2533,7 @@ export type docgen = {
 	filterConstructor: (
 		methods: { moonwave_high_function }
 	) -> ({ moonwave_high_function }, { moonwave_high_function }?),
-	pushComments: (self: docgen, comments: string) -> docgen,
+	pushComment: (self: docgen, comment: string) -> docgen,
 }
 --#endregion docgen, compat with lune docgen
 
@@ -1254,7 +2555,7 @@ return {
 } :: {
 	parseString: (content: string) -> moonwave_high,
 	docgen: docgen,
-	moonwave_raw: (content: string, startAt: number?) -> { [number]: { comments: string, linenums: { number } } },
+	moonwave_raw: (content: string, startAt: number?) -> { [number]: { comment: string, linenums: { number } } },
 	moonwave_low: (raw: moonwave_raw) -> moonwave_low,
 	moonwave_middle: (low: moonwave_low) -> moonwave_middle,
 	moonwave_high: (middle: moonwave_middle) -> moonwave_high,
