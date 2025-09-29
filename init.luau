@@ -1248,6 +1248,7 @@ local RESERVED_COLON = 4
 local RESERVED_EQUAL = 5
 local RESERVED_INDEX_OPEN = 6
 local RESERVED_INDEX_CLOSE = 7
+local RESERVED_LOCAL = 8
 local EXPANSION_GENERIC = 15
 local EXPANSION_NAME = 16
 local EXPANSION_TYPE = 17
@@ -1340,7 +1341,38 @@ local under_type_parser = parser.createParser({
 	end,
 })
 local under_func_parser = parser.createParser({
+	init = function(self, _str, pos, options)
+		self.items = {}
+	end,
+	push_items = function(self, item)
+		table.insert(self.items, item)
+	end,
+	push_whitespace = function(self, whitespace)
+		if string.len(whitespace) == 0 then
+			return
+		end
+		self:push_items({ type = EXPANSION_WHITESPACE, value = whitespace })
+	end,
+	stop = function(self)
+		return self.items
+	end,
 
+	return_parser = parser.createParser({
+		"(%s*):(%s*)",
+		function(self, str, pos, startAt, endAt, whitespace1, whitespace2)
+			self.parent:push_whitespace(whitespace1)
+			self.parent:push_items({ type = RESERVED_COLON })
+			self.parent:push_whitespace(whitespace2)
+			local parsed, parsedEndAt = type_parser(str, endAt + 1)
+			self.parent:push_items({ type = EXPANSION_TYPE, value = parsed })
+			return parsedEndAt + 1, true
+		end,
+		noEOF = true,
+	}),
+
+	argument_parser = parser.createParser({
+		-- "%)",
+	}),
 })
 -- local under_func_parser = parser.createParser({
 -- 	colon_parser = parser.createParser({
@@ -1470,11 +1502,15 @@ local under_field_parser = parser.createParser({
 	end,
 	noEOF = true,
 })
--- print(under_type_parser([[
--- 	export type qwreey<G> = {G}
--- ]]))
+print(under_type_parser([[
+	export type qwreey<G> = {G}
+]]))
 print(under_field_parser([[
-	wow: Take<true>
+	wow: Take<true...>
+]]))
+-- TODO: not impl just yet
+print(under_func_parser([[
+	local function wow(f: number): Ret<true>
 ]]))
 
 --#endregion underline parser
